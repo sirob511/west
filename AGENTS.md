@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Product direction
+
+Read `docs/PRODUCT-NORTH-STAR.md` before making product, content or navigation changes. WrigleyvilleWest.org is a spring training experience planner for Cubs fans. Every page should lead with a useful answer and help someone have an amazing Cubs spring training vacation. The rental-car example in that document is the standard for answer hierarchy.

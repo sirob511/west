@@ -1,0 +1,49 @@
+# Wrigleyville West: the product north star
+
+> **WrigleyvilleWest.org should be a spring training experience planner for Cubs fans.**
+> Wikipedia tells you what Sloan Park is. Google Maps tells you where it is. This website should tell you **how to have an amazing Cubs spring training vacation.**
+
+Owner direction, November 30, 2026. Read alongside `Website Idea Wrigleyville West2.pdf`. This principle takes precedence over the earlier geographic destination-guide direction.
+
+## Every page should help a fan make a decision
+
+Lead with a clear, useful recommendation for the intended visitor. Explain the conditions beside it. Put the practical next step immediately after the answer. Background, edge cases and sources should support that decision, not hide it. The reader should not need five minutes to discover what we recommend.
+
+Use experiences as the organizing idea: catch a game, watch practice, try for an autograph, bring home gear, stay close, enjoy a meal and make the time between games count. Preserve the original illustrated character and real credited photographs. Maps support the trip; history is optional.
+
+## The owner's example: “Do we need a rental car?”
+
+The old homepage link opened a long general planning page at `/plan-your-visit#car-free`. The visitor was met by “It depends,” competing options and a hotel comparison farther down. This delayed the answer and pushed the research back onto the visitor.
+
+The desired dedicated page should establish three things, in this order of visual prominence:
+
+1. **No.** For a trip centered on Sloan Park, stay next to the ballpark and walk to baseball. Put this recommendation in the headline, with its scope visible.
+2. **Stay at these hotels.** Show Courtyard Mesa at Wrigleyville West and Sheraton Mesa Hotel at Wrigleyville West immediately, with walking estimates and useful booking links.
+3. **About a 15-minute rideshare from Phoenix Sky Harbor.** Label this as an estimated drive without traffic, not a guaranteed pickup-to-arrival time. Distinguish PHX from Phoenix–Mesa Gateway.
+
+Only then explain away games, exploring the wider Valley, child-seat arrangements, mobility needs, shuttles and traffic. These are useful qualifications, not a reason to refuse a recommendation.
+
+This question deserves its own indexable URL, a descriptive title, a clear answer in crawlable HTML, and relevant links from the homepage and other guides. A fragment buried in a catch-all page is not an adequate substitute.
+
+## Apply the same pattern everywhere
+
+- **Practice:** where to go first, what to check that morning, how it fits around a game.
+- **Autographs:** where fans gather, when to allow time, what to bring, realistic expectations. Never promise a player or signature.
+- **Seats:** a clear starting recommendation for shade, proximity or the lawn, with the actual limitations beside it.
+- **Hotels:** a short list tied to the visitor's priorities, not a directory of twenty properties.
+- **Food:** where to eat for a specific moment—before practice, after the game, or an evening out.
+- **Gear:** where to start and what to think through before buying, not unsupported claims of exclusive inventory.
+
+## Trust and business model
+
+Original independent branding only; no Cubs logos or mascots as site identity. Licensed documentary photographs may contain real signs and marks in context. Keep the independence disclosure clear.
+
+Booking links should follow useful advice. Use real providers and real partner URLs, label affiliate links when activated, and never invent rates, availability, reviews or partnerships. Date-sensitive claims need a season or review date. Distinguish official guidance, visitor reports, routing estimates and editorial recommendations.
+
+## Links and visual truth
+
+External websites open in a new tab with `noopener noreferrer`; affiliate links also retain `sponsored`. Internal navigation stays in the current tab.
+
+Real photographs establish expectations about actual places, facilities and scenery. Generated still-life illustrations may support planning and editorial storytelling. Do not use fabricated vistas, invented facilities or generated hotel/stadium scenes as representations of real destinations. Maps and diagrams must reflect verified information and be labeled when schematic.
+
+Documentary photographs may show Cubs signs and marks where they actually appear at the destination. Preserve that context and credit the photographer under a verified license permitting our intended use. Do not extract marks, add fictional signs or use team insignia as our branding. A photo license does not itself grant trademark rights or establish endorsement.
