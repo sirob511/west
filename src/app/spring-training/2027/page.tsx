@@ -83,10 +83,10 @@ export default function Schedule2027Page() {
           <Link className="text-link" href="/sloan-park#seating">
             Choose your seats
           </Link>
-          <Link className="text-link" href="/plan-your-visit#stay">
+          <Link className="text-link" href="/where-to-stay">
             Find a walkable hotel
           </Link>
-          <a
+          <a rel="noopener noreferrer" target="_blank"
             className="text-link"
             href="https://www.mlb.com/cubs/schedule/spring-training"
           >

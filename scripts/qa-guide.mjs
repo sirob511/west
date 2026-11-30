@@ -31,6 +31,10 @@ try {
       "/spring-training",
       "/spring-training/2027",
       "/history",
+      "/my-trip",
+      "/do-you-need-a-car",
+      "/watch-practice",
+      "/spring-training-with-a-dog",
     ]) {
       await page.goto(base + route, { waitUntil: "networkidle" });
       const bounds = await page.evaluate(() => ({
@@ -46,16 +50,157 @@ try {
     console.log("✓ Layout and headings at " + width + "px");
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(base, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "With kids", exact: true }).click();
+  await page.goto(base + "/my-trip", { waitUntil: "networkidle" });
+  await page.getByLabel("Who’s coming?").selectOption("baseball");
+  assert.match(
+    await page.locator(".itinerary-context").innerText(),
+    /flexible practice morning/,
+  );
+  await page.getByLabel("First day in Mesa").fill("2027-02-19");
+  await page.getByLabel("Days to plan").selectOption("2");
+  assert.equal(await page.locator(".itinerary-day").count(), 2);
+  assert.match(
+    await page.locator(".itinerary-day").first().innerText(),
+    /Hohokam Stadium/,
+  );
+  assert.match(
+    await page.locator(".itinerary-day").nth(1).innerText(),
+    /Cincinnati Reds/,
+  );
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(
+    await page.getByLabel("First day in Mesa").inputValue(),
+    "2027-02-19",
+  );
+  await page.goto(base + "/autographs", { waitUntil: "networkidle" });
   await page
-    .getByRole("heading", { name: "Play before first pitch" })
-    .waitFor();
-  await page
-    .getByRole("button", { name: "Baseball all day", exact: true })
+    .getByRole("button", { name: "Add to my trip: Autographs", exact: true })
     .click();
-  await page.getByRole("heading", { name: "Head to the backfields" }).waitFor();
-  console.log("✓ Day plans change their itinerary and links");
+  await page.goto(base + "/my-trip", { waitUntil: "networkidle" });
+  assert.equal(
+    await page
+      .getByRole("button", { name: "In my trip: Autographs" })
+      .getAttribute("aria-pressed"),
+    "true",
+  );
+  await page
+    .getByRole("button", { name: "Copy trip link", exact: true })
+    .click();
+  const shared = await page.locator(".share-link input").inputValue();
+  assert.match(shared, /arrival=2027-02-19/);
+  const fresh = await browser.newPage();
+  await fresh.goto(shared, { waitUntil: "networkidle" });
+  assert.equal(
+    await fresh.getByLabel("First day in Mesa").inputValue(),
+    "2027-02-19",
+  );
+  assert.equal(
+    await fresh.getByLabel("Who’s coming?").inputValue(),
+    "baseball",
+  );
+  await fresh.close();
+  await page.goto(
+    base +
+      "/my-trip?trip=1&arrival=2027-01-03&days=5&party=family&transport=walk&experiences=game,dog",
+    { waitUntil: "networkidle" },
+  );
+  assert.equal(await page.locator(".itinerary-day").count(), 5);
+  assert.match(
+    await page.locator(".itinerary-day").first().innerText(),
+    /Outside the published/,
+  );
+  assert.match(
+    await page.locator(".itinerary-day").first().innerText(),
+    /cooler morning walk together/,
+  );
+  await page.goto(
+    base +
+      "/my-trip?trip=1&arrival=garbage&days=99&party=garbage&transport=garbage&experiences=invalid",
+    { waitUntil: "networkidle" },
+  );
+  assert.equal(
+    await page.getByLabel("First day in Mesa").inputValue(),
+    "2027-02-20",
+  );
+  assert.equal(await page.locator(".itinerary-day").count(), 3);
+  assert.match(await page.locator(".planner-note").innerText(), /blank page/);
+  await page.emulateMedia({ media: "print" });
+  assert.equal(await page.locator(".itinerary-day:visible").count(), 3);
+  assert.equal(await page.locator(".planner-controls:visible").count(), 0);
+  await page.emulateMedia({ media: "screen" });
+  const pdf = await page.request.get(
+    base + "/downloads/wrigleyville-west-map.pdf",
+  );
+  assert.equal(pdf.status(), 200);
+  assert.equal((await pdf.body()).subarray(0, 5).toString(), "%PDF-");
+  console.log(
+    "✓ Planner dates, schedule matching, persistence, experience saving, shared links, invalid inputs, dog plan, printing and map download",
+  );
+  const restricted = await browser.newPage();
+  restricted.on("pageerror", (error) => errors.push(error.message));
+  await restricted.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new DOMException("Storage blocked", "SecurityError");
+      },
+    });
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: () => Promise.reject(new Error("Clipboard blocked")),
+      },
+    });
+  });
+  await restricted.goto(base + "/my-trip", { waitUntil: "networkidle" });
+  await restricted.getByLabel("Days to plan").selectOption("5");
+  assert.equal(await restricted.locator(".itinerary-day").count(), 5);
+  await restricted
+    .getByRole("button", { name: "Copy trip link", exact: true })
+    .click();
+  await restricted
+    .getByRole("status")
+    .filter({ hasText: "Select and copy" })
+    .waitFor();
+  assert.match(
+    await restricted.getByLabel("Your trip link").inputValue(),
+    /days=5/,
+  );
+  await restricted.close();
+  const corrupted = await browser.newPage();
+  await corrupted.addInitScript(() =>
+    localStorage.setItem("wvw-trip-v1", "invalid-json"),
+  );
+  await corrupted.goto(base + "/my-trip", { waitUntil: "networkidle" });
+  assert.equal(
+    await corrupted.getByLabel("First day in Mesa").inputValue(),
+    "2027-02-20",
+  );
+  assert.equal(await corrupted.locator(".itinerary-day").count(), 3);
+  await corrupted.close();
+  const splitDate = schedule.games.find(
+    (game) =>
+      game.home &&
+      schedule.games.some((other) => other.date === game.date && !other.home),
+  )?.date;
+  assert(splitDate, "Schedule contains a home/away split-squad day to verify");
+  await page.goto(
+    base + `/my-trip?trip=1&arrival=${splitDate}&days=2&experiences=game`,
+    { waitUntil: "networkidle" },
+  );
+  assert.match(
+    await page.locator(".itinerary-day").first().innerText(),
+    /Choose one game/,
+  );
+  assert.equal(
+    await page
+      .locator(".itinerary-day")
+      .first()
+      .locator(".itinerary-game")
+      .count(),
+    2,
+  );
+  console.log(
+    "✓ Blocked storage and clipboard, corrupted saved data, and split-squad choices",
+  );
   await page.goto(base + "/sloan-park", { waitUntil: "networkidle" });
   await page
     .getByRole("button", { name: "A blanket on the lawn", exact: true })

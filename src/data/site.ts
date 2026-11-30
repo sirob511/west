@@ -4,7 +4,7 @@ export const site = {
   url: "https://wrigleyvillewest.org",
   tagline: "Chicago baseball. Arizona sunshine.",
   description:
-    "An independent illustrated guide to Wrigleyville West in Mesa, Arizona. Plan your Cubs spring training trip: games, practice, autographs, family outings, hotels and getting around.",
+    "An independent illustrated destination guide and spring training experience planner for Wrigleyville West in Mesa, Arizona. Plan your Cubs vacation: games, practice, autographs, hotels, meals and time together.",
   disclosure:
     "WrigleyvilleWest.org is an independent visitor guide to Wrigleyville West in Mesa, Arizona. This website is not affiliated with, sponsored by, or endorsed by the Chicago Cubs, Major League Baseball, or Sloan Park.",
   lastReviewed: "2026-11-30",
@@ -12,10 +12,10 @@ export const site = {
 };
 
 export const nav = [
+  { href: "/sloan-park", label: "Game day" },
+  { href: "/experiences", label: "Experiences" },
   { href: "/plan-your-visit", label: "Plan your trip" },
-  { href: "/sloan-park", label: "Sloan Park" },
-  { href: "/spring-training", label: "Practice & autographs" },
-  { href: "/neighborhood", label: "Explore the area" },
+  { href: "/neighborhood", label: "The destination" },
 ];
 
 export const formatChecked = (iso: string) =>

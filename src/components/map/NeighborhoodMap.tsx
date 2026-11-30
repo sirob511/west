@@ -206,7 +206,7 @@ export function NeighborhoodMap({
                     }
                   />
                   <figcaption className="map-art-credit">
-                    Illustrated impression · not a photograph of this place
+                    Travel illustration · see the linked provider for property photos
                   </figcaption>
                 </figure>
               )}
@@ -251,7 +251,7 @@ export function NeighborhoodMap({
                       Check rooms
                     </BookingLink>
                   )}
-                  <a
+                  <a rel="noopener noreferrer" target="_blank"
                     className="text-link"
                     href={`https://www.google.com/maps/search/?api=1&query=${active.lat},${active.lng}`}
                   >

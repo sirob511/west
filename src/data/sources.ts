@@ -13,6 +13,70 @@ export type Source = {
 
 export const sources: Source[] = [
   {
+    id: "courtyard-pet-policy",
+    title: "Courtyard Mesa at Wrigleyville West: hotel information",
+    publisher: "Marriott",
+    url: "https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/overview/",
+    checked: "2026-11-30",
+    kind: "official",
+    supports:
+      "Pets welcome; $50 nonrefundable fee per stay and maximum two pets. No airport shuttle listed.",
+    note: "Confirm room eligibility, current fees, weight restrictions and unattended-pet rules directly before booking.",
+  },
+  {
+    id: "sheraton-pet-policy",
+    title: "Sheraton Mesa Hotel at Wrigleyville West: hotel information",
+    publisher: "Marriott",
+    url: "https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/overview/",
+    checked: "2026-11-30",
+    kind: "official",
+    supports:
+      "Dog-friendly rooms; $50 nonrefundable fee per stay, maximum two pets and listed 60 lb limit. No airport shuttle listed.",
+    note: "Confirm room eligibility, current fees and unattended-pet rules directly before booking.",
+  },
+  {
+    id: "mesa-park-rules",
+    title: "Mesa park rules",
+    publisher: "City of Mesa",
+    url: "https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Park-Rules",
+    checked: "2026-11-30",
+    kind: "government",
+    supports:
+      "Dogs must be controlled on a physical leash no longer than six feet; animals are excluded from playgrounds, including sand and woodchip areas; owners must clean up after pets.",
+  },
+  {
+    id: "phx-rideshare",
+    title: "Ride share at Phoenix Sky Harbor",
+    publisher: "Phoenix Sky Harbor International Airport",
+    url: "https://www.skyharbor.com/ground-transportation/ride-share/",
+    checked: "2026-11-30",
+    kind: "government",
+    supports:
+      "Rideshare services and designated terminal pickup locations; request a ride after collecting baggage.",
+  },
+  {
+    id: "marriott-courtyard-dining",
+    title: "Courtyard Mesa at Wrigleyville West: dining",
+    publisher: "Marriott",
+    url: "https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/dining/",
+    checked: "2026-11-30",
+    kind: "official",
+    supports:
+      "The Bistro offers breakfast and coffee at the Courtyard. Check current hours and menus before visiting.",
+  },
+  {
+    id: "abc15-sloan-tour",
+    title:
+      "Take a tour of Sloan Park, the spring training home of the Chicago Cubs",
+    publisher: "ABC15 Arizona",
+    url: "https://www.abc15.com/news/news-photo-gallery/take-a-tour-of-sloan-park-the-spring-training-home-of-the-chicago-cubs",
+    checked: "2026-11-30",
+    kind: "news",
+    supports:
+      "Documentary views of Sloan Park, including the replica marquee inside the First Base Gate.",
+    note: "Linked for context; no ABC15 photographs are copied or reused by this site.",
+  },
+  {
     id: "bcb-2026-visitor",
     title: "A visitor’s guide to 2026 Arizona spring training",
     publisher: "Al Yellon, Bleed Cubbie Blue",

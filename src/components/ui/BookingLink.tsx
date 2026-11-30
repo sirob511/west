@@ -13,9 +13,14 @@ export function BookingLink({
   return (
     <span className="booking-link">
       <a
+        target="_blank"
         className={className}
         href={link.href}
-        rel={link.affiliate ? "sponsored noopener" : "noopener"}
+        rel={
+          link.affiliate
+            ? "sponsored noopener noreferrer"
+            : "noopener noreferrer"
+        }
       >
         {children}
       </a>

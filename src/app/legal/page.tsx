@@ -31,6 +31,14 @@ export default function LegalPage() {
               information.
             </p>
             <p>
+              The trip planner stores your dates, travel preferences and selected
+              experiences in this browser’s local storage. It does not create an
+              account or a booking. Clearing this site’s browser data removes the
+              saved plan. Shared trip links contain those choices in the URL;
+              anyone you send the link to can read them. The server and hosting
+              provider receive the URL when a shared link is opened.
+            </p>
+            <p>
               The site is hosted on <strong>Vercel</strong>, and we use{" "}
               <strong>Vercel Web Analytics</strong> to count page views and see
               which pages are useful. According to Vercel, Web Analytics
@@ -40,7 +48,7 @@ export default function LegalPage() {
               sites, country, and device or browser type. Like any web host,
               Vercel processes standard request information, such as IP
               addresses, to deliver the site and keep it secure. See{" "}
-              <a href="https://vercel.com/docs/analytics/privacy-policy">
+              <a rel="noopener noreferrer" target="_blank" href="https://vercel.com/docs/analytics/privacy-policy">
                 Vercel&rsquo;s Web Analytics privacy notes
               </a>
               .
@@ -111,7 +119,7 @@ export default function LegalPage() {
             <ul className="mt-4 list-disc space-y-2 pl-5">
               <li>
                 Map geometry and place coordinates: ©{" "}
-                <a href="https://www.openstreetmap.org/copyright">
+                <a rel="noopener noreferrer" target="_blank" href="https://www.openstreetmap.org/copyright">
                   OpenStreetMap contributors
                 </a>
                 , available under the Open Database License (ODbL). Our maps are
@@ -119,7 +127,7 @@ export default function LegalPage() {
               </li>
               <li>
                 Drive-time estimates were calculated with the{" "}
-                <a href="https://project-osrm.org/">OSRM</a> routing engine on
+                <a rel="noopener noreferrer" target="_blank" href="https://project-osrm.org/">OSRM</a> routing engine on
                 OpenStreetMap data.
               </li>
               <li>

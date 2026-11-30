@@ -75,7 +75,7 @@ export default function SpringTrainingPage() {
               >
                 Find the practice fields
               </Link>
-              <a
+              <a rel="noopener noreferrer" target="_blank"
                 className="text-link"
                 href="https://www.mlb.com/cubs/sloan-park/schedule/practice"
               >

@@ -1,24 +1,25 @@
-import Image from "next/image";
-type Scene = "ballpark" | "park" | "stay" | "food";
+import { ExperienceArt, type ArtObject } from "./ExperienceArt";
+// Editorial objects, never fabricated scenes of actual destinations.
+const objects: Record<string, ArtObject> = {
+  ballpark: "practice",
+  park: "transport",
+  stay: "stay",
+  food: "food",
+};
 export function GuideArt({
   scene,
   className = "",
   eager = false,
 }: {
-  scene: Scene;
+  scene: "ballpark" | "park" | "stay" | "food";
   className?: string;
   eager?: boolean;
 }) {
   return (
-    <div className={`guide-art art-${scene} ${className}`} aria-hidden="true">
-      <Image
-        src="/illustrations/mesa-scenes.webp"
-        alt=""
-        loading={eager ? "eager" : "lazy"}
-        width={1536}
-        height={1024}
-        sizes="(max-width: 700px) 200vw, 100vw"
-      />
-    </div>
+    <ExperienceArt
+      object={objects[scene]}
+      className={className}
+      eager={eager}
+    />
   );
 }

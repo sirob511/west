@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { readFile } from "node:fs/promises";
 
 const base = process.argv[2] || "http://localhost:3000";
-const pages = ["/", "/neighborhood", "/sloan-park", "/spring-training", "/spring-training/2027", "/plan-your-visit", "/history", "/about", "/sources", "/legal"];
+const pages = ["/my-trip", "/experiences", "/do-you-need-a-car", "/where-to-stay", "/watch-practice", "/autographs", "/gear", "/food-and-drink", "/beyond-baseball", "/spring-training-with-a-dog", "/", "/neighborhood", "/sloan-park", "/spring-training", "/spring-training/2027", "/plan-your-visit", "/history", "/about", "/sources", "/legal"];
 const axeSource = await readFile(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
 
 const browser = await chromium.launch();
@@ -28,9 +28,11 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     if (serious.length || h1 !== 1) failures++;
     console.log(`${serious.length || h1 !== 1 ? "✗" : "✓"} ${label}: ${serious.length} serious/critical, ${minor.length} minor axe issues, ${h1} h1`);
     for (const v of [...serious, ...minor]) console.log(`    [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length}) e.g. ${v.nodes[0]?.target}`);
+    const badExternal = await page.locator("a[href]").evaluateAll(as => as.filter(a => /^https?:/.test(a.href) && new URL(a.href).origin !== location.origin && (a.target !== "_blank" || !a.relList.contains("noopener") || !a.relList.contains("noreferrer"))).map(a=>a.href));
+    if (badExternal.length) { console.log(`✗ external links missing new-tab protection: ${badExternal.join(", ")}`); failures++; }
     if (w === 1440) {
       for (const href of await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")))) {
-        if (href.startsWith("/") && !/\.(ics|txt|xml|png|svg)$/.test(href.split("#")[0])) internal.add(href.split("#")[0] || "/");
+        if (href.startsWith("/") && !/\.(ics|txt|xml|png|svg|pdf)$/.test(href.split("#")[0])) internal.add(href.split("#")[0] || "/");
         if (href.startsWith("#")) {
           const exists = await page.locator(`[id="${href.slice(1)}"]`).count();
           if (!exists) { console.log(`    ✗ broken in-page anchor ${href} on ${path}`); failures++; }

@@ -14,7 +14,8 @@
     "data:routes": "node scripts/build-routes.mjs",
     "art": "node scripts/build-art.mjs",
     "qa": "node scripts/qa.mjs",
-    "qa:guide": "node scripts/qa-guide.mjs"
+    "qa:guide": "node scripts/qa-guide.mjs",
+    "map:pdf": "node scripts/build-guide-map.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

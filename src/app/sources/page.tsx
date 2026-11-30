@@ -40,22 +40,22 @@ export default function SourcesPage() {
               Photography &amp; illustrations
             </h2>
             <p className="mt-4">
-              Real photographs are dated and credited. The painted scenes are
-              original AI-generated destination illustrations, not photographs
-              or precise representations of hotel amenities, restaurant
-              interiors or ballpark geometry.
+              Real photographs are dated and credited, including actual stadium signage
+              in context. The painted baseball objects, travel objects and dog illustration are original
+              AI-generated illustrations. We do not use fabricated scenery to
+              represent the ballpark, hotels or neighborhood.
             </p>
             <ul className="mt-5 space-y-4">
               <li>
                 <strong>Sloan Park, March 2023:</strong>{" "}
-                <a
+                <a rel="noopener noreferrer" target="_blank"
                   className="link"
                   href="https://commons.wikimedia.org/wiki/File:Sloan_Park_during_Spring_Training_(2023).jpg"
                 >
                   Photograph by Chew
                 </a>
                 ,{" "}
-                <a
+                <a rel="noopener noreferrer" target="_blank"
                   className="link"
                   href="https://creativecommons.org/licenses/by/4.0/"
                 >
@@ -63,23 +63,28 @@ export default function SourcesPage() {
                 </a>
                 . Resized and encoded as WebP; cropped by the page layout.
               </li>
+              <li><strong>Sloan Park grandstand, February 2017:</strong>{" "}
+                <a target="_blank" rel="noopener noreferrer" className="link" href="https://commons.wikimedia.org/wiki/File:Sloan_Park_(35676163164).jpg">Sloan Park by redlegsfan21</a>,{" "}
+                <a target="_blank" rel="noopener noreferrer" className="link" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.
+                Resized and converted to WebP; display crops vary. The adapted image remains available under the same license. Visible team signs are part of the photographed venue; no endorsement is implied.
+              </li>
               <li>
                 <strong>Riverview Lake, January 2024:</strong>{" "}
-                <a
+                <a rel="noopener noreferrer" target="_blank"
                   className="link"
                   href="https://www.flickr.com/photos/13769222@N02/53489870776"
                 >
                   PXL_20240126_224851829 by Max
                 </a>
                 ,{" "}
-                <a
+                <a rel="noopener noreferrer" target="_blank"
                   className="link"
                   href="https://creativecommons.org/licenses/by/2.0/"
                 >
                   CC BY 2.0
                 </a>
                 . Cropped WebP obtained from the{" "}
-                <a
+                <a rel="noopener noreferrer" target="_blank"
                   className="link"
                   href="https://outdoorsadventures4u.com/2026/11/11/riverview-lake-fishing-mesa-parking-shore-access/"
                 >
@@ -88,8 +93,9 @@ export default function SourcesPage() {
                 . No photographer endorsement is implied.
               </li>
               <li>
-                <strong>Painted panoramas and scenes:</strong> created with
-                OpenAI’s image generation tool for this guide. The maps use
+                <strong>Painted travel illustrations:</strong> created with
+                OpenAI’s image generation tool for this guide. Earlier invented
+                destination panoramas have been retired. The maps use
                 OpenStreetMap geography; the seating illustration is a
                 simplified orientation diagram.
               </li>
@@ -126,10 +132,10 @@ export default function SourcesPage() {
                         {s.publisher}
                       </p>
                       <h3 className="mt-1 text-lg font-semibold leading-snug">
-                        <a
+                        <a target="_blank"
                           href={s.url}
                           className="hover:text-brick hover:underline"
-                          rel="noopener"
+                          rel="noopener noreferrer"
                         >
                           {s.title} ↗
                         </a>

@@ -19,12 +19,12 @@ export function HeaderLinks() {
       <li>
         <Link
           className="header-schedule"
-          href="/spring-training/2027"
+          href="/my-trip"
           aria-current={
-            pathname === "/spring-training/2027" ? "page" : undefined
+            pathname === "/my-trip" ? "page" : undefined
           }
         >
-          2027 game dates
+          My trip →
         </Link>
       </li>
     </ul>

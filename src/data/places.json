@@ -27,7 +27,7 @@
       "Workouts on non-game days often run from about 9 a.m. to 12:30 p.m., but the schedule changes daily.",
       "Players aren't required to stop. Watch the edges, not the gaps."
     ],
-    "link": { "href": "/spring-training#practices", "label": "How to watch practice" },
+    "link": { "href": "/watch-practice", "label": "How to watch practice" },
     "sources": ["cubs-guide-2026", "mlb-faq-2026", "osm"],
     "public": true
   },
@@ -42,7 +42,7 @@
     "details": [
       "Parking is right next to these fields. In 2026 it was free on days with workouts but no game."
     ],
-    "link": { "href": "/spring-training#practices", "label": "How to watch practice" },
+    "link": { "href": "/watch-practice", "label": "How to watch practice" },
     "sources": ["cubs-guide-2026", "osm"],
     "public": true
   },
@@ -68,7 +68,7 @@
     "address": "2224 W. Rio Salado Pkwy., Mesa, AZ 85201",
     "summary": "A four-story, 129-room Marriott hotel built in 2020, directly across the street from Sloan Park. It has a restaurant and bar, plus an outdoor pool.",
     "details": [],
-    "link": { "href": "/plan-your-visit#stay", "label": "Where to stay" },
+    "link": { "href": "/where-to-stay", "label": "Where to stay" },
     "sources": ["travelweekly-courtyard", "mesa-chamber-courtyard", "osm"],
     "public": true
   },
@@ -81,7 +81,7 @@
     "address": "860 N. Riverview, Mesa, AZ 85201",
     "summary": "The first piece of Wrigleyville West to open, in April 2015. It's a four-story hotel with 180 rooms, a conference center, and Stats, a sports bar and grill.",
     "details": [],
-    "link": { "href": "/plan-your-visit#stay", "label": "Where to stay" },
+    "link": { "href": "/where-to-stay", "label": "Where to stay" },
     "sources": ["hospitality-design-sheraton", "hoteldesigns-sheraton", "marriott-sheraton-dining", "osm"],
     "public": true
   },
@@ -97,7 +97,7 @@
       "Open sunrise to 10 p.m.",
       "Splash pad hours vary by season. Check the city's page before you go, since it sometimes closes for maintenance."
     ],
-    "link": { "href": "/plan-your-visit#families", "label": "With kids" },
+    "link": { "href": "/beyond-baseball", "label": "With kids" },
     "sources": ["mesa-riverview-park"],
     "public": true
   },
@@ -112,7 +112,7 @@
     "details": [
       "The nearest cluster of sit-down restaurants to the ballpark."
     ],
-    "link": { "href": "/plan-your-visit#eat", "label": "Eating and gathering" },
+    "link": { "href": "/food-and-drink", "label": "Eating and gathering" },
     "sources": ["wikipedia-mesa-riverview", "selectmesa-riverview", "cubs-transportation-2026", "osm"],
     "public": true
   },
@@ -138,7 +138,7 @@
     "address": "1422 W. Bass Pro Dr., Mesa, AZ 85201",
     "summary": "A hotel on the far side of Mesa Riverview. The ballpark is walkable from here, but the walk is longer than from the two Wrigleyville West hotels.",
     "details": [],
-    "link": { "href": "/plan-your-visit#stay", "label": "Where to stay" },
+    "link": { "href": "/where-to-stay", "label": "Where to stay" },
     "sources": ["hyatt-place-faq", "osm"],
     "public": true
   }

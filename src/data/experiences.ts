@@ -1,0 +1,77 @@
+export const experiences = [
+  {
+    id: "game",
+    title: "Catch a Cubs game",
+    short: "Game day",
+    href: "/sloan-park",
+    object: "practice",
+    description: "Pick your date. Find your shade. Make an afternoon of it.",
+  },
+  {
+    id: "practice",
+    title: "Watch practice",
+    short: "Practice",
+    href: "/watch-practice",
+    object: "practice",
+    description:
+      "Start on the backfields, with a little room for the unexpected.",
+  },
+  {
+    id: "autographs",
+    title: "Try for an autograph",
+    short: "Autographs",
+    href: "/autographs",
+    object: "autographs",
+    description: "Where to look, what to bring, and what to expect.",
+  },
+  {
+    id: "gear",
+    title: "Bring home a memory",
+    short: "Gear",
+    href: "/gear",
+    object: "gear",
+    description: "Make a ballpark shopping stop part of your game day.",
+  },
+  {
+    id: "stay",
+    title: "Stay a short walk away",
+    short: "Hotel",
+    href: "/where-to-stay",
+    object: "stay",
+    description: "Two nearby hotels. Less driving. More time together.",
+  },
+  {
+    id: "food",
+    title: "Make time for a meal",
+    short: "Food & drink",
+    href: "/food-and-drink",
+    object: "food",
+    description: "Coffee before practice. A relaxed dinner after the game.",
+  },
+  {
+    id: "family",
+    title: "Explore between games",
+    short: "Between games",
+    href: "/beyond-baseball",
+    object: "transport",
+    description: "Park time for little legs, lake walks and a change of pace.",
+  },
+  {
+    id: "transport",
+    title: "Leave the rental car",
+    short: "Getting around",
+    href: "/do-you-need-a-car",
+    object: "transport",
+    description: "Stay by Sloan Park and walk to your Cubs weekend.",
+  },
+  {
+    id: "dog",
+    title: "Bring your dog",
+    short: "With a dog",
+    href: "/spring-training-with-a-dog",
+    object: "dog",
+    description:
+      "A hotel that welcomes dogs, care during games, and time outside.",
+  },
+] as const;
+export type ExperienceId = (typeof experiences)[number]["id"];

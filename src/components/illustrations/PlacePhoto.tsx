@@ -1,5 +1,17 @@
 import Image from "next/image";
 const photos = {
+  grandstand: {
+    src: "/photos/sloan-park-grandstand-2017.webp",
+    alt: "Sloan Park grandstand in February 2017, with Cubs lettering on the scoreboard and team signs on the stadium fascia, photographed from the outfield side.",
+    caption: "Sloan Park grandstand, February 2017",
+    author: "redlegsfan21",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Sloan_Park_(35676163164).jpg",
+    license: "https://creativecommons.org/licenses/by-sa/2.0/",
+    licenseName: "CC BY-SA 2.0",
+    width: 1400,
+    height: 1051,
+  },
   ballpark: {
     src: "/photos/sloan-park-2023.webp",
     alt: "The field, outfield lawn and grandstands at Sloan Park before a spring training game in March 2023.",
@@ -31,7 +43,7 @@ export function PlacePhoto({
 }: {
   className?: string;
   eager?: boolean;
-  place?: "ballpark" | "park";
+  place?: "ballpark" | "park" | "grandstand";
 }) {
   const p = photos[place];
   return (
@@ -45,8 +57,15 @@ export function PlacePhoto({
         sizes="(max-width: 760px) 100vw, 650px"
       />
       <figcaption>
-        {p.caption} · <a href={p.source}>{p.author}</a> ·{" "}
-        <a href={p.license}>{p.licenseName}</a> · resized / cropped
+        {p.caption} ·{" "}
+        <a rel="noopener noreferrer" target="_blank" href={p.source}>
+          {p.author}
+        </a>{" "}
+        ·{" "}
+        <a rel="noopener noreferrer" target="_blank" href={p.license}>
+          {p.licenseName}
+        </a>{" "}
+        · resized / cropped
       </figcaption>
     </figure>
   );

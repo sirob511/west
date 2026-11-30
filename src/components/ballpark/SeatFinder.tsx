@@ -133,6 +133,8 @@ export function SeatFinder() {
             <p>{area.shade}</p>
           </div>
           <a
+            rel="noopener noreferrer"
+            target="_blank"
             className="text-link"
             href="https://map.3ddigitalvenue.com/chicago-cubs-sloanpark"
           >

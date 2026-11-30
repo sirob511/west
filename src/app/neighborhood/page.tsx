@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
 import { PageHero } from "@/components/ui/PageHero";
+import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
 import { GuideArt } from "@/components/illustrations/GuideArt";
 import { NeighborhoodExplorer } from "@/components/map/NeighborhoodExplorer";
 import { SourceRefs } from "@/components/ui/Sources";
@@ -28,6 +29,7 @@ export default function NeighborhoodPage() {
         <h2 id="map-heading" className="sr-only">
           Explore the neighborhood map
         </h2>
+        <div className="download-map-callout"><div><h2>Take the neighborhood with you.</h2><p>A large, two-page map with a numbered key to the places and visitor facilities.</p></div><a className="btn btn-primary" href="/downloads/wrigleyville-west-map.pdf" download>Download the PDF map ↓</a></div>
         <NeighborhoodExplorer priority />
       </section>
       <section className="guide-wrap guide-section" id="places">
@@ -41,7 +43,7 @@ export default function NeighborhoodPage() {
         </div>
         <article className="place-feature">
           <div className="place-feature-art">
-            <GuideArt scene="park" />
+            <PlacePhoto place="park" />
           </div>
           <div>
             <p className="eyebrow">A slower kind of afternoon</p>
@@ -57,7 +59,7 @@ export default function NeighborhoodPage() {
               <span>Free park outing</span>
               <span>Check seasonal splash-pad hours</span>
             </div>
-            <Link href="/plan-your-visit#families" className="text-link">
+            <Link href="/beyond-baseball" className="text-link">
               Plan some park time
             </Link>
           </div>
@@ -80,7 +82,7 @@ export default function NeighborhoodPage() {
               <span>Main fields: about 5 minutes on foot</span>
               <span>Workouts vary daily</span>
             </div>
-            <Link href="/spring-training#practices" className="text-link">
+            <Link href="/watch-practice" className="text-link">
               How to watch practice
             </Link>
           </div>

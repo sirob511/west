@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
 import { PageHero } from "@/components/ui/PageHero";
-import { GuideArt } from "@/components/illustrations/GuideArt";
+import { SaveExperience } from "@/components/planner/SaveExperience";
 import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
 import { SeatFinder } from "@/components/ballpark/SeatFinder";
 import { PackingList } from "@/components/guide/PackingList";
@@ -46,7 +46,7 @@ export default function SloanParkPage() {
       />
       <div className="guide-wrap ballpark-opening">
         <PageHero
-          eyebrow="The ballpark field guide"
+          eyebrow="Your Cubs game day"
           title={
             <>
               Sloan Park.
@@ -58,6 +58,7 @@ export default function SloanParkPage() {
           lede="A seat in the sun, a little shade, and baseball at an easier pace. Here’s how to make the most of a spring afternoon in Mesa."
         >
           <div className="intro-actions">
+            <SaveExperience id="game" />
             <a href="#seating" className="btn btn-primary">
               Find your kind of seat
             </a>
@@ -66,12 +67,7 @@ export default function SloanParkPage() {
             </Link>
           </div>
         </PageHero>
-        <figure>
-          <GuideArt scene="ballpark" eager />
-          <figcaption className="ballpark-caption">
-            Original illustration · an impression of the ballpark
-          </figcaption>
-        </figure>
+        <PlacePhoto eager />
       </div>
       <div className="guide-wrap ballpark-nav">
         <nav className="guide-jumps" aria-label="On this page">
@@ -155,6 +151,8 @@ export default function SloanParkPage() {
               </h2>
             </div>
             <a
+              rel="noopener noreferrer"
+              target="_blank"
               className="text-link"
               href="https://www.mlb.com/cubs/sloan-park/guide"
             >
@@ -214,6 +212,8 @@ export default function SloanParkPage() {
         </div>
         <div className="gate-actions">
           <a
+            rel="noopener noreferrer"
+            target="_blank"
             href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona"
             className="btn btn-secondary"
           >
@@ -223,6 +223,8 @@ export default function SloanParkPage() {
             Parking & getting here
           </Link>
           <a
+            rel="noopener noreferrer"
+            target="_blank"
             href="https://www.mlb.com/cubs/sloan-park/guide/accessibility"
             className="text-link"
           >
@@ -234,6 +236,35 @@ export default function SloanParkPage() {
           before traveling.
         </p>
         <SourceRefs ids={["cubs-guide-2026", "cubs-transportation-2026"]} />
+      </section>
+      <section className="guide-wrap guide-section destination-feature">
+        <PlacePhoto place="grandstand" />
+        <div>
+          <p className="eyebrow">A familiar feeling, a different ballpark</p>
+          <h2>
+            Chicago’s team.
+            <br />
+            <em>Your Mesa afternoon.</em>
+          </h2>
+          <p>
+            The grandstand, Cubs signs and scoreboard are part of the actual
+            place. This dated photograph shows them in context, so you can
+            picture a real ballpark visit.
+          </p>
+          <p>
+            For a family photo, look for the replica marquee inside First Base
+            Gate when access allows. Leave time for it as part of your game-day
+            visit.
+          </p>
+          <a
+            href="https://www.abc15.com/news/news-photo-gallery/take-a-tour-of-sloan-park-the-spring-training-home-of-the-chicago-cubs"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            See the ballpark photo tour ↗
+          </a>
+        </div>
       </section>
       <section id="beyond-game" className="pale-section">
         <div className="guide-wrap two-column">
@@ -250,7 +281,7 @@ export default function SloanParkPage() {
                 The backfields sit west of the stadium. Check that day’s workout
                 schedule and public access before making an early start.
               </p>
-              <Link href="/spring-training#practices" className="text-link">
+              <Link href="/watch-practice" className="text-link">
                 Practice fields & autograph opportunities
               </Link>
               <h3>After: let the kids set the pace</h3>
@@ -258,7 +289,7 @@ export default function SloanParkPage() {
                 Head to Riverview Park for a lake walk or playground time, or
                 keep dinner close and wander back to your hotel.
               </p>
-              <Link href="/plan-your-visit#families" className="text-link">
+              <Link href="/beyond-baseball" className="text-link">
                 Plan the rest of your day
               </Link>
             </div>

@@ -1,7 +1,27 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
 
-const routes: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
+const routes: {
+  path: string;
+  priority: number;
+  changeFrequency: "weekly" | "monthly" | "yearly";
+}[] = [
+  ...[
+    "/my-trip",
+    "/experiences",
+    "/do-you-need-a-car",
+    "/where-to-stay",
+    "/watch-practice",
+    "/autographs",
+    "/gear",
+    "/food-and-drink",
+    "/beyond-baseball",
+    "/spring-training-with-a-dog",
+  ].map((path) => ({
+    path,
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+  })),
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/neighborhood", priority: 0.9, changeFrequency: "monthly" },
   { path: "/sloan-park", priority: 0.9, changeFrequency: "monthly" },

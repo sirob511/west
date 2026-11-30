@@ -18,7 +18,11 @@ export function NeighborhoodExplorer({
       />
       <p className="map-attribution">
         Geography ©{" "}
-        <a href="https://www.openstreetmap.org/copyright">
+        <a
+          rel="noopener noreferrer"
+          target="_blank"
+          href="https://www.openstreetmap.org/copyright"
+        >
           OpenStreetMap contributors
         </a>
         . North is up. Walking times are estimates from the south side of Sloan

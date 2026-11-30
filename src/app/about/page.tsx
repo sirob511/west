@@ -33,13 +33,12 @@ export default function AboutPage() {
               Why this site exists
             </h2>
             <p className="mt-4">
-              Spring training is one of the best traditions in baseball, but the
-              practical information about it is spread all over: official pages,
-              old forum threads, hotel listings and secondhand advice. We wanted
-              one place that explains Wrigleyville West the way a good guidebook
-              would. It should be clear, current, honest about what isn&rsquo;t
-              known, and nice enough to browse even when you aren&rsquo;t
-              planning a trip.
+              This began with the questions a family asks before a Cubs vacation:
+              Do we need a car? Where should we stay? Can we watch practice?
+              WrigleyvilleWest.org is an independent destination guide and spring
+              training experience planner. Wikipedia tells you what Sloan Park is.
+              Google Maps tells you where it is. We help you plan how to have an
+              amazing Cubs spring training vacation in Wrigleyville West.
             </p>
 
             <h2
@@ -96,9 +95,10 @@ export default function AboutPage() {
               About the illustrations and maps
             </h2>
             <p className="mt-4">
-              The painted destination scenes were created with OpenAI’s image
-              generation tool for this guide. They are artistic impressions, not
-              photographs, hotel representations or navigation maps. The seating
+              The painted baseball and travel objects were created with OpenAI’s
+              image generation tool. Real, dated photographs show actual places;
+              we do not use invented landscapes or hotel facilities to set
+              expectations about the destination. The seating
               diagram is a simplified orientation, not a section-level shade
               prediction. Map geography comes from OpenStreetMap; walking times
               are estimates from its path network. Real photographs are credited

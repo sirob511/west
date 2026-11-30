@@ -46,4 +46,6 @@ External websites open in a new tab with `noopener noreferrer`; affiliate links 
 
 Real photographs establish expectations about actual places, facilities and scenery. Generated still-life illustrations may support planning and editorial storytelling. Do not use fabricated vistas, invented facilities or generated hotel/stadium scenes as representations of real destinations. Maps and diagrams must reflect verified information and be labeled when schematic.
 
+Use a light baseball thread in the illustrations: a glove, a baseball, a plain cap, or a ball beside a dog's travel bowl. Keep it understated and free of team insignia. The guide should feel connected to a baseball vacation without turning every object into merchandise.
+
 Documentary photographs may show Cubs signs and marks where they actually appear at the destination. Preserve that context and credit the photographer under a verified license permitting our intended use. Do not extract marks, add fictional signs or use team insignia as our branding. A photo license does not itself grant trademark rights or establish endorsement.

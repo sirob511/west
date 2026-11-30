@@ -1,3 +1,4 @@
+import { experiences } from "@/data/experiences";
 import { site, nav } from "@/data/site";
 import { games, homeGames, keyDates, longDate } from "@/data/schedule";
 import { mapPlaces, driving } from "@/lib/places";
@@ -19,7 +20,10 @@ export function llmsSummary() {
     "",
     "## Guide pages",
     "",
-    `- [Home](${abs("/")}): first-trip questions, nearby hotels, 2027 game dates and a family day plan`,
+    `- [Home](${abs("/")}): answer-first planning, experiences, nearby hotels and 2027 game dates`,
+    `- [My trip](${abs("/my-trip")}): choose dates, save experiences, share and print a suggested itinerary`,
+    ...experiences.map(e => `- [${e.title}](${abs(e.href)}): ${e.description}`),
+    `- [Printable destination map](${abs("/downloads/wrigleyville-west-map.pdf")}): two-page area map and facilities key`,
     ...nav.map((n) => `- [${n.label}](${abs(n.href)})`),
     `- [2027 Spring Training Schedule](${abs("/spring-training/2027")}): all ${games.length} games, Arizona times`,
     `- [Sources](${abs("/sources")}): every source with verification dates`,
