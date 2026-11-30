@@ -186,42 +186,42 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
 <title id="t">${FRAME.title}</title>
 <desc id="d">Streets, parks, water and buildings around Sloan Park, Riverview Park and Mesa Riverview, drawn from OpenStreetMap data. © OpenStreetMap contributors.</desc>
 <defs>
-<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9c49a" opacity=".55"/></pattern>
-<pattern id="sand" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#c9a870" opacity=".6"/><circle cx="8" cy="7" r=".8" fill="#c9a870" opacity=".5"/></pattern>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#e0e4d5" opacity=".55"/></pattern>
+<pattern id="sand" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#c9cfb9" opacity=".6"/><circle cx="8" cy="7" r=".8" fill="#c9cfb9" opacity=".5"/></pattern>
 <pattern id="mow" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="12" fill="#8fb27a"/><rect x="6" width="6" height="12" fill="#86aa71"/></pattern>
 <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#d8c8a6" stroke-width="2"/></pattern>
 </defs>
 <style>
-.lbl-major{font:700 14px/1 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.18em;fill:#7a3a24;paint-order:stroke;stroke:#f6ecd6;stroke-width:4px}
-.lbl-minor{font:600 11px/1 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.14em;fill:#6b5a45;paint-order:stroke;stroke:#f6ecd6;stroke-width:3.5px}
-.lbl-fwy{font:700 15px/1 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.16em;fill:#f6ecd6;paint-order:stroke;stroke:#8e4a36;stroke-width:5px}
+.lbl-major{font:700 14px/1 Arial,sans-serif;letter-spacing:.18em;fill:#5f7156;paint-order:stroke;stroke:#f0f0e5;stroke-width:4px}
+.lbl-minor{font:600 11px/1 Arial,sans-serif;letter-spacing:.14em;fill:#76826c;paint-order:stroke;stroke:#f0f0e5;stroke-width:3.5px}
+.lbl-fwy{font:700 15px/1 Arial,sans-serif;letter-spacing:.16em;fill:#f0f0e5;paint-order:stroke;stroke:#a5b39b;stroke-width:5px}
 .lbl-area{font:italic 600 20px/1 Fraunces,Georgia,serif;fill:#2d5873;opacity:.85;letter-spacing:.06em}
 </style>
-<rect width="${W}" height="${H}" fill="#f6ecd6"/>
+<rect width="${W}" height="${H}" fill="#f0f0e5"/>
 <rect width="${W}" height="${H}" fill="url(#dots)"/>
-<g fill="#efe0bf">${join(layers.retail.map((d) => `<path d="${d}"/>`))}</g>
-<g stroke="#e4cf9e" stroke-width="70" stroke-linecap="round" stroke-linejoin="round" fill="none">${join(layers.river.map((d) => `<path d="${d}"/>`))}</g>
+<g fill="#e5e7db">${join(layers.retail.map((d) => `<path d="${d}"/>`))}</g>
+<g stroke="#d9dec7" stroke-width="70" stroke-linecap="round" stroke-linejoin="round" fill="none">${join(layers.river.map((d) => `<path d="${d}"/>`))}</g>
 <g stroke="url(#sand)" stroke-width="70" stroke-linecap="round" stroke-linejoin="round" fill="none">${join(layers.river.map((d) => `<path d="${d}"/>`))}</g>
-<g fill="#e9dcc0" stroke="#d6c39b" stroke-width="1">${join(layers.parking.map((d) => `<path d="${d}"/>`))}</g>
-<g fill="#b9cf9c" stroke="#8fae78" stroke-width="1.2">${join(layers.park.map((d) => `<path d="${d}"/>`))}</g>
-<g fill="url(#mow)" stroke="#f6ecd6" stroke-width="2">${join(layers.pitch.map((d) => `<path d="${d}"/>`))}</g>
-<g fill="#7fb6c9" stroke="#4f8ca3" stroke-width="1.5">${join(layers.water.map((d) => `<path d="${d}"/>`))}</g>
-<g fill="none" stroke="#c96f4f" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round">${join(layers.stadium.map((d) => `<path d="${d}"/>`))}</g>
+<g fill="#e8eade" stroke="#d7dccb" stroke-width="1">${join(layers.parking.map((d) => `<path d="${d}"/>`))}</g>
+<g fill="#bdcea2" stroke="#88a571" stroke-width="1.2">${join(layers.park.map((d) => `<path d="${d}"/>`))}</g>
+<g fill="url(#mow)" stroke="#f0f0e5" stroke-width="2">${join(layers.pitch.map((d) => `<path d="${d}"/>`))}</g>
+<g fill="#a0c7cb" stroke="#729eaa" stroke-width="1.5">${join(layers.water.map((d) => `<path d="${d}"/>`))}</g>
+<g fill="none" stroke="#b68763" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round">${join(layers.stadium.map((d) => `<path d="${d}"/>`))}</g>
 <g fill="none" stroke="#fffaf0" stroke-width="3">${join(layers.service.map((d) => `<path d="${d}"/>`))}</g>
-<g fill="none" stroke="#c7a77a" stroke-width="1.3" stroke-dasharray="3 3" opacity=".8">${join(layers.foot.map((d) => `<path d="${d}"/>`))}</g>
+<g fill="none" stroke="#b9c6ad" stroke-width="1.3" stroke-dasharray="3 3" opacity=".8">${join(layers.foot.map((d) => `<path d="${d}"/>`))}</g>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<g stroke="#e3cfa6" stroke-width="9">${join(layers.minor.map((d) => `<path d="${d}"/>`))}</g>
+<g stroke="#e2e5d8" stroke-width="9">${join(layers.minor.map((d) => `<path d="${d}"/>`))}</g>
 <g stroke="#fffaf0" stroke-width="6">${join(layers.minor.map((d) => `<path d="${d}"/>`))}</g>
-<g stroke="#b7563a" stroke-width="15">${join(layers.major.map((d) => `<path d="${d}"/>`))}</g>
-<g stroke="#f3c98b" stroke-width="10.5">${join(layers.major.map((d) => `<path d="${d}"/>`))}</g>
-<g stroke="#8e4a36" stroke-width="7">${join(layers.link.map((d) => `<path d="${d}"/>`))}</g>
-<g stroke="#e48f6a" stroke-width="4">${join(layers.link.map((d) => `<path d="${d}"/>`))}</g>
-<g stroke="#8e4a36" stroke-width="13">${join(layers.motorway.map((d) => `<path d="${d}"/>`))}</g>
-<g stroke="#d9734f" stroke-width="8.5">${join(layers.motorway.map((d) => `<path d="${d}"/>`))}</g>
+<g stroke="#abb8a2" stroke-width="15">${join(layers.major.map((d) => `<path d="${d}"/>`))}</g>
+<g stroke="#edf0e5" stroke-width="10.5">${join(layers.major.map((d) => `<path d="${d}"/>`))}</g>
+<g stroke="#a5b39b" stroke-width="7">${join(layers.link.map((d) => `<path d="${d}"/>`))}</g>
+<g stroke="#f8f7ed" stroke-width="4">${join(layers.link.map((d) => `<path d="${d}"/>`))}</g>
+<g stroke="#a5b39b" stroke-width="13">${join(layers.motorway.map((d) => `<path d="${d}"/>`))}</g>
+<g stroke="#e6eadb" stroke-width="8.5">${join(layers.motorway.map((d) => `<path d="${d}"/>`))}</g>
 </g>
-<g fill="#ecdcbc" stroke="#c9ad83" stroke-width=".6">${join(layers.buildings.map((d) => `<path d="${d}"/>`))}</g>
-<g transform="translate(2.5 3)" fill="#c9a67b" opacity=".55">${join(layers.bigBuildings.map((d) => `<path d="${d}"/>`))}</g>
-<g fill="#ecd3ad" stroke="#8d6b4a" stroke-width="1.2">${join(layers.bigBuildings.map((d) => `<path d="${d}"/>`))}</g>
+<g fill="#dce2d0" stroke="#bac6ac" stroke-width=".6">${join(layers.buildings.map((d) => `<path d="${d}"/>`))}</g>
+<g transform="translate(2.5 3)" fill="#a9b89a" opacity=".55">${join(layers.bigBuildings.map((d) => `<path d="${d}"/>`))}</g>
+<g fill="#dee4d2" stroke="#8c9f7c" stroke-width="1.2">${join(layers.bigBuildings.map((d) => `<path d="${d}"/>`))}</g>
 <g>${join(labels)}</g>
 </svg>`;
 

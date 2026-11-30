@@ -90,7 +90,7 @@ export const gates = [
   { name: "Home Plate Gate", side: "Southwest", note: "Has the reverse ATM, where you can turn cash into a payment card." },
   { name: "First Base Gate", side: "South", note: "Fan Services is just inside. The free game-day shuttles stop here." },
   { name: "Right Field Gate", side: "Southeast", note: "Closest to the rideshare zone across Sheffield Ave. The smoking area is nearby." },
-  { name: "Center Field Gate", side: "North", note: "The accessible golf-cart shuttle from the lots stops here." },
+  { name: "Center Field Gate", side: "North", note: "North-side entrance near the outfield. Follow current signage for accessible shuttle stops." },
 ];
 
 export type Policy = { topic: string; rule: string; tip?: string };

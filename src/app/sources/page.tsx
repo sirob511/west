@@ -35,29 +35,117 @@ export default function SourcesPage() {
       />
       <section className="py-16 sm:py-20">
         <Container className="max-w-5xl">
+          <section id="image-credits" className="mb-14">
+            <h2 className="display text-3xl font-semibold">
+              Photography &amp; illustrations
+            </h2>
+            <p className="mt-4">
+              Real photographs are dated and credited. The painted scenes are
+              original AI-generated destination illustrations, not photographs
+              or precise representations of hotel amenities, restaurant
+              interiors or ballpark geometry.
+            </p>
+            <ul className="mt-5 space-y-4">
+              <li>
+                <strong>Sloan Park, March 2023:</strong>{" "}
+                <a
+                  className="link"
+                  href="https://commons.wikimedia.org/wiki/File:Sloan_Park_during_Spring_Training_(2023).jpg"
+                >
+                  Photograph by Chew
+                </a>
+                ,{" "}
+                <a
+                  className="link"
+                  href="https://creativecommons.org/licenses/by/4.0/"
+                >
+                  CC BY 4.0
+                </a>
+                . Resized and encoded as WebP; cropped by the page layout.
+              </li>
+              <li>
+                <strong>Riverview Lake, January 2024:</strong>{" "}
+                <a
+                  className="link"
+                  href="https://www.flickr.com/photos/13769222@N02/53489870776"
+                >
+                  PXL_20240126_224851829 by Max
+                </a>
+                ,{" "}
+                <a
+                  className="link"
+                  href="https://creativecommons.org/licenses/by/2.0/"
+                >
+                  CC BY 2.0
+                </a>
+                . Cropped WebP obtained from the{" "}
+                <a
+                  className="link"
+                  href="https://outdoorsadventures4u.com/2026/11/11/riverview-lake-fishing-mesa-parking-shore-access/"
+                >
+                  attributed Riverview Lake article
+                </a>
+                . No photographer endorsement is implied.
+              </li>
+              <li>
+                <strong>Painted panoramas and scenes:</strong> created with
+                OpenAI’s image generation tool for this guide. The maps use
+                OpenStreetMap geography; the seating illustration is a
+                simplified orientation diagram.
+              </li>
+              <li>
+                <strong>Typography:</strong> Fraunces and DM Sans, under the SIL
+                Open Font License. DM Sans is hosted locally; the license is
+                included with the font files.
+              </li>
+            </ul>
+          </section>
           {groups.map((g) => {
             const list = sources.filter((s) => s.kind === g.kind);
             if (!list.length) return null;
             return (
-              <section key={g.kind} aria-labelledby={`g-${g.kind}`} className="mb-14">
-                <h2 id={`g-${g.kind}`} className="display border-b-[3px] border-double border-ink pb-2 text-3xl font-semibold">
+              <section
+                key={g.kind}
+                aria-labelledby={`g-${g.kind}`}
+                className="mb-14"
+              >
+                <h2
+                  id={`g-${g.kind}`}
+                  className="display border-b-[3px] border-double border-ink pb-2 text-3xl font-semibold"
+                >
                   {g.title}
                 </h2>
                 <ul className="divide-y-2 divide-dashed divide-sand-deep">
                   {list.map((s) => (
-                    <li key={s.id} id={s.id} className="scroll-mt-28 py-5 target:bg-peach/40">
-                      <p className="label text-[0.72rem] text-terracotta">{s.publisher}</p>
+                    <li
+                      key={s.id}
+                      id={s.id}
+                      className="scroll-mt-28 py-5 target:bg-peach/40"
+                    >
+                      <p className="label text-[0.72rem] text-terracotta">
+                        {s.publisher}
+                      </p>
                       <h3 className="mt-1 text-lg font-semibold leading-snug">
-                        <a href={s.url} className="hover:text-brick hover:underline" rel="noopener">
+                        <a
+                          href={s.url}
+                          className="hover:text-brick hover:underline"
+                          rel="noopener"
+                        >
                           {s.title} ↗
                         </a>
                       </h3>
                       <p className="mt-1.5 leading-relaxed text-ink-soft">
-                        <span className="font-semibold text-ink">Supports: </span>
+                        <span className="font-semibold text-ink">
+                          Supports:{" "}
+                        </span>
                         {s.supports}
                       </p>
-                      {s.note ? <p className="mt-1 text-sm text-ink-soft">{s.note}</p> : null}
-                      <p className="mt-1.5 text-sm text-ink-soft">Checked {formatChecked(s.checked)}</p>
+                      {s.note ? (
+                        <p className="mt-1 text-sm text-ink-soft">{s.note}</p>
+                      ) : null}
+                      <p className="mt-1.5 text-sm text-ink-soft">
+                        Checked {formatChecked(s.checked)}
+                      </p>
                     </li>
                   ))}
                 </ul>

@@ -12,6 +12,38 @@ export type Source = {
 };
 
 export const sources: Source[] = [
+  {
+    id: "bcb-2026-visitor",
+    title: "A visitor’s guide to 2026 Arizona spring training",
+    publisher: "Al Yellon, Bleed Cubbie Blue",
+    url: "https://www.bleedcubbieblue.com/chicago-cubs-spring-training/201926/2026-arizona-spring-training-visitors-guide",
+    checked: "2026-11-30",
+    kind: "news",
+    supports:
+      "First-hand 2026 account of a kids-only autograph area near Field 1 and occasional player stops near the Home Plate Gate.",
+    note: "Visitor report, not official access policy. Locations and age rules must be reconfirmed on the day.",
+  },
+  {
+    id: "spring-connection-autographs",
+    title: "Cubs Spring Training Autographs",
+    publisher: "Spring Training Connection",
+    url: "https://www.springtrainingconnection.com/autographs/cubs.html",
+    checked: "2026-11-30",
+    kind: "reference",
+    supports:
+      "Photographic visitor guide to the player walkway near the Home Plate Gate.",
+    note: "Undated location reference only. Its older re-entry advice is not used; the 2026 official guide does not permit re-entry.",
+  },
+  {
+    id: "cubs-workouts",
+    title: "Spring Training Workout Schedule",
+    publisher: "Chicago Cubs (MLB.com)",
+    url: "https://www.mlb.com/cubs/sloan-park/schedule/practice",
+    checked: "2026-11-30",
+    kind: "official",
+    supports:
+      "Official daily practice schedule destination. No 2027 workout times were published at review.",
+  },
   // Official club / league
   {
     id: "cubs-guide-2026",
@@ -40,7 +72,8 @@ export const sources: Source[] = [
     url: "https://www.mlb.com/news/cubs-2026-spring-training-information-faq",
     checked: "2026-11-30",
     kind: "official",
-    supports: "2026 report dates, practice-field viewing across Clark Street, walking path between fields and stadium.",
+    supports:
+      "2026 report dates, practice-field viewing across Clark Street, walking path between fields and stadium.",
   },
   {
     id: "cubs-rooftop",
@@ -76,7 +109,8 @@ export const sources: Source[] = [
     url: "https://www.mlb.com/press-release/press-release-mlb-announces-2027-spring-training-schedule",
     checked: "2026-11-30",
     kind: "official",
-    supports: "All clubs open Cactus and Grapefruit League play on Feb. 19, 2027.",
+    supports:
+      "All clubs open Cactus and Grapefruit League play on Feb. 19, 2027.",
   },
   {
     id: "statsapi-2027",
@@ -85,7 +119,8 @@ export const sources: Source[] = [
     url: "https://statsapi.mlb.com/api/v1/schedule?sportId=1&teamId=112&gameType=S,E&season=2027&hydrate=venue(location)",
     checked: "2026-11-30",
     kind: "data",
-    supports: "Game-by-game dates, opponents, home/away and venues for 2027. Start times are listed but not yet confirmed by the club.",
+    supports:
+      "Game-by-game dates, opponents, home/away and venues for 2027. Start times are listed but not yet confirmed by the club.",
   },
   {
     id: "statsapi-venues-2027",
@@ -94,7 +129,8 @@ export const sources: Source[] = [
     url: "https://statsapi.mlb.com/api/v1/teams?sportId=1&season=2027&hydrate=springVenue(location),springLeague",
     checked: "2026-11-30",
     kind: "data",
-    supports: "Which Cactus League clubs train at which ballpark in 2027, and ballpark coordinates.",
+    supports:
+      "Which Cactus League clubs train at which ballpark in 2027, and ballpark coordinates.",
   },
   {
     id: "brewers-2027-release",
@@ -112,21 +148,25 @@ export const sources: Source[] = [
     url: "https://chicago.suntimes.com/cubs/2026/07/16/cubs-2027-schedule-opening-day-wrigley-field-all-star-game-crosstown-games-white-sox",
     checked: "2026-11-30",
     kind: "news",
-    supports: "Cubs open the 2027 regular season March 25 vs. Cleveland at Wrigley Field.",
+    supports:
+      "Cubs open the 2027 regular season March 25 vs. Cleveland at Wrigley Field.",
   },
   {
     id: "ap-labor-2026",
-    title: "MLB's 2027 season threatened with lockout looming when labor deal expires Dec. 1",
+    title:
+      "MLB's 2027 season threatened with lockout looming when labor deal expires Dec. 1",
     publisher: "Associated Press (via KSL)",
     url: "https://www.ksl.com/article/51642422/mlbs-2027-season-threatened-with-lockout-looming-when-labor-deal-expires-dec-1",
     checked: "2026-11-30",
     kind: "news",
-    supports: "The collective bargaining agreement expires Dec. 1, 2026; a work stoppage could affect spring training.",
+    supports:
+      "The collective bargaining agreement expires Dec. 1, 2026; a work stoppage could affect spring training.",
   },
   // History
   {
     id: "cubs-dedication-2014",
-    title: "Cubs Park dedicated in Mesa, ready for Spring Training's first pitch",
+    title:
+      "Cubs Park dedicated in Mesa, ready for Spring Training's first pitch",
     publisher: "Chicago Cubs (MLB.com), 2014",
     url: "https://www.mlb.com/cubs/news/cubs-park-dedicated-in-mesa-ready-for-spring-trainings-first-pitch/c-67691956",
     checked: "2026-11-30",
@@ -141,7 +181,8 @@ export const sources: Source[] = [
     url: "https://www.mlb.com/cubs/news/cubs-spring-training-ballpark-complex-unveiled-in-mesa/c-67698502",
     checked: "2026-11-30",
     kind: "official",
-    supports: "Ballpark and complex description at opening, including the attempt to grow ivy.",
+    supports:
+      "Ballpark and complex description at opening, including the attempt to grow ivy.",
   },
   {
     id: "mlb-debut-2014",
@@ -150,7 +191,8 @@ export const sources: Source[] = [
     url: "https://www.mlb.com/news/cubs-park-debuts-to-record-crowd/c-68421906",
     checked: "2026-11-30",
     kind: "official",
-    supports: "First game Feb. 27, 2014 vs. Arizona; 14,486 fans, a Cactus League single-game record at the time.",
+    supports:
+      "First game Feb. 27, 2014 vs. Arizona; 14,486 fans, a Cactus League single-game record at the time.",
   },
   {
     id: "mlb-attendance-2014",
@@ -159,7 +201,8 @@ export const sources: Source[] = [
     url: "https://www.mlb.com/cubs/news/cubs-set-new-cactus-league-attendance-mark/c-70604358",
     checked: "2026-11-30",
     kind: "official",
-    supports: "213,815 fans in the first season, a Cactus League record at the time.",
+    supports:
+      "213,815 fans in the first season, a Cactus League record at the time.",
   },
   {
     id: "mlb-sloan-naming-2015",
@@ -168,7 +211,8 @@ export const sources: Source[] = [
     url: "https://www.mlb.com/news/cubs-rename-spring-home-sloan-park/c-105915764",
     checked: "2026-11-30",
     kind: "official",
-    supports: "Naming-rights agreement with Sloan Valve Co., announced Jan. 8, 2015.",
+    supports:
+      "Naming-rights agreement with Sloan Valve Co., announced Jan. 8, 2015.",
   },
   {
     id: "mlb-record-2025",
@@ -177,7 +221,8 @@ export const sources: Source[] = [
     url: "https://www.mlb.com/news/cubs-mariners-set-spring-training-attendance-record-at-sloan-park",
     checked: "2026-11-30",
     kind: "official",
-    supports: "16,161 fans on March 8, 2025, a spring training single-game record.",
+    supports:
+      "16,161 fans on March 8, 2025, a spring training single-game record.",
   },
   {
     id: "cactus-attendance-2026",
@@ -186,7 +231,8 @@ export const sources: Source[] = [
     url: "https://cactusleague.com/dugout-post.php?cID=825",
     checked: "2026-11-30",
     kind: "industry",
-    supports: "Cubs led the Cactus League in attendance for a 13th straight year in 2026.",
+    supports:
+      "Cubs led the Cactus League in attendance for a 13th straight year in 2026.",
   },
   {
     id: "mesa-hohokam-history",
@@ -195,7 +241,8 @@ export const sources: Source[] = [
     url: "https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Hohokam-Stadium",
     checked: "2026-11-30",
     kind: "government",
-    supports: "Cubs arrive in Mesa in 1952 at Rendezvous Park; leave after 1965; return in 1979; Hohokam rebuilt in 1997; Cubs' last Hohokam season 2013; A's at Hohokam from 2015.",
+    supports:
+      "Cubs arrive in Mesa in 1952 at Rendezvous Park; leave after 1965; return in 1979; Hohokam rebuilt in 1997; Cubs' last Hohokam season 2013; A's at Hohokam from 2015.",
   },
   {
     id: "catalina-cubs",
@@ -204,7 +251,8 @@ export const sources: Source[] = [
     url: "https://www.lovecatalina.com/blog/post/the-chicago-cubs-on-catalina-island",
     checked: "2026-11-30",
     kind: "reference",
-    supports: "Cubs trained on Catalina Island from 1922 to 1951, except during World War II.",
+    supports:
+      "Cubs trained on Catalina Island from 1922 to 1951, except during World War II.",
   },
   {
     id: "springtrainingonline-cubs",
@@ -222,7 +270,8 @@ export const sources: Source[] = [
     url: "https://boysofspring.com/wrigleyville-west/",
     checked: "2026-11-30",
     kind: "news",
-    supports: "The 2010 Wrigleyville West concept for a Chicago-themed district around a new Cubs ballpark; renderings released before the vote.",
+    supports:
+      "The 2010 Wrigleyville West concept for a Chicago-themed district around a new Cubs ballpark; renderings released before the vote.",
   },
   {
     id: "ballparkdigest-wwest",
@@ -231,7 +280,8 @@ export const sources: Source[] = [
     url: "https://ballparkdigest.com/wrigleyville-west/",
     checked: "2026-11-30",
     kind: "news",
-    supports: "In February 2011 the Cubs said the retail district would wait until after the ballpark opened, if it happened at all.",
+    supports:
+      "In February 2011 the Cubs said the retail district would wait until after the ballpark opened, if it happened at all.",
   },
   {
     id: "ballotpedia-prop420",
@@ -240,7 +290,8 @@ export const sources: Source[] = [
     url: "https://ballotpedia.org/Mesa_Bed_Tax_Increase,_Cactus_League_Stadium_(November_2010)",
     checked: "2026-11-30",
     kind: "reference",
-    supports: "Mesa voters approved the ballpark measure (Proposition 420) on Nov. 2, 2010 with about 63% in favor.",
+    supports:
+      "Mesa voters approved the ballpark measure (Proposition 420) on Nov. 2, 2010 with about 63% in favor.",
   },
   {
     id: "wikipedia-sloan",
@@ -249,7 +300,8 @@ export const sources: Source[] = [
     url: "https://en.wikipedia.org/wiki/Sloan_Park",
     checked: "2026-11-30",
     kind: "reference",
-    supports: "Groundbreaking July 11, 2012; address; capacity; Cactus League season attendance record of 250,893 in 2019; other tenants.",
+    supports:
+      "Groundbreaking July 11, 2012; address; capacity; Cactus League season attendance record of 250,893 in 2019; other tenants.",
   },
   {
     id: "populous-sloan",
@@ -267,7 +319,8 @@ export const sources: Source[] = [
     url: "https://baseballparks.com/indepth/mesacubspark/",
     checked: "2026-11-30",
     kind: "reference",
-    supports: "Field faces northeast; field sits below street level; complex streets named Clark, Sheffield and Waveland; cost breakdown ($84M complex within $99M project).",
+    supports:
+      "Field faces northeast; field sits below street level; complex streets named Clark, Sheffield and Waveland; cost breakdown ($84M complex within $99M project).",
   },
   {
     id: "ktar-2014",
@@ -276,7 +329,8 @@ export const sources: Source[] = [
     url: "https://ktar.com/arizona-news/mesa-officials-have-high-expectations-for-cubs-park",
     checked: "2026-11-30",
     kind: "news",
-    supports: "Riverview Park reopening event with an estimated 30,000 attendees; city's use of the Wrigleyville name; hotel plans.",
+    supports:
+      "Riverview Park reopening event with an estimated 30,000 attendees; city's use of the Wrigleyville name; hotel plans.",
   },
   // Hotels & neighborhood
   {
@@ -304,7 +358,8 @@ export const sources: Source[] = [
     url: "https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/dining/",
     checked: "2026-11-30",
     kind: "official",
-    supports: "On-site Stats sports bar and grill and pool bar. Hours and status change; check before visiting.",
+    supports:
+      "On-site Stats sports bar and grill and pool bar. Hours and status change; check before visiting.",
   },
   {
     id: "travelweekly-courtyard",
@@ -340,7 +395,8 @@ export const sources: Source[] = [
     url: "https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Riverview-Park",
     checked: "2026-11-30",
     kind: "government",
-    supports: "Address, 155 acres, fishing lake, splash pad, playground with climbing tower, hours.",
+    supports:
+      "Address, 155 acres, fishing lake, splash pad, playground with climbing tower, hours.",
   },
   {
     id: "wikipedia-mesa-riverview",
@@ -358,7 +414,8 @@ export const sources: Source[] = [
     url: "https://selectmesa.com/business-districts-maps/riverview-district/",
     checked: "2026-11-30",
     kind: "government",
-    supports: "The Riverview District is anchored by UNION and Wrigleyville West; current Mesa Riverview tenants.",
+    supports:
+      "The Riverview District is anchored by UNION and Wrigleyville West; current Mesa Riverview tenants.",
   },
   {
     id: "harvard-union",
@@ -367,7 +424,8 @@ export const sources: Source[] = [
     url: "https://harvardinvestments.com/assets/union-at-riverview/",
     checked: "2026-11-30",
     kind: "industry",
-    supports: "UNION office campus: Building One completed; further buildings planned.",
+    supports:
+      "UNION office campus: Building One completed; further buildings planned.",
   },
   {
     id: "azbigmedia-union",
@@ -376,7 +434,8 @@ export const sources: Source[] = [
     url: "https://azbigmedia.com/real-estate/commercial-real-estate/construction/mesa-picks-lincoln-and-harvard-to-build-1-35m-sf-union/",
     checked: "2026-11-30",
     kind: "news",
-    supports: "City of Mesa selected developers for the UNION office project on city land next to the ballpark.",
+    supports:
+      "City of Mesa selected developers for the UNION office project on city land next to the ballpark.",
   },
   // Geography & routing
   {
@@ -386,7 +445,8 @@ export const sources: Source[] = [
     url: "https://www.openstreetmap.org/copyright",
     checked: "2026-11-30",
     kind: "data",
-    supports: "Map geometry, place coordinates and the walking network used for walking-time estimates. Data available under the Open Database License.",
+    supports:
+      "Map geometry, place coordinates and the walking network used for walking-time estimates. Data available under the Open Database License.",
   },
   {
     id: "osrm",
@@ -395,7 +455,8 @@ export const sources: Source[] = [
     url: "https://project-osrm.org/",
     checked: "2026-11-30",
     kind: "data",
-    supports: "Drive-time estimates (no traffic) between Sloan Park, the airports and other Cactus League ballparks.",
+    supports:
+      "Drive-time estimates (no traffic) between Sloan Park, the airports and other Cactus League ballparks.",
   },
   {
     id: "phx-sky-train",
@@ -404,7 +465,8 @@ export const sources: Source[] = [
     url: "https://www.skyharbor.com/ground-transportation/phx-sky-train/",
     checked: "2026-11-30",
     kind: "government",
-    supports: "The free PHX Sky Train connects the terminals and the Rental Car Center with Valley Metro Rail at 44th and Washington streets.",
+    supports:
+      "The free PHX Sky Train connects the terminals and the Rental Car Center with Valley Metro Rail at 44th and Washington streets.",
   },
   {
     id: "valley-metro",
@@ -413,8 +475,11 @@ export const sources: Source[] = [
     url: "https://www.valleymetro.org/",
     checked: "2026-11-30",
     kind: "government",
-    supports: "Official source for light rail and bus schedules (Sycamore/Main St station, Route 96).",
+    supports:
+      "Official source for light rail and bus schedules (Sycamore/Main St station, Route 96).",
   },
 ];
 
-export const sourceById = Object.fromEntries(sources.map((s) => [s.id, s])) as Record<string, Source>;
+export const sourceById = Object.fromEntries(
+  sources.map((s) => [s.id, s]),
+) as Record<string, Source>;

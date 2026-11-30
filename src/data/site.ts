@@ -4,7 +4,7 @@ export const site = {
   url: "https://wrigleyvillewest.org",
   tagline: "Chicago baseball. Arizona sunshine.",
   description:
-    "An independent, illustrated visitor guide to Wrigleyville West in Mesa, Arizona, the spring training home of the Chicago Cubs. Covers Sloan Park, the 2027 schedule, practice fields, hotels and getting around.",
+    "An independent illustrated guide to Wrigleyville West in Mesa, Arizona. Plan your Cubs spring training trip: games, practice, autographs, family outings, hotels and getting around.",
   disclosure:
     "WrigleyvilleWest.org is an independent visitor guide to Wrigleyville West in Mesa, Arizona. This website is not affiliated with, sponsored by, or endorsed by the Chicago Cubs, Major League Baseball, or Sloan Park.",
   lastReviewed: "2026-11-30",
@@ -12,12 +12,16 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/neighborhood", label: "The Neighborhood" },
+  { href: "/plan-your-visit", label: "Plan your trip" },
   { href: "/sloan-park", label: "Sloan Park" },
-  { href: "/spring-training", label: "Spring Training" },
-  { href: "/plan-your-visit", label: "Plan Your Visit" },
-  { href: "/history", label: "History" },
+  { href: "/spring-training", label: "Practice & autographs" },
+  { href: "/neighborhood", label: "Explore the area" },
 ];
 
 export const formatChecked = (iso: string) =>
-  new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });

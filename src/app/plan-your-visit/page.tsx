@@ -1,322 +1,411 @@
-import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/meta";
 import { PageHero } from "@/components/ui/PageHero";
-import { Container, SectionHeader, StitchDivider } from "@/components/ui/Section";
-import { Vignette } from "@/components/illustrations/Vignette";
-import { Callout, Checked, SourceRefs } from "@/components/ui/Sources";
-import { CategoryIcon } from "@/components/illustrations/CategoryIcon";
-import { JsonLd } from "@/components/ui/JsonLd";
+import { GuideArt } from "@/components/illustrations/GuideArt";
+import { TripPlanner } from "@/components/guide/TripPlanner";
+import { PackingList } from "@/components/guide/PackingList";
+import { BookingLink, BookingDisclosure } from "@/components/ui/BookingLink";
+import { SourceRefs } from "@/components/ui/Sources";
 import { driving, placeById } from "@/lib/places";
-import { site } from "@/data/site";
-
 export const metadata = pageMetadata({
-  title: "Plan Your Visit: Hotels Near Sloan Park, Airport, Car-Free Travel & Kids",
+  title: "Plan a Wrigleyville West Getaway — Hotels, Food & Getting Around",
   description:
-    "Practical planning for Cubs spring training in Mesa, Arizona: getting there from Phoenix Sky Harbor, visiting without a car, hotels within walking distance of Sloan Park, where to eat, and tips for families and the desert sun.",
+    "Build a better Mesa trip: compare walkable hotels near Sloan Park, plan a day, find food, and sort out airports, parking and family stops.",
   path: "/plan-your-visit",
 });
-
-const sections = [
-  ["#getting-here", "Getting here"],
-  ["#car-free", "Without a car"],
-  ["#stay", "Where to stay"],
-  ["#eat", "Eating & gathering"],
-  ["#families", "With kids"],
-  ["#sun", "Sun & heat"],
-  ["#accessibility", "Accessibility"],
+const hotels = [
+  {
+    id: "courtyard" as const,
+    name: "Courtyard Mesa",
+    tag: "For the easy walk",
+    body: "A modern home base directly across from Sloan Park.",
+    features: [
+      "Outdoor pool",
+      "The Bistro restaurant & bar",
+      "Rooms and suites",
+    ],
+    tradeoff:
+      "Choose it for proximity. Check room type, parking fees and breakfast terms.",
+  },
+  {
+    id: "sheraton" as const,
+    name: "Sheraton Mesa",
+    tag: "For a relaxed base",
+    body: "Between the ballpark and Riverview Park, with on-site dining.",
+    features: [
+      "Steps from the neighborhood",
+      "Stats sports bar & grill",
+      "Easy access to the park",
+    ],
+    tradeoff:
+      "A convenient base for ballgames and park time. Compare the full nightly total.",
+  },
+  {
+    id: "hyatt" as const,
+    name: "Hyatt Place Phoenix/Mesa",
+    tag: "For a wider search",
+    body: "On the far side of Mesa Riverview, near the shopping district.",
+    features: [
+      "About 30 minutes on foot",
+      "Near Mesa Riverview",
+      "A longer walk to the game",
+    ],
+    tradeoff:
+      "Compare the rate with closer hotels, and factor in transport and afternoon heat.",
+  },
 ];
-
 export default function PlanPage() {
-  const phx = driving.phx;
-  const aza = driving.aza;
-  const hotels = ["courtyard", "sheraton", "hyatt-place"].map((id) => placeById[id]);
-
-  const carFree = [
-    {
-      title: "From the airport",
-      body: `The quickest option is a rideshare or taxi from Phoenix Sky Harbor, about ${phx?.miles ?? 8} miles and roughly ${phx?.minutes ?? 15} minutes without traffic. The free PHX Sky Train also runs from the terminals to Valley Metro Rail at 44th and Washington streets.`,
-      sources: ["phx-sky-train", "osrm"],
-    },
-    {
-      title: "By light rail and bus",
-      body: "The light rail doesn't stop at the ballpark. In 2026 the club suggested riding Valley Metro Rail to the Sycamore/Main St station, then taking bus Route 96 (Dobson). That gets you within about a mile of the ballpark. Check Valley Metro for current schedules.",
-      sources: ["cubs-transportation-2026", "valley-metro"],
-    },
-    {
-      title: "Free game-day shuttles",
-      body: "In 2026, free shuttles ran on game days from Mesa Riverview (about every 20 minutes) and from Tempe Marketplace (about every 30 minutes) to the First Base Gate. They started around late morning for day games and ran until shortly after the final out. Confirm the 2027 details before you rely on them.",
-      sources: ["cubs-transportation-2026"],
-    },
-    {
-      title: "Once you're here",
-      body: "Stay at one of the two Wrigleyville West hotels and you can walk to the ballpark, the practice fields and Riverview Park. For anything farther, like other Cactus League ballparks, use a rideshare or taxi.",
-      sources: ["osm"],
-    },
-  ];
-
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: "Plan your visit to Wrigleyville West",
-          description: metadata.description,
-          dateModified: site.lastReviewed,
-          publisher: { "@type": "Organization", name: "WrigleyvilleWest.org", url: site.url },
-          about: { "@type": "Place", name: "Wrigleyville West, Mesa, Arizona" },
-        }}
-      />
-      <PageHero
-        eyebrow="Plan your visit"
-        title={
-          <>
-            Getting here, <span className="italic text-brick">staying here</span>
-          </>
-        }
-        crumbs={[{ href: "/plan-your-visit", label: "Plan Your Visit" }]}
-        lede="The practical side of a spring training trip: airports, a trip without a car, rooms within walking distance, where people eat, and how to handle the desert sun with kids in tow."
-        art={<Vignette variant="suitcase" />}
-      >
-        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
-          {sections.map(([href, label]) => (
-            <a key={href} href={href} className="label rounded-full border-2 border-ink bg-paper px-3 py-1 text-[0.75rem] hover:bg-cream">
-              {label}
-            </a>
-          ))}
-        </nav>
-      </PageHero>
-
-      <section id="getting-here" aria-labelledby="gh-h" className="py-16 sm:py-20">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <SectionHeader eyebrow="Getting here" id="gh-h" title="Two airports, one short drive" />
-            <dl className="mt-8 space-y-6">
-              <div className="ticket p-5">
-                <dt className="label text-[0.75rem] text-terracotta">Phoenix Sky Harbor International (PHX)</dt>
-                <dd className="display mt-1 text-3xl font-semibold">
-                  ~{phx?.minutes ?? 15} min · {phx?.miles ?? 8} mi
-                </dd>
-                <dd className="mt-1 text-ink-soft">The closest major airport, west of the ballpark.</dd>
-              </div>
-              <div className="ticket p-5">
-                <dt className="label text-[0.75rem] text-terracotta">Phoenix–Mesa Gateway (AZA)</dt>
-                <dd className="display mt-1 text-3xl font-semibold">
-                  ~{aza?.minutes ?? 35} min · {aza?.miles ?? 22} mi
-                </dd>
-                <dd className="mt-1 text-ink-soft">A smaller airport southeast of Mesa, served by fewer airlines.</dd>
-              </div>
-            </dl>
-            <p className="mt-3 text-sm text-ink-soft">Drive estimates are without traffic. Leave extra time on game days.</p>
-            <SourceRefs ids={["osrm", "osm"]} className="mt-1" />
-          </div>
-          <div>
-            <h3 className="display text-2xl font-semibold">Driving in</h3>
-            <div className="prose-guide mt-3 leading-relaxed">
-              <p>The club&rsquo;s 2026 directions:</p>
-              <ul className="mt-3 list-disc space-y-2 pl-5">
-                <li>
-                  <strong>Loop 202 (Red Mountain Fwy):</strong> take exit 10 for Dobson Road. The ballpark lots are about 0.4 miles from the exit.
-                </li>
-                <li>
-                  <strong>Loop 101:</strong> take exit 52 for Rio Salado Parkway and head east about 0.7 miles.
-                </li>
-              </ul>
-              <p className="mt-4">
-                Game-day parking is paid, cashless and first come, first served. The lots open four hours before first pitch. In 2026, parking was free on days with
-                workouts but no game. The club hasn&rsquo;t published a 2027 parking price, so we don&rsquo;t list one.
-              </p>
+      <div className="guide-wrap trip-opening">
+        <PageHero
+          eyebrow="A good trip starts here"
+          title={
+            <>
+              Make a weekend <em>of it.</em>
+            </>
+          }
+          crumbs={[{ href: "/plan-your-visit", label: "Plan your trip" }]}
+          lede="Start with a game date. Choose a home base, decide whether you need a car, then leave room for practice, park time and a good meal."
+        />
+        <GuideArt scene="stay" eager />
+      </div>
+      <nav className="guide-wrap guide-jumps" aria-label="On this page">
+        <a href="#car-free">Car or no car?</a>
+        <a href="#stay">Where to stay</a>
+        <a href="#your-day">Your day</a>
+        <a href="#getting-here">Getting here</a>
+        <a href="#eat">Food & drink</a>
+        <a href="#families">With kids</a>
+        <a href="#sun">What to pack</a>
+      </nav>
+      <section id="car-free" className="pale-section">
+        <div className="guide-wrap">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">The first big decision</p>
+              <h2>
+                Do you need <em>a rental car?</em>
+              </h2>
             </div>
-            <SourceRefs ids={["cubs-transportation-2026", "cubs-guide-2026"]} className="mt-3" />
+            <p>
+              It depends on the trip around the game. Choose your base and your
+              transport together.
+            </p>
           </div>
-        </Container>
-      </section>
-
-      <section id="car-free" aria-labelledby="cf-h" className="border-y-2 border-ink bg-sand py-16 sm:py-20">
-        <Container>
-          <SectionHeader
-            eyebrow="Without a car"
-            id="cf-h"
-            title="Yes, you can skip the rental car"
-            intro="It takes a little planning, but a car-free trip works well if you stay close to the ballpark."
-          />
-          <ol className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {carFree.map((s, i) => (
-              <li key={s.title} className="ticket flex flex-col p-5">
-                <p className="display text-5xl font-semibold italic text-ochre-dark" aria-hidden>
-                  {i + 1}
-                </p>
-                <h3 className="display mt-1 text-xl font-semibold">{s.title}</h3>
-                <p className="mt-2 flex-1 leading-relaxed text-ink-soft">{s.body}</p>
-                <SourceRefs ids={s.sources} className="mt-3 !text-xs" />
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 text-[0.95rem] text-ink-soft">
-            Rideshare drop-off and pick-up on game days in 2026 was outside the Right Field Gate, across Sheffield Avenue.
-          </p>
-        </Container>
-      </section>
-
-      <section id="stay" aria-labelledby="stay-h" className="py-16 sm:py-20">
-        <Container>
-          <SectionHeader
-            eyebrow="Where to stay"
-            id="stay-h"
-            title="Rooms within walking distance"
-            intro="Only two hotels are right across from the ballpark, and both carry the Wrigleyville West name. If walking to the game matters to you, book early."
-          />
-          <ul className="mt-10 grid gap-6 lg:grid-cols-3">
-            {hotels.map((h) => (
-              <li key={h.id} className="ticket flex flex-col p-6">
-                <p className="label flex items-center gap-2 text-[0.72rem] text-navy">
-                  <CategoryIcon category="hotel" className="h-5 w-5" /> Hotel
-                </p>
-                <h3 className="display mt-2 text-2xl font-semibold leading-tight">{h.name}</h3>
-                <p className="mt-1 text-sm text-ink-soft">{h.address}</p>
-                {h.walk ? (
-                  <p className="mt-3 font-[family-name:var(--font-condensed)] text-xl font-semibold text-brick">
-                    ~{h.walk.minutes} min walk to Sloan Park
-                  </p>
-                ) : null}
-                <p className="mt-3 flex-1 leading-relaxed">{h.summary}</p>
-                <SourceRefs ids={h.sources} className="mt-4 !text-xs" />
-              </li>
-            ))}
-          </ul>
-          <Callout title="How we choose hotels" className="mt-8 max-w-3xl">
-            We only list hotels we could verify and measure from the ballpark. We don&rsquo;t take commissions or payments for listings. There are many more hotels
-            across Mesa and Tempe. Most mean a short drive or rideshare to the game.
-          </Callout>
-        </Container>
-      </section>
-
-      <StitchDivider />
-
-      <section id="eat" aria-labelledby="eat-h" className="py-16 sm:py-20">
-        <Container className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-          <div>
-            <SectionHeader eyebrow="Eating & gathering" id="eat-h" title="Where fans eat before and after games" />
-            <div className="prose-guide mt-6 text-lg leading-relaxed">
+          <div className="travel-options">
+            <article>
+              <p className="eyebrow">Mostly Sloan Park</p>
+              <h3>A car-light weekend works.</h3>
               <p>
-                Let&rsquo;s be honest: Wrigleyville West isn&rsquo;t a bar-and-restaurant district like the one around Wrigley Field. The Chicago-style
-                entertainment district that was pitched in 2010 never got built. On game days, food here comes from three places.
+                Stay at Courtyard or Sheraton and walk to the ballpark, practice
+                fields and Riverview Park. Budget for airport transfers and
+                rides to meals farther away.
               </p>
-              <ul className="mt-4 list-disc space-y-2 pl-5">
-                <li>
-                  <strong>The ballpark itself.</strong> Concessions are cashless, and gates open 90 minutes early, which leaves time for lunch inside.
-                </li>
-                <li>
-                  <strong>The hotels.</strong> The Sheraton has a sports bar and grill called Stats, and the Courtyard has its own restaurant and bar. Check their hours,
-                  since they change.
-                </li>
-                <li>
-                  <strong>Mesa Riverview.</strong> The shopping center about a 20-minute walk east has the nearest group of sit-down and quick-service restaurants,
-                  mostly national chains. In 2026 a free shuttle ran from there to the ballpark on game days.
-                </li>
-              </ul>
-              <p className="mt-4">
-                For local, independent restaurants and nightlife, downtown Mesa and Tempe are a short drive or rideshare away.
-              </p>
-            </div>
-            <SourceRefs ids={["ballparkdigest-wwest", "marriott-sheraton-dining", "travelweekly-courtyard", "wikipedia-mesa-riverview", "cubs-transportation-2026"]} className="mt-4" />
-          </div>
-          <Callout title="Why we don't list more restaurants">
-            Restaurants open, close and change hours all the time. We&rsquo;d rather point you to a few places we could confirm than publish a long list that goes
-            stale. As we confirm more independent spots, we&rsquo;ll add them.
-          </Callout>
-        </Container>
-      </section>
-
-      <section id="families" aria-labelledby="fam-h" className="border-y-2 border-ink bg-cream py-16 sm:py-20">
-        <Container>
-          <SectionHeader
-            eyebrow="With kids"
-            id="fam-h"
-            title="A ballpark with a playground next door"
-            intro="Spring training may be the most kid-friendly baseball there is, and Wrigleyville West is set up for it."
-          />
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Riverview Park", "Right next door: a 155-acre city park with a fishing lake, a shaded playground with a 50-foot climbing tower, and a splash pad whose hours change by season. Open sunrise to 10 p.m.", ["mesa-riverview-park"]],
-              ["Kids Run the Bases", "After Sunday home games, weather permitting, kids 13 and under can run the bases. Listen for the instructions during the game.", ["cubs-guide-2026"]],
-              ["Strollers", "Collapsible strollers are allowed if they fit under your seat or lie flat on the lawn. In 2026, stroller parking was in the Kids Zone in the northeast corner of the ballpark.", ["cubs-guide-2026"]],
-              ["The lawn", "Kids can stretch out on a blanket on the outfield berm. Blankets and towels are allowed; chairs aren't. There's little shade out there, so pack hats and sunscreen.", ["cubs-guide-2026"]],
-            ].map(([title, body, src]) => (
-              <li key={title as string} className="border-t-[3px] border-double border-ink pt-4">
-                <h3 className="display text-xl font-semibold">{title as string}</h3>
-                <p className="mt-2 leading-relaxed text-ink-soft">{body as string}</p>
-                <SourceRefs ids={src as string[]} className="mt-2 !text-xs" />
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section id="sun" aria-labelledby="sun-h" className="py-16 sm:py-20">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <SectionHeader eyebrow="Sun & heat" id="sun-h" title="The desert sun doesn't take spring off" />
-            <div className="prose-guide mt-6 text-lg leading-relaxed">
+              <a href="#stay" className="text-link">
+                Compare the walkable hotels
+              </a>
+            </article>
+            <article>
+              <p className="eyebrow">Several parks & day trips</p>
+              <h3>A rental can make life easier.</h3>
               <p>
-                Even when the air feels mild, the Arizona sun is strong, and a day game can mean several hours outdoors. Plan as carefully for the sun as you would for
-                rain at Wrigley.
+                Other Cactus League parks are spread across the Valley. Compare
+                the full rental cost—including hotel and ballpark parking—with
+                the rides you expect to take.
               </p>
-              <p>
-                Aerosol cans, including spray sunscreen, aren&rsquo;t allowed in the ballpark, so put sunscreen on before you leave. You can bring an empty refillable bottle
-                and use the filling stations near the restrooms.
-              </p>
-            </div>
-            <SourceRefs ids={["cubs-guide-2026"]} className="mt-4" />
-          </div>
-          <div className="ticket p-6">
-            <h3 className="eyebrow text-terracotta">What to bring to the ballpark</h3>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {[
-                "Tickets loaded in the MLB Ballpark app",
-                "A card or phone wallet (it's cashless)",
-                "A hat and sunglasses",
-                "Lotion sunscreen, already on",
-                "An empty refillable bottle",
-                "A blanket if you're on the lawn",
-                "A small bag, under 16 × 16 × 8 in.",
-                "A light layer for night games",
-              ].map((t) => (
-                <li key={t} className="flex gap-2.5">
-                  <span aria-hidden className="mt-1 inline-block h-4 w-4 shrink-0 rounded-sm border-2 border-ink" />
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-sm text-ink-soft">
-              Leave at home: chairs, hard coolers, glass, cans, aerosols and selfie sticks. See all the{" "}
-              <Link href="/sloan-park#rules" className="link">
-                ballpark rules
+              <Link href="/spring-training#cactus-league" className="text-link">
+                See the other ballparks & drive times
               </Link>
-              .
-            </p>
+            </article>
+            <article>
+              <p className="eyebrow">Traveling with young kids</p>
+              <h3>Plan for the trips in between.</h3>
+              <p>
+                Think through child seats, strollers and midday breaks. A nearby
+                room reduces driving; a car gives you flexibility for meals and
+                outings. Work out child-seat arrangements before booking rides.
+              </p>
+              <a href="#families" className="text-link">
+                Make room for family time
+              </a>
+            </article>
           </div>
-        </Container>
+          <details className="rule-details transport-detail">
+            <summary>What about transit, shuttles and rideshare?</summary>
+            <div className="editorial-copy">
+              <p>
+                Light rail does not reach Sloan Park. The club’s 2026 guidance
+                suggested rail to Sycamore/Main St, then bus Route 96, with a
+                walk of up to about a mile still to go.
+              </p>
+              <p>
+                Free game-day shuttles ran from Mesa Riverview and Tempe
+                Marketplace in 2026. Confirm the new season’s service before
+                relying on it. The 2026 rideshare pickup was across Sheffield
+                Avenue from the Right Field Gate; follow current signs and your
+                app.
+              </p>
+              <a
+                href="https://www.mlb.com/cubs/sloan-park/transportation"
+                className="text-link"
+              >
+                Check current transportation guidance
+              </a>
+            </div>
+          </details>
+          <SourceRefs
+            ids={["cubs-transportation-2026", "osm", "osrm"]}
+            className="mt-6"
+          />
+        </div>
       </section>
-
-      <section id="accessibility" aria-labelledby="acc-h" className="border-t-2 border-ink bg-sand py-16 sm:py-20">
-        <Container className="max-w-4xl">
-          <SectionHeader eyebrow="Accessibility" id="acc-h" title="Getting around comfortably" />
-          <div className="prose-guide mt-6 text-lg leading-relaxed">
+      <section id="stay" className="guide-wrap guide-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Find your home base</p>
+            <h2>
+              Stay for the game.
+              <br />
+              <em>Choose for the whole trip.</em>
+            </h2>
+          </div>
+          <p>
+            The two Wrigleyville West hotels are about a five-minute walk from
+            Sloan Park. Farther away, consider the journey as well as the room.
+          </p>
+        </div>
+        <div className="hotels-grid">
+          {hotels.map((h) => (
+            <article className="hotel-card" key={h.id}>
+              <span>{h.tag}</span>
+              <h3>{h.name}</h3>
+              <p>{h.body}</p>
+              <ul>
+                {h.features.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <p className="hotel-tradeoff">{h.tradeoff}</p>
+              <BookingLink id={h.id} className="btn btn-primary">
+                Check rooms & dates
+              </BookingLink>
+            </article>
+          ))}
+        </div>
+        <BookingDisclosure ids={["courtyard", "sheraton", "hyatt"]} />
+        <p className="fine-print">
+          Book with the provider. Rates, availability and cancellation terms
+          vary by date. Walking times are routing estimates, not timed walks.
+          Illustrations evoke the destination; they do not depict individual
+          hotel amenities.
+        </p>
+        <SourceRefs
+          ids={[
+            "travelweekly-courtyard",
+            "marriott-sheraton-dining",
+            "hyatt-place-faq",
+            "osm",
+          ]}
+        />
+      </section>
+      <section id="your-day" className="day-section">
+        <div className="guide-wrap">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Make it your own</p>
+              <h2>
+                A day with <em>room to breathe.</em>
+              </h2>
+            </div>
+            <Link href="/spring-training/2027" className="text-link">
+              Choose your game date
+            </Link>
+          </div>
+          <TripPlanner />
+        </div>
+      </section>
+      <section id="getting-here" className="guide-wrap guide-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Getting to Mesa</p>
+            <h2>
+              Land. Settle in. <em>You’re here.</em>
+            </h2>
+          </div>
+        </div>
+        <div className="travel-options">
+          <article>
+            <h3>Fly into Sky Harbor</h3>
             <p>
-              In 2026, accessible parking was in the Blue and Yellow Lots, and a free accessible golf-cart shuttle ran from several lots to the Center Field and Right
-              Field Gates. Medical bags are exempt from the bag-size limit, and service dogs that assist guests with disabilities are allowed.
+              <strong>
+                About {driving.phx.minutes} minutes · {driving.phx.miles} miles
+              </strong>{" "}
+              by car from Phoenix Sky Harbor to Sloan Park, without traffic. A
+              taxi or rideshare is a straightforward start.
             </p>
+            <a
+              className="text-link"
+              href="https://www.skyharbor.com/ground-transportation/"
+            >
+              Airport transport options
+            </a>
+          </article>
+          <article>
+            <h3>Or Phoenix–Mesa Gateway</h3>
             <p>
-              Fan Services is just inside the First Base Gate. For specific seating or mobility needs, it&rsquo;s best to contact the club&rsquo;s ticket office before
-              your game.
+              <strong>
+                About {driving.aza.minutes} minutes · {driving.aza.miles} miles
+              </strong>{" "}
+              without traffic. Compare flight savings against the longer
+              transfer to the neighborhood.
+            </p>
+            <a className="text-link" href="https://www.gatewayairport.com/">
+              Gateway airport information
+            </a>
+          </article>
+          <article>
+            <h3>Driving to the game</h3>
+            <p>
+              Parking is paid and cashless. Under the 2026 guidance, lots open
+              four hours before play. Leave extra time for game-day traffic.
+            </p>
+            <a
+              className="text-link"
+              href="https://www.mlb.com/cubs/sloan-park/transportation"
+            >
+              Official parking & directions
+            </a>
+          </article>
+        </div>
+        <SourceRefs
+          ids={["osrm", "cubs-transportation-2026"]}
+          className="mt-6"
+        />
+      </section>
+      <section id="eat" className="guide-wrap guide-section place-feature">
+        <div className="place-feature-art">
+          <GuideArt scene="food" />
+          <p className="art-caption">
+            An illustrated Arizona patio · not a specific restaurant
+          </p>
+        </div>
+        <div>
+          <p className="eyebrow">Make time for a meal</p>
+          <h2>
+            A bite before.
+            <br />
+            <em>A drink after.</em>
+          </h2>
+          <p>
+            Think of this as a ballpark neighborhood, with a few easy places to
+            gather.
+          </p>
+          <div className="editorial-copy">
+            <h3>Keep it close</h3>
+            <p>
+              The Courtyard’s Bistro and the Sheraton’s Stats bar and grill are
+              nearby options. Check opening hours, menus and availability with
+              the hotel.
+            </p>
+            <h3>Give yourself more choice</h3>
+            <p>
+              Mesa Riverview is about a{" "}
+              {placeById["mesa-riverview"].walk?.minutes}-minute walk east. For
+              a broader evening out, explore downtown Mesa or Tempe by car or
+              rideshare.
             </p>
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <SourceRefs ids={["cubs-transportation-2026", "cubs-guide-2026"]} />
-            <Checked date={site.lastReviewed} label="2026 details, checked" />
+          <a
+            className="text-link"
+            href="https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/dining/"
+          >
+            Explore Sheraton dining
+          </a>
+        </div>
+      </section>
+      <section id="families" className="pale-section">
+        <div className="guide-wrap two-column">
+          <div>
+            <p className="eyebrow">For the whole traveling team</p>
+            <h2 className="editorial-heading">
+              Little legs.
+              <br />
+              <em>Big adventures.</em>
+            </h2>
+            <div className="editorial-copy">
+              <p>
+                Make Riverview Park part of your day: a lake, a shaded
+                playground, and a splash pad with seasonal hours. Check the
+                city’s page for closures before heading out.
+              </p>
+              <p>
+                At the ballpark, plan around comfort. A blanket on the lawn
+                gives you space, but shade is limited. Check stroller rules and
+                allow time for breaks.
+              </p>
+            </div>
+            <a
+              className="text-link mt-5"
+              href="https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Riverview-Park"
+            >
+              Riverview Park hours & facilities
+            </a>
           </div>
-        </Container>
+          <GuideArt scene="park" />
+        </div>
+      </section>
+      <section id="sun" className="guide-wrap guide-section two-column">
+        <div>
+          <p className="eyebrow">A little desert know-how</p>
+          <h2 className="editorial-heading">
+            Bring the essentials.
+            <br />
+            <em>Leave the heavy bag.</em>
+          </h2>
+          <div className="editorial-copy">
+            <p>
+              A day game means time outdoors, even when the air feels mild.
+              Think water, a hat, sunglasses and lotion sunscreen. Aerosol cans
+              are not allowed in the ballpark.
+            </p>
+            <p>
+              Load tickets before leaving the hotel. Bring a card or mobile
+              wallet: parking, food and shopping inside are cashless.
+            </p>
+          </div>
+          <Link className="text-link mt-5" href="/sloan-park#rules">
+            Read the ballpark entry rules
+          </Link>
+        </div>
+        <PackingList />
+      </section>
+      <section id="accessibility" className="guide-wrap pb-12">
+        <details className="rule-details">
+          <summary>Planning for accessibility & mobility</summary>
+          <div>
+            <p>
+              Contact the club before booking for specific seating or mobility
+              needs. The 2026 guide listed accessible parking in the Blue and
+              Yellow Lots and golf-cart shuttles from several lots. Fan Services
+              is inside the First Base Gate.
+            </p>
+            <a
+              className="text-link mt-3"
+              href="https://www.mlb.com/cubs/sloan-park/guide/accessibility"
+            >
+              Official accessibility guide
+            </a>
+          </div>
+        </details>
+        <SourceRefs
+          ids={[
+            "cubs-guide-2026",
+            "mesa-riverview-park",
+            "cubs-transportation-2026",
+          ]}
+          className="mt-4"
+        />
       </section>
     </>
   );

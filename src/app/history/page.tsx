@@ -1,60 +1,80 @@
-import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/meta";
 import { PageHero } from "@/components/ui/PageHero";
-import { Container } from "@/components/ui/Section";
-import { Vignette } from "@/components/illustrations/Vignette";
-import { TimelineFull } from "@/components/history/Timeline";
-import { Callout } from "@/components/ui/Sources";
-
+import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
+import { SourceRefs } from "@/components/ui/Sources";
+import { history } from "@/data/history";
 export const metadata = pageMetadata({
-  title: "History of Cubs Spring Training in Mesa & Wrigleyville West",
+  title: "The Story of Wrigleyville West — How Baseball Came to Mesa",
   description:
-    "From Catalina Island to Rendezvous Park, HoHoKam and Sloan Park: a sourced timeline of Cubs spring training in Mesa, Arizona, and where the Wrigleyville West name came from.",
+    "From the first spring in Mesa to Sloan Park and its neighborhood: the story behind Wrigleyville West.",
   path: "/history",
 });
-
 export default function HistoryPage() {
   return (
     <>
       <PageHero
-        eyebrow="A little history"
+        eyebrow="The story of the place"
         title={
           <>
-            How the Cubs <span className="italic text-brick">came west</span>
+            A Chicago tradition.
+            <br />
+            <em>An Arizona chapter.</em>
           </>
         }
         crumbs={[{ href: "/history", label: "History" }]}
-        lede="The Cubs have trained in Mesa on and off since 1952, and every spring since 1979. Wrigleyville West is the newest chapter. Here's the story, with a source for every date."
-        art={<Vignette variant="book" />}
+        lede="The Cubs first came to Mesa in 1952. The city, the ballparks and the neighborhood have changed, but the spring ritual keeps bringing people west."
       />
-      <section className="py-16 sm:py-20">
-        <Container className="grid gap-14 lg:grid-cols-[1fr_20rem]">
-          <TimelineFull />
-          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-            <Callout title="About the name">
-              &ldquo;Wrigleyville West&rdquo; started as the Cubs&rsquo; 2010 name for a planned Chicago-themed district next to the new ballpark. That district
-              wasn&rsquo;t built as pitched. Today the name is carried by two hotels across from Sloan Park, and it&rsquo;s widely used for the area as a whole. We use
-              it the same way.
-            </Callout>
-            <div className="ticket p-5">
-              <p className="label text-[0.75rem] text-terracotta">Three ballparks in Mesa</p>
-              <ul className="mt-3 space-y-3 text-[0.95rem]">
-                <li>
-                  <strong>Rendezvous Park</strong>: the Cubs&rsquo; first Mesa home, from 1952.
-                </li>
-                <li>
-                  <strong>HoHoKam</strong>: from 1979, rebuilt in 1997. The Athletics train there now.
-                </li>
-                <li>
-                  <strong>Sloan Park</strong>: since 2014, the heart of Wrigleyville West.
-                </li>
-              </ul>
-            </div>
-            <p className="text-sm text-ink-soft">
-              Spotted an error? We&rsquo;d like to fix it. See <Link href="/about#corrections" className="link">corrections</Link>.
-            </p>
-          </aside>
-        </Container>
+      <section className="guide-wrap history-opening">
+        <PlacePhoto eager />
+        <div>
+          <p className="eyebrow">What’s in a name?</p>
+          <h2 className="editorial-heading">
+            Wrigleyville, <em>reimagined.</em>
+          </h2>
+          <p>
+            “Wrigleyville West” began as the name for a proposed Chicago-themed
+            district beside a new ballpark. That original vision never fully
+            took shape. Today, the name lives on in the hotels and the
+            neighborhood around Sloan Park.
+          </p>
+          <p>
+            This guide is about the place that’s here now—and the trip you can
+            make of it.
+          </p>
+          <SourceRefs
+            ids={["boysofspring-wwest", "ballparkdigest-wwest"]}
+            className="mt-5"
+          />
+        </div>
+      </section>
+      <section className="guide-wrap guide-section">
+        <div className="section-heading">
+          <h2>
+            One spring <em>leads to another.</em>
+          </h2>
+        </div>
+        <ol className="history-entries">
+          {history.map((e, i) => (
+            <li key={`${e.year}-${i}`}>
+              <span>{e.year}</span>
+              <div>
+                <h3>{e.title}</h3>
+                <p>{e.body}</p>
+                <SourceRefs ids={e.sources} className="mt-3" />
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="related-band">
+          <div>
+            <h2>Now it’s your turn to come west.</h2>
+            <p>Get to know the neighborhood that grew around the game.</p>
+          </div>
+          <Link className="btn btn-primary" href="/neighborhood">
+            Explore the destination
+          </Link>
+        </div>
       </section>
     </>
   );

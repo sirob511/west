@@ -19,7 +19,7 @@ export function llmsSummary() {
     "",
     "## Guide pages",
     "",
-    `- [Home](${abs("/")}): overview, interactive map, 2027 schedule preview`,
+    `- [Home](${abs("/")}): first-trip questions, nearby hotels, 2027 game dates and a family day plan`,
     ...nav.map((n) => `- [${n.label}](${abs(n.href)})`),
     `- [2027 Spring Training Schedule](${abs("/spring-training/2027")}): all ${games.length} games, Arizona times`,
     `- [Sources](${abs("/sources")}): every source with verification dates`,

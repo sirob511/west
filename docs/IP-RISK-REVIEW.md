@@ -2,7 +2,15 @@
 
 Prepared 2026-11-30 as an engineering-side review. **This is not legal advice and is not legal clearance.** Items marked **OWNER** need a decision or review by the site owner, ideally with a trademark attorney.
 
-## Summary
+## Redesign update — 2026-11-30
+
+The owner has specified independent destination-guide branding with no Cubs logos or mascots in site identity, while allowing properly licensed documentary photographs containing real venue signage. The redesign follows that direction. The current header uses an original sun mark; the palette is forest green, ivory and clay. Original generated illustrations contain no club marks. See ASSET-PROVENANCE.md for photo creators, source URLs, licenses and generation records.
+
+Booking destinations are now centralized and affiliate-ready, with all current links still direct to official providers. Setting a genuine partner URL and affiliate flag enables visible commission disclosures and sponsored link attributes. The earlier blanket exclusions of photographs, player imagery in documentary scenes and future affiliate links are superseded by the owner’s instructions. This update records implementation choices; it is not legal clearance.
+
+The original review below is retained for context; its descriptions of the old logo, palette and artwork are historical.
+
+## Original summary
 
 | # | Item | Risk | Status / mitigation |
 |---|---|---|---|

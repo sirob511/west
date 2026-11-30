@@ -19,7 +19,8 @@ npm install
 npm run dev          # http://localhost:3000
 npm run build && npm start
 npm run lint && npm run typecheck
-npm run qa -- http://localhost:3000   # axe accessibility, h1s, internal links, keyboard map test
+npm run qa -- http://localhost:3000   # accessibility, headings, links, keyboard map
+npm run qa:guide -- http://localhost:3000   # responsive layouts and trip-planning interactions
 ```
 
 ## Deploying on Vercel
@@ -36,12 +37,12 @@ See [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md) before going live.
 | Path | What |
 |---|---|
 | `src/app/` | Routes: `/`, `/neighborhood`, `/sloan-park`, `/spring-training`, `/spring-training/2027`, `/plan-your-visit`, `/history`, `/about`, `/sources`, `/legal`, plus `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, the `.ics` calendar, icons and the manifest |
-| `src/data/` | **All content data**, kept separate from presentation: `places.json`, `schedule-2027.json` (generated), `routes.json` (generated), `sloan-park.ts` (facts, seating, policies), `history.ts`, `sources.ts` (source registry), `site.ts` |
-| `src/components/` | UI: `brand/`, `illustrations/`, `map/`, `schedule/`, `ballpark/`, `history/`, `home/`, `layout/`, `ui/` |
+| `src/data/` | **All content data**, kept separate from presentation: `places.json`, `schedule-2027.json` (generated), `routes.json` (generated), `booking.ts` (provider URLs and affiliate flags), `sloan-park.ts` (facts, seating, policies), `history.ts`, `sources.ts` (source registry), `site.ts` |
+| `src/components/` | UI: `brand/`, `illustrations/`, `map/`, `schedule/`, `ballpark/`, `guide/` (day plans and packing), `history/`, `home/`, `layout/`, `ui/` |
 | `src/lib/` | Map projection and place helpers, the metadata helper, and the llms.txt builders |
 | `scripts/` | Data and art pipelines (below) |
 | `public/maps/` | Generated OpenStreetMap SVGs |
-| `public/illustrations/`, `public/og/` | Generated artwork |
+| `public/illustrations/`, `public/photos/`, `public/og/` | Original generated illustrations, credited documentary photos and social card |
 | `docs/` | Spec, roadmap, provenance, IP review, research notes, launch checklist |
 
 ## Data pipelines
@@ -53,7 +54,7 @@ npm run data:osm        # Overpass API → data-raw/osm-wrigleyville-west.json
 npm run data:map        # → public/maps/*.svg, src/data/map-frame.json, ballpark-frame.json
 npm run data:schedule   # MLB Stats API → src/data/schedule-2027.json (+ teams/venues raw)
 npm run data:routes     # walking (OSM graph) + driving (OSRM) estimates → src/data/routes.json
-npm run art -- http://localhost:3000   # with dev server running: hero SVG, OG image, apple icon
+npm run art -- http://localhost:3000   # with dev server running: OG image and apple icon
 ```
 
 ### Updating for a new season
@@ -68,4 +69,16 @@ npm run art -- http://localhost:3000   # with dev server running: hero SVG, OG i
 - Every fact traces to an entry in `src/data/sources.ts`. Show `<SourceRefs>` next to it.
 - Never invent businesses, distances, prices, shade or player access. If something can't be verified, leave it out or label it.
 - Policies say which season they apply to. Schedule times are provisional until the club confirms them.
-- No team logos, official imagery, mascots or copied text. See [docs/IP-RISK-REVIEW.md](docs/IP-RISK-REVIEW.md).
+- Original branding only: no Cubs logos or mascots in the header, icons or illustrations. Licensed documentary photographs may include actual venue signage in context. Keep creator, source, license and crop credits visible. See [docs/ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md).
+
+## Destination-guide redesign
+
+The site starts with decisions a visiting family needs to make: game dates, a home base, car or no car, practice and autographs, and time between games. History is an optional footer destination. The neighborhood map retains its geographic data and category filters, with photographs and illustrated place notes. It is an orientation guide; directions open an external map.
+
+Fraunces and DM Sans, a forest-green/ivory palette, original painted artwork and licensed local photographs replace the scorecard-style document layouts. `TripPlanner` offers three suggested days; `SeatFinder` compares broad seating preferences, not exact rows or simulated shade. The packing checklist is temporary state and resets on reload.
+
+## Booking and future affiliates
+
+`src/data/booking.ts` is the single source for hotel and ticket destinations. All entries currently go directly to official providers and have `affiliate: false`. No commercial account, partner ID, rate, availability feed or conversion tracking is configured.
+
+To activate an approved partner, replace its destination with the actual partner URL and set `affiliate: true`. Every `BookingLink` then displays a nearby commission disclosure and adds `rel="sponsored noopener"`; grouped sections also display `BookingDisclosure`. The map, hotel comparison, homepage and ticket links share this configuration. Keep recommendations grounded in visitor fit, and confirm terms before changing the disclosure text. Transport and activities can use the same pattern once real partners are selected.

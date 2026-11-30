@@ -1,44 +1,42 @@
-# Product & design specification (v1)
+# Destination guide — redesign specification
 
-## Product
+Updated 2026-11-30. This replaces the original encyclopedia/scorecard direction.
 
-An illustrated, independent destination guide to Wrigleyville West. It should be worth browsing for its own sake, and accurate enough to plan a trip with.
+## Purpose
 
-**Primary audiences:** Cubs fans planning a spring trip, mostly from Chicago and the Midwest. Families. Visitors already in Mesa and using a phone outdoors in bright sun.
+Help a family plan and enjoy a Cubs spring training trip to Wrigleyville West in Mesa. Answer where the Cubs play, whether visitors need a car, where to stay, how to watch practice, where autograph opportunities may arise, and what to do between games. History is optional reading, accessible in the footer.
 
-**Principle:** five excellent pages over twenty thin ones. Every nav item leads to substantial, sourced content.
+## Pages and navigation
 
-## Information architecture
+| Page | Job |
+|---|---|
+| Home | Orient the visitor, answer first-trip questions, pick game dates, compare nearby hotels and suggest a family day |
+| Plan your trip | Car/no-car tradeoffs, hotel comparison, day plans, airports, meals, family outings, packing and accessibility |
+| Sloan Park | Seat preferences, general shade guidance, entry checklist, rules, gates, before/after-game plans |
+| Practice & autographs | Public practice fields, daily schedule link, sourced autograph locations and etiquette, other Cactus League parks |
+| Explore the area | Geographic orientation with category filters, photo/illustrated details, walking estimates and external directions |
+| 2027 game dates | Filterable published schedule, calendar download, temporal caveats and booking next steps |
+| History | Optional sourced timeline; no top-level menu position |
 
-| URL | Purpose | Primary search intent |
-|---|---|---|
-| `/` | Story, interactive map, ballpark teaser, 2027 preview, fan day, Q&A, history strip | Wrigleyville West, Cubs spring training |
-| `/neighborhood` | Full map, text list of places, walking times | Wrigleyville West map, hotels near Sloan Park |
-| `/sloan-park` | Layout, gates, seating and shade (club guidance only), rules, Wrigley touches, FAQ | Sloan Park seating, bag policy, parking, shade |
-| `/spring-training` | Evergreen fan guide: practices, autograph etiquette, a day at the park, Cactus League parks | Cubs spring training practice fields, autographs |
-| `/spring-training/2027` | Full seasonal schedule, labor notice, calendar file | Cubs spring training 2027 schedule |
-| `/plan-your-visit` | Airports, car-free travel, hotels, eating, families, sun, accessibility | Phoenix airport to Sloan Park, without a car, with kids |
-| `/history` | Sourced timeline | Cubs spring training history Mesa |
-| `/about`, `/sources`, `/legal` | Independence, standards, source registry, privacy/terms/attribution | — |
+## Design
 
-Seasonal schedules live at `/spring-training/<year>`. Evergreen content stays at stable URLs.
+Compact navigation and page introductions. Large original painted scenes, actual licensed documentary photos, forest green on ivory, warm clay accents, Fraunces display and DM Sans body. Use comfortable reading sizes, clear headings and generous space; avoid dense fact grids and oversized title-only headers. Artwork is interpretive, not an accurate view of an individual hotel or a navigation map.
 
-## Visual identity
+Use original sun/wordmark branding. Never use club logos or mascots as the site identity. Real signs can appear within properly licensed documentary photographs. Independence disclosure is visible throughout.
 
-- **Mood:** mid-century Arizona travel poster meets baseball scorecard. Warm, editorial, handmade.
-- **Palette** (in `globals.css`): paper `#fbf4e4`, sand `#eeddb8`, ink `#22252b`, night blue `#1c3550`, terracotta `#983c24`, brick `#8e2f24`, sunset `#f2b05e`, sage `#3d5a40`. All text pairs are checked for WCAG AA. Ochre and sunset are decorative on light backgrounds.
-  The blue is intentionally a desert-night navy, not a team royal blue.
-- **Type:** Fraunces for display (editorial serif with italic accents), Barlow for body (highway-signage warmth), Barlow Condensed for labels and eyebrows (scorecard and ticket feel). All are self-hosted through `next/font`.
-- **Components:** "ticket" panels (2px ink border with an offset print shadow), double-rule scorecard dividers, baseball-stitch ornaments, ticket-stub schedule cards, arched postcard vignettes. Corners are square-ish and there's little rounding, to avoid a SaaS look.
-- **Illustration system:** flat color bands, no gradients, 2–3px ink outlines on icons, the same palette everywhere. Artistic scenes are labeled "not to scale". Maps are geographically accurate and drawn in the same style.
-- **Motion:** only a slow sun glow, and none at all under `prefers-reduced-motion`.
+## Useful interactions
 
-## Interaction
+- Map category buttons, icon pins, keyboard selection, photo/illustrated place panel, empty-state recovery, mobile place picker.
+- Three suggested day plans, with the family plan shown first.
+- Seating preference comparison with a clearly schematic diagram; no exact-section shade forecast.
+- Temporary packing checklist and expandable rules.
+- Home/away/weekend schedule filters and an ICS home-game calendar.
+- Mobile menu closes after navigation, outside interaction or Escape.
 
-- Neighborhood map: SVG base plus real `<button>` pins. Category filters use `aria-pressed`. There's a live detail panel, horizontal panning on small screens (starting centered on the ballpark), and a full text alternative below.
-- Schedule filter: every row is server-rendered and the client toggle only hides rows, so content stays crawlable and works without JavaScript.
-- Mobile nav uses `<details>`, with no JavaScript.
+## Commercial model
 
-## Non-goals for v1
+Place booking links next to an actual decision: hotel comparison, neighborhood hotel details, game dates and seating. Centralize destinations and affiliate flags. Activate commission disclosures and sponsored link attributes with real partner URLs; no fictional rates or affiliations. Future transport/activity offers should meet the same standard. Paid placement must not masquerade as editorial ranking.
 
-Shade prediction, a seating explorer, a trip planner, affiliate links, ads and newsletters. See `ROADMAP.md`.
+## Data and trust
+
+Retain existing OSM geometry, calculated walking/driving estimates and schedule facts. Label policies by season; distinguish visitor reports from official guidance. Link the official daily workout schedule, current policies and ticket provider. Credit and license every documentary photograph. Artwork provenance lives in ASSET-PROVENANCE.md.

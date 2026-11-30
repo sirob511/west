@@ -4,7 +4,7 @@ export const OG_IMAGE = {
   url: "/og/wrigleyville-west.png",
   width: 1200,
   height: 630,
-  alt: "Wrigleyville West: an illustrated desert ballpark at sunset with the words Chicago baseball, Arizona sunshine.",
+  alt: "Wrigleyville West, an independent illustrated destination guide: Baseball. Desert skies. A very good getaway.",
 };
 
 /**

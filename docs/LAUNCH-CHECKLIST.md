@@ -21,13 +21,16 @@
 - [ ] 2027 A–Z guide policies, and `POLICY_SEASON`.
 - [ ] `checked` dates in `sources.ts` and `site.lastReviewed`.
 
-## Verified in this build (2026-11-30)
+## Verified in the redesign (2026-11-30)
 
-- `npm run build`: all 21 routes prerendered as static content.
+- `npm run build`: all 21 routes prerendered successfully.
 - `npm run lint`, `npm run typecheck`: clean.
-- `npm run qa` (axe-core, WCAG 2.0–2.2 A/AA plus best practices) on 10 pages at 1440px and 390px: 0 violations. One h1 per page. 61 internal links and anchors resolve. Map pins are keyboard-operable.
-- Lighthouse 12 (mobile, simulated throttling, local `next start`): performance 88–92, accessibility 100, SEO 100, best practices 96. The only deduction is the analytics script 404 off Vercel.
-- `.ics` calendar: times converted correctly to UTC, lines folded per RFC 5545.
+- `npm run qa -- http://localhost:3001`: zero axe violations on 10 pages at desktop (1440px) and mobile (390px); one h1 per page, 53 internal links/anchors checked, keyboard map selection passes.
+- `npm run qa:guide -- http://localhost:3001`: seven main routes have no document overflow at 1440, 768, 390 and 320px. Day-plan selection, seat choices, packing, rule disclosures, category filtering/empty recovery, photos, hotel links, home-game filtering/calendar count, mobile menu and mobile place picker pass. No browser runtime errors.
+- Production screenshots reviewed for desktop and mobile. A spacing issue between practice links was corrected after the review.
+- Artwork, photographs and fonts have provenance/credits in ASSET-PROVENANCE.md. All booking destinations remain direct official-provider URLs with affiliate flags off.
+
+No new Lighthouse scores were recorded for this redesign; the previous implementation’s scores are not evidence for the new design.
 
 ## Not verified here (needs doing on the deployed site)
 

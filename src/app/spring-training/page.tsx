@@ -1,215 +1,222 @@
-import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/meta";
 import { PageHero } from "@/components/ui/PageHero";
-import { Container, SectionHeader, StitchDivider } from "@/components/ui/Section";
-import { Vignette } from "@/components/illustrations/Vignette";
-import { FanDay } from "@/components/home/FanDay";
-import { KeyDates, ScheduleLinks } from "@/components/schedule/SchedulePreview";
-import { LaborNotice } from "@/components/schedule/Notices";
-import { Callout, SourceRefs } from "@/components/ui/Sources";
+import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
+import { SourceRefs } from "@/components/ui/Sources";
 import { cactusParks, driving } from "@/lib/places";
-import { homeGames, games } from "@/data/schedule";
-
 export const metadata = pageMetadata({
-  title: "Cubs Spring Training in Mesa: Practices, Autographs & Fan Guide",
+  title: "Practice, Autographs & More Cactus League Baseball",
   description:
-    "How Cubs spring training works at Sloan Park and the Mesa practice complex: which fields are open to watch, autograph etiquette, a day at the ballpark, and every Cactus League ballpark with drive times.",
+    "Make the most of spring training around Sloan Park: games, morning practice, thoughtful fan etiquette and Cactus League day trips.",
   path: "/spring-training",
 });
-
-const etiquette = [
-  ["Wait where fans are allowed to wait", "Stay along the rails and edges of the public fields and walkways. Never step onto a field or into a restricted area, even if it looks quiet."],
-  ["Have everything ready", "Have your item and a working marker in hand before a player comes over. Fumbling for a cap means the line has already moved."],
-  ["One item, a real thank-you", "Ask for one signature, not a stack. A thank-you, and a little patience, goes a long way."],
-  ["Let the kids in front", "Many fans make room for children at the rail. It's a spring training tradition worth keeping."],
-  ["Take no for an answer", "Players are at work on a schedule set by coaches. If someone keeps walking, let them go. Don't follow players to their cars or hotels."],
-  ["Keep paths clear", "Don't block walkways or gates while you wait. Staff may move fans along at busy times."],
-];
-
 export default function SpringTrainingPage() {
-  const parks = [...cactusParks].sort((a, b) => (driving[a.id]?.minutes ?? 0) - (driving[b.id]?.minutes ?? 0));
+  const parks = [...cactusParks].sort(
+    (a, b) => (driving[a.id]?.minutes ?? 0) - (driving[b.id]?.minutes ?? 0),
+  );
   return (
     <>
-      <PageHero
-        eyebrow="Fan guide"
-        title={
-          <>
-            Cubs spring training, <span className="italic text-brick">up close</span>
-          </>
-        }
-        crumbs={[{ href: "/spring-training", label: "Spring Training" }]}
-        lede="Every February and March, the Cubs hold spring training in Mesa, Arizona. They work out at a practice complex next to Sloan Park and play Cactus League games around the Phoenix area. Here's how to make the most of it."
-        art={<Vignette variant="desert" />}
-      />
-
-      <section aria-labelledby="season-h" className="py-16 sm:py-20">
-        <Container>
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeader
-              eyebrow="This season"
-              id="season-h"
-              title="Spring 2027 at a glance"
-              intro={`${games.length} games from Feb. 19 to March 23, ${homeGames.length} of them at Sloan Park.`}
-            />
-            <div className="shrink-0">
-              <ScheduleLinks />
-            </div>
+      <div className="guide-wrap ballpark-opening">
+        <PageHero
+          eyebrow="February & March in Mesa"
+          title={
+            <>
+              Get closer
+              <br />
+              <em>to the game.</em>
+            </>
+          }
+          crumbs={[{ href: "/spring-training", label: "Spring training" }]}
+          lede="Where to watch workouts, what to know about autographs, and which other ballparks to add to your spring training trip."
+        >
+          <div className="intro-actions">
+            <Link className="btn btn-primary" href="/spring-training/2027">
+              Find your 2027 game
+            </Link>
+            <a className="text-link" href="#practices">
+              Watching practice
+            </a>
           </div>
-          <div className="mt-8">
-            <KeyDates />
-          </div>
-          <LaborNotice className="mt-6" />
-          <p className="mt-4 text-sm text-ink-soft">
-            The date pitchers and catchers report for 2027 hasn&rsquo;t been announced. In 2026 they first worked out on Feb. 11, and the full squad followed on
-            Feb. 16.
-          </p>
-          <SourceRefs ids={["mlb-2027-spring-release", "statsapi-2027", "mlb-faq-2026", "ap-labor-2026"]} className="mt-2" />
-        </Container>
-      </section>
-
-      <StitchDivider />
-
-      <section id="practices" aria-labelledby="practice-h" className="py-16 sm:py-20">
-        <Container className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+        </PageHero>
+        <PlacePhoto eager />
+      </div>
+      <div className="guide-wrap ballpark-nav">
+        <nav className="guide-jumps" aria-label="On this page">
+          <a href="#practices">Practice fields</a>
+          <a href="#autographs">Autographs & kids</a>
+          <a href="#cactus-league">Around the league</a>
+        </nav>
+      </div>
+      <section id="practices" className="pale-section">
+        <div className="guide-wrap two-column">
           <div>
-            <SectionHeader
-              eyebrow="Watching practice"
-              id="practice-h"
-              title="The best free show in Mesa"
-              intro="Spring training starts well before the first game, and much of it happens where you can watch."
-            />
-            <div className="prose-guide mt-6 text-lg leading-relaxed">
+            <p className="eyebrow">Before the crowd arrives</p>
+            <h2 className="editorial-heading">
+              A morning
+              <br />
+              <em>on the backfields.</em>
+            </h2>
+            <div className="editorial-copy">
               <p>
-                The Cubs complex around Sloan Park includes a group of practice fields. According to the club&rsquo;s 2026 guide, the fields at the performance
-                center and the Riverview baseball complex, including the minor league fields, were open to the public.{" "}
-                <strong>Fields 3–6, at the far west end of the complex,</strong> were the club&rsquo;s recommended spot for watching batting practice and other
-                drills.
+                The club’s 2026 guide welcomed visitors to public practice
+                areas, including the west fields. Fields 3–6 were recommended
+                for batting practice and drills.
               </p>
               <p>
-                On non-game days, workouts often started around 9 a.m. and wrapped up around 12:30 p.m. The schedule changes every day, so check the club&rsquo;s
-                daily workout schedule before you go. In 2026, you could also line up along the two main practice fields across Clark Street from the ballpark. A
-                walking path connects them to the stadium, so you often see players up close as they move between them.
-              </p>
-              <p>
-                Parking next to the west fields was free on days with workouts but no game.
+                Two main fields sit across Clark Street from the stadium. A path
+                connects the practice area with the ballpark, making it easy to
+                combine the two.
               </p>
             </div>
-            <SourceRefs ids={["cubs-guide-2026", "mlb-faq-2026"]} className="mt-4" />
-            <p className="mt-4">
-              <Link href="/neighborhood" className="link font-semibold">
-                Find the practice fields on the map →
+            <div className="practice-links">
+              <Link
+                className="text-link"
+                href="/neighborhood#place-practice-main"
+              >
+                Find the practice fields
               </Link>
+              <a
+                className="text-link"
+                href="https://www.mlb.com/cubs/sloan-park/schedule/practice"
+              >
+                Check the official daily workout schedule
+              </a>
+            </div>
+          </div>
+          <div className="field-notes">
+            <article>
+              <h3>Check before you head out</h3>
+              <p>
+                Daily workouts and public access vary. In 2026, non-game-day
+                workouts often ran roughly 9 a.m.–12:30 p.m.; these are not
+                promised 2027 hours.
+              </p>
+            </article>
+            <article>
+              <h3>Keep it simple</h3>
+              <p>
+                Bring water, a hat and sunscreen. Backfield viewing can mean
+                standing in the sun, so pack lightly.
+              </p>
+            </article>
+            <article>
+              <h3>A little flexibility helps</h3>
+              <p>
+                Players, practice locations and autograph opportunities change.
+                Let the morning be a bonus, rather than a guarantee.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div className="guide-wrap">
+          <SourceRefs
+            ids={["cubs-guide-2026", "mlb-faq-2026", "cubs-workouts"]}
+            className="mt-6"
+          />
+        </div>
+      </section>
+      <section id="autographs" className="guide-wrap guide-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Our advice for a good morning</p>
+            <h2>
+              An autograph? <em>A little luck helps.</em>
+            </h2>
+          </div>
+          <p>
+            Make the morning about watching baseball. A signature is a bonus;
+            access, barriers and player movements can change daily.
+          </p>
+        </div>
+        <div className="autograph-note">
+          <p className="eyebrow">Where to start</p>
+          <h3>The path near the Home Plate Gate</h3>
+          <p>
+            Fan reports describe opportunities along the player walkway between
+            the practice complex and the stadium, near Clark Street and the Home
+            Plate Gate. Stay behind the public barriers and ask staff where
+            spectators may wait.
+          </p>
+          <p>
+            A 2026 visitor report also described a kids-only autograph area
+            beside Field 1, near the Red Lot, for children 12 and under. Ask
+            staff whether it is operating on your visit; it is not a published
+            2027 promise.
+          </p>
+          <SourceRefs
+            ids={["spring-connection-autographs", "bcb-2026-visitor"]}
+          />
+        </div>
+        <div className="travel-options">
+          <article>
+            <h3>Stay in public areas</h3>
+            <p>
+              Keep paths clear and follow staff directions. Never enter a field,
+              restricted area or players’ parking.
+            </p>
+          </article>
+          <article>
+            <h3>Be ready, be gracious</h3>
+            <p>
+              Have one item and a marker ready. Say thank you, and accept it if
+              a player keeps walking.
+            </p>
+          </article>
+          <article>
+            <h3>Make space for kids</h3>
+            <p>
+              Let younger fans get a good view. The shared experience is part of
+              what makes spring different.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="cactus-league" className="guide-wrap guide-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">A little farther afield</p>
+            <h2>
+              One valley. <em>More baseball.</em>
+            </h2>
+          </div>
+          <p>
+            Following an away game? Check the home club’s tickets and leave
+            extra time for traffic.
+          </p>
+        </div>
+        <div className="league-grid">
+          {parks.map((p) => (
+            <article key={p.id}>
+              <span>
+                {p.name === "Sloan Park"
+                  ? "Your home base"
+                  : driving[p.id]
+                    ? `~${driving[p.id].minutes} min drive`
+                    : p.city}
+              </span>
+              <h3>{p.name}</h3>
+              <p>
+                {p.city} · {p.teams.join(", ")}
+              </p>
+            </article>
+          ))}
+        </div>
+        <p className="fine-print">
+          Drive times are estimates from Sloan Park, without traffic. Game days
+          and rush hour can take longer.
+        </p>
+        <SourceRefs ids={["statsapi-venues-2027", "osrm", "osm"]} />
+        <div className="related-band">
+          <div>
+            <h2>Make the trip as good as the game.</h2>
+            <p>
+              Find your home base, plan a meal, and enjoy the time in between.
             </p>
           </div>
-          <aside className="self-start">
-            <div className="ticket p-5">
-              <h3 className="eyebrow text-terracotta">Practice-day checklist</h3>
-              <ul className="mt-4 space-y-3">
-                {[
-                  "Check the daily workout schedule the evening before.",
-                  "Arrive early. In 2026, workouts often ended around 12:30 p.m.",
-                  "Bring a hat, sunscreen and water. There's little shade by the fields.",
-                  "Pack light. Backfield viewing means standing for a while.",
-                  "Let the pros work. Cheer between drills, not during them.",
-                ].map((t) => (
-                  <li key={t} className="flex gap-3">
-                    <span aria-hidden className="mt-1 inline-block h-4 w-4 shrink-0 rounded-sm border-2 border-ink" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Callout title="No promises" className="mt-5">
-              Which players are in camp, which fields they use, and whether anyone stops to sign are up to the club and the players. Nothing on this site guarantees
-              an appearance or an autograph.
-            </Callout>
-          </aside>
-        </Container>
-      </section>
-
-      <section id="autographs" aria-labelledby="auto-h" className="border-y-2 border-ink bg-sand py-16 sm:py-20">
-        <Container>
-          <SectionHeader
-            eyebrow="Autograph etiquette"
-            id="auto-h"
-            title="Be the fan players remember kindly"
-            intro="The club doesn't publish an autograph policy for spring training, so this is our own advice, from common courtesy at ballparks everywhere."
-          />
-          <ol className="mt-10 grid gap-px overflow-hidden rounded border-2 border-ink bg-ink sm:grid-cols-2 lg:grid-cols-3">
-            {etiquette.map(([title, body], i) => (
-              <li key={title} className="bg-paper p-5">
-                <p className="label text-[0.72rem] text-terracotta">Rule {i + 1}</p>
-                <h3 className="display mt-1 text-xl font-semibold">{title}</h3>
-                <p className="mt-2 leading-relaxed text-ink-soft">{body}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      <section aria-labelledby="day-h" className="py-16 sm:py-20">
-        <Container>
-          <SectionHeader
-            eyebrow="A day at the ballpark"
-            id="day-h"
-            title="How a spring day usually goes"
-            intro="Spring training runs at an easier pace than the regular season. Here's a typical game day at Wrigleyville West, from the morning workout to sundown."
-          />
-          <FanDay />
-          <p className="mt-8 text-sm text-ink-soft">
-            Times and practices follow the club&rsquo;s 2026 guide and change with each season. See the{" "}
-            <Link href="/sloan-park#rules" className="link">
-              Sloan Park rules
-            </Link>{" "}
-            before you go.
-          </p>
-        </Container>
-      </section>
-
-      <section id="cactus-league" aria-labelledby="cl-h" className="border-t-2 border-ink bg-cream py-16 sm:py-20">
-        <Container>
-          <SectionHeader
-            eyebrow="The Cactus League"
-            id="cl-h"
-            title="Ten ballparks, one big valley"
-            intro="Fifteen MLB clubs train in the Phoenix area, sharing ten ballparks. When the Cubs play on the road, it's usually a short drive, though games out west can take close to an hour."
-          />
-          <div className="mt-10 overflow-x-auto rounded border-2 border-ink" tabIndex={0} role="region" aria-label="Cactus League ballparks table">
-            <table className="w-full min-w-[34rem] border-collapse text-left">
-              <caption className="sr-only">Cactus League ballparks in 2027 with estimated drive time from Sloan Park</caption>
-              <thead className="bg-navy text-paper">
-                <tr className="label text-[0.75rem]">
-                  <th scope="col" className="px-4 py-3">Ballpark</th>
-                  <th scope="col" className="px-4 py-3">City</th>
-                  <th scope="col" className="px-4 py-3">2027 spring home of</th>
-                  <th scope="col" className="px-4 py-3 text-right">From Sloan Park</th>
-                </tr>
-              </thead>
-              <tbody>
-                {parks.map((p, i) => {
-                  const d = driving[p.id];
-                  const isSloan = p.name === "Sloan Park";
-                  return (
-                    <tr key={p.id} className={isSloan ? "bg-[#f3e2c4]" : i % 2 ? "bg-cream" : "bg-paper"}>
-                      <th scope="row" className="px-4 py-3 font-semibold">
-                        {p.name}
-                      </th>
-                      <td className="px-4 py-3">{p.city}</td>
-                      <td className="px-4 py-3 text-[0.95rem]">{p.teams.join(", ")}</td>
-                      <td className="px-4 py-3 text-right font-[family-name:var(--font-condensed)] text-lg font-semibold whitespace-nowrap">
-                        {isSloan ? "You're here" : d ? `~${d.minutes} min · ${d.miles} mi` : "-"}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-sm text-ink-soft">
-            Drive times are routing estimates without traffic, on OpenStreetMap roads. Game-day and rush-hour traffic will be slower.
-          </p>
-          <SourceRefs ids={["statsapi-venues-2027", "osrm", "osm"]} className="mt-1" />
-        </Container>
+          <Link href="/plan-your-visit" className="btn btn-primary">
+            Plan your stay
+          </Link>
+        </div>
       </section>
     </>
   );

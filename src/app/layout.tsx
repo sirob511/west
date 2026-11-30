@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Barlow, Barlow_Condensed } from "next/font/google";
+import { Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -13,23 +14,17 @@ const fraunces = Fraunces({
   style: ["normal", "italic"],
   display: "swap",
 });
-const barlow = Barlow({
-  variable: "--font-barlow",
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  display: "swap",
-});
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
-  subsets: ["latin"],
-  weight: ["600", "700"],
+const sans = localFont({
+  src: "../../public/fonts/dm-sans.woff2",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Wrigleyville West – Cubs Spring Training & Sloan Park Visitor Guide",
+    default:
+      "Wrigleyville West – Cubs Spring Training & Sloan Park Visitor Guide",
     template: "%s · Wrigleyville West",
   },
   description: site.description,
@@ -45,14 +40,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf4e4",
+  themeColor: "#faf8f0",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-US" className={`${fraunces.variable} ${barlow.variable} ${barlowCondensed.variable} antialiased`}>
+    <html
+      lang="en-US"
+      data-scroll-behavior="smooth"
+      className={`${fraunces.variable} ${sans.variable} antialiased`}
+    >
       <body className="flex min-h-dvh flex-col">
         <SiteHeader />
         <main id="main" className="flex-1">
