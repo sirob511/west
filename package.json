@@ -1,0 +1,36 @@
+{
+  "name": "wrigleyvillewest",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "data:osm": "node scripts/fetch-osm.mjs",
+    "data:map": "node scripts/build-map.mjs && node scripts/build-map.mjs ballpark",
+    "data:schedule": "node scripts/build-schedule.mjs --fetch",
+    "data:routes": "node scripts/build-routes.mjs",
+    "art": "node scripts/build-art.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "playwright": "1.57",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

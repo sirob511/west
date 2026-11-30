@@ -1,0 +1,216 @@
+{
+  "generated": "2026-11-30",
+  "walkingMethod": "Shortest path on OpenStreetMap streets and footpaths from the south side of Sloan Park, at 3 mph, rounded up to 5 minutes.",
+  "drivingMethod": "OSRM routing on OpenStreetMap roads from Sloan Park, without traffic. Game days and rush hour will be slower.",
+  "walking": {
+    "practice-main": {
+      "meters": 394,
+      "miles": 0.2,
+      "minutes": 5
+    },
+    "practice-west": {
+      "meters": 1024,
+      "miles": 0.6,
+      "minutes": 15
+    },
+    "performance-center": {
+      "meters": 376,
+      "miles": 0.2,
+      "minutes": 5
+    },
+    "courtyard": {
+      "meters": 303,
+      "miles": 0.2,
+      "minutes": 5
+    },
+    "sheraton": {
+      "meters": 385,
+      "miles": 0.2,
+      "minutes": 5
+    },
+    "riverview-park": {
+      "meters": 894,
+      "miles": 0.6,
+      "minutes": 15
+    },
+    "mesa-riverview": {
+      "meters": 1370,
+      "miles": 0.9,
+      "minutes": 20
+    },
+    "bass-pro": {
+      "meters": 1909,
+      "miles": 1.2,
+      "minutes": 25
+    },
+    "hyatt-place": {
+      "meters": 2340,
+      "miles": 1.5,
+      "minutes": 30
+    }
+  },
+  "driving": {
+    "phx": {
+      "name": "Phoenix Sky Harbor International Airport (PHX)",
+      "miles": 8,
+      "minutes": 15
+    },
+    "aza": {
+      "name": "Phoenix–Mesa Gateway Airport (AZA)",
+      "miles": 22,
+      "minutes": 35
+    },
+    "venue-2507": {
+      "name": "Hohokam Stadium",
+      "miles": 4,
+      "minutes": 10
+    },
+    "venue-2530": {
+      "name": "Peoria Stadium",
+      "miles": 29,
+      "minutes": 45
+    },
+    "venue-2532": {
+      "name": "Scottsdale Stadium",
+      "miles": 6,
+      "minutes": 10
+    },
+    "venue-2603": {
+      "name": "Surprise Stadium",
+      "miles": 42,
+      "minutes": 60
+    },
+    "venue-3809": {
+      "name": "Camelback Ranch",
+      "miles": 29,
+      "minutes": 40
+    },
+    "venue-2518": {
+      "name": "American Family Fields of Phoenix",
+      "miles": 21,
+      "minutes": 30
+    },
+    "venue-2500": {
+      "name": "Tempe Diablo Stadium",
+      "miles": 9,
+      "minutes": 15
+    },
+    "venue-4249": {
+      "name": "Salt River Fields at Talking Stick",
+      "miles": 10,
+      "minutes": 15
+    },
+    "venue-3834": {
+      "name": "Goodyear Ballpark",
+      "miles": 33,
+      "minutes": 45
+    }
+  },
+  "cactusParks": [
+    {
+      "id": "venue-2507",
+      "name": "Hohokam Stadium",
+      "city": "Mesa",
+      "lat": 33.43831,
+      "lng": -111.82973,
+      "teams": [
+        "Athletics"
+      ]
+    },
+    {
+      "id": "venue-2530",
+      "name": "Peoria Stadium",
+      "city": "Peoria",
+      "lat": 33.63187,
+      "lng": -112.23359,
+      "teams": [
+        "San Diego Padres",
+        "Seattle Mariners"
+      ]
+    },
+    {
+      "id": "venue-2532",
+      "name": "Scottsdale Stadium",
+      "city": "Scottsdale",
+      "lat": 33.48869,
+      "lng": -111.92099,
+      "teams": [
+        "San Francisco Giants"
+      ]
+    },
+    {
+      "id": "venue-2603",
+      "name": "Surprise Stadium",
+      "city": "Surprise",
+      "lat": 33.62762,
+      "lng": -112.37849,
+      "teams": [
+        "Texas Rangers",
+        "Kansas City Royals"
+      ]
+    },
+    {
+      "id": "venue-3809",
+      "name": "Camelback Ranch",
+      "city": "Glendale",
+      "lat": 33.51434,
+      "lng": -112.29612,
+      "teams": [
+        "Chicago White Sox",
+        "Los Angeles Dodgers"
+      ]
+    },
+    {
+      "id": "venue-2518",
+      "name": "American Family Fields of Phoenix",
+      "city": "Phoenix",
+      "lat": 33.49202,
+      "lng": -112.1727,
+      "teams": [
+        "Milwaukee Brewers"
+      ]
+    },
+    {
+      "id": "venue-2500",
+      "name": "Tempe Diablo Stadium",
+      "city": "Tempe",
+      "lat": 33.40092,
+      "lng": -111.9707,
+      "teams": [
+        "Los Angeles Angels"
+      ]
+    },
+    {
+      "id": "venue-4249",
+      "name": "Salt River Fields at Talking Stick",
+      "city": "Scottsdale",
+      "lat": 33.54523,
+      "lng": -111.88552,
+      "teams": [
+        "Arizona Diamondbacks",
+        "Colorado Rockies"
+      ]
+    },
+    {
+      "id": "venue-4629",
+      "name": "Sloan Park",
+      "city": "Mesa",
+      "lat": 33.43081,
+      "lng": -111.882,
+      "teams": [
+        "Chicago Cubs"
+      ]
+    },
+    {
+      "id": "venue-3834",
+      "name": "Goodyear Ballpark",
+      "city": "Goodyear",
+      "lat": 33.42892,
+      "lng": -112.39027,
+      "teams": [
+        "Cincinnati Reds",
+        "Cleveland Guardians"
+      ]
+    }
+  ]
+}

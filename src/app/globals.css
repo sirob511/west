@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Wrigleyville West design tokens
+   Palette: desert sand, warm cream, terracotta, deep (night) blue,
+   muted brick red, sunset accents, cactus sage.
+   Contrast (WCAG): ink/navy/brick/terracotta are text-safe on paper;
+   terracotta only for large text on sand; ochre/sunset are decorative
+   on light backgrounds but text-safe on navy.
+------------------------------------------------------------------- */
+@theme {
+  --color-paper: #fbf4e4;
+  --color-cream: #f6ecd6;
+  --color-sand: #eeddb8;
+  --color-sand-deep: #dcc08c;
+  --color-ink: #22252b;
+  --color-ink-soft: #4a4740;
+  --color-navy: #1c3550;
+  --color-navy-deep: #13263a;
+  --color-terracotta: #983c24;
+  --color-clay: #c9643f;
+  --color-brick: #8e2f24;
+  --color-ochre: #d9922e;
+  --color-ochre-dark: #94672b;
+  --color-sunset: #f2b05e;
+  --color-peach: #f6c99b;
+  --color-sage: #7d9a6a;
+  --color-sage-dark: #3d5a40;
+  --color-sky: #a9cdd6;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-condensed: var(--font-barlow-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+
+  --radius-card: 0.35rem;
+  --shadow-print: 3px 3px 0 0 var(--color-ink);
+  --shadow-print-sm: 2px 2px 0 0 var(--color-ink);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  /* Subtle paper grain, drawn with CSS so it costs no network request. */
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(rgb(160 120 60 / 0.07) 1px, transparent 1px),
+    radial-gradient(rgb(160 120 60 / 0.05) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+::selection {
+  background: var(--color-sunset);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Typography primitives ---------- */
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+  .eyebrow {
+    font-family: var(--font-condensed);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+  .label {
+    font-family: var(--font-condensed);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+  }
+  .prose-guide {
+    max-width: 40rem;
+  }
+  .prose-guide p + p {
+    margin-top: 1em;
+  }
+  .prose-guide a,
+  .link {
+    color: var(--color-terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .prose-guide a:hover,
+  .link:hover {
+    color: var(--color-brick);
+    text-decoration-thickness: 2.5px;
+  }
+  .lede {
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+  @media (min-width: 768px) {
+    .lede {
+      font-size: 1.375rem;
+    }
+  }
+
+  /* Scorecard-style rule: a thin double line, like a printed card. */
+  .rule-double {
+    border-top: 3px double var(--color-ink);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-condensed);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.3rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 0.3rem;
+    box-shadow: var(--shadow-print);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    min-height: 44px;
+  }
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 var(--color-ink);
+  }
+  .btn-primary {
+    background: var(--color-brick);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    background: #7a281f;
+  }
+  .btn-secondary {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: var(--color-cream);
+  }
+
+  /* A printed "ticket" panel: square-ish corners, ink border, offset shadow. */
+  .ticket {
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-print);
+  }
+
+  /* Stitch divider used between sections (see <Stitches/>). */
+  .stitch-line {
+    background-image: linear-gradient(90deg, var(--color-brick) 50%, transparent 50%);
+    background-size: 14px 2px;
+    background-repeat: repeat-x;
+    height: 2px;
+  }
+
+  .verify-badge {
+    font-family: var(--font-condensed);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+  }
+}
+
+/* Mobile nav built on <details>, no JavaScript needed. */
+details.mobile-nav > summary {
+  list-style: none;
+}
+details.mobile-nav > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Gentle entrance for illustrations; disabled for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .drift-slow {
+    animation: drift 60s linear infinite alternate;
+  }
+  .sun-glow {
+    animation: glow 6s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translateX(-30px); }
+    to { transform: translateX(30px); }
+  }
+  @keyframes glow {
+    from { opacity: 0.55; }
+    to { opacity: 0.85; }
+  }
+}
+
+/* Print-friendly guide pages: people print schedules and policies. */
+@media print {
+  header[role="banner"], footer[role="contentinfo"] nav, .no-print { display: none !important; }
+  body { background: white; }
+  .ticket { box-shadow: none; }
+}
+
+/* Schedule filter (rows remain in HTML; the client toggle only hides them). */
+.schedule-filter[data-filter="home"] tr[data-home="false"],
+.schedule-filter[data-filter="away"] tr[data-home="true"] {
+  display: none;
+}

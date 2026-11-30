@@ -1,0 +1,145 @@
+[
+  {
+    "id": "sloan-park",
+    "name": "Sloan Park",
+    "category": "ballpark",
+    "lat": 33.43139,
+    "lng": -111.88164,
+    "address": "2330 W. Rio Salado Pkwy., Mesa, AZ 85201",
+    "summary": "The Cubs' spring training ballpark. About 15,000 people fit inside, counting the outfield lawn, which makes it the largest park in the Cactus League.",
+    "details": [
+      "Gates open 90 minutes before first pitch (2026 policy).",
+      "Four gates: Center Field (north), Right Field (southeast), First Base (south) and Home Plate (southwest)."
+    ],
+    "link": { "href": "/sloan-park", "label": "Read the Sloan Park guide" },
+    "sources": ["cubs-guide-2026", "osm"],
+    "public": true
+  },
+  {
+    "id": "practice-main",
+    "name": "Main practice fields",
+    "category": "practice",
+    "lat": 33.4321,
+    "lng": -111.88374,
+    "address": "West of Clark St., across from Sloan Park",
+    "summary": "Two full fields on the far side of Clark Street from the ballpark. In 2026 fans could stand along the edges, and a walking path runs from here to the stadium.",
+    "details": [
+      "Workouts on non-game days often run from about 9 a.m. to 12:30 p.m., but the schedule changes daily.",
+      "Players aren't required to stop. Watch the edges, not the gaps."
+    ],
+    "link": { "href": "/spring-training#practices", "label": "How to watch practice" },
+    "sources": ["cubs-guide-2026", "mlb-faq-2026", "osm"],
+    "public": true
+  },
+  {
+    "id": "practice-west",
+    "name": "West fields (Fields 3–6)",
+    "category": "practice",
+    "lat": 33.43122,
+    "lng": -111.88702,
+    "address": "Far west side of the Cubs complex",
+    "summary": "A group of practice fields at the west end of the complex. The Cubs list Fields 3–6 as open to the public and recommend them for watching batting practice.",
+    "details": [
+      "Parking is right next to these fields. In 2026 it was free on days with workouts but no game."
+    ],
+    "link": { "href": "/spring-training#practices", "label": "How to watch practice" },
+    "sources": ["cubs-guide-2026", "osm"],
+    "public": true
+  },
+  {
+    "id": "performance-center",
+    "name": "Cubs performance center",
+    "category": "landmark",
+    "lat": 33.43077,
+    "lng": -111.88498,
+    "address": "2510 W. Rio Salado Pkwy., Mesa",
+    "summary": "The Cubs' clubhouse and player-development building, used all year for training and rehab. It's a working facility, not a fan attraction. It's on the map to help you find your way.",
+    "details": ["Closed to the public."],
+    "link": null,
+    "sources": ["cubs-dedication-2014", "osm"],
+    "public": false
+  },
+  {
+    "id": "courtyard",
+    "name": "Courtyard Mesa at Wrigleyville West",
+    "category": "hotel",
+    "lat": 33.43108,
+    "lng": -111.87946,
+    "address": "2224 W. Rio Salado Pkwy., Mesa, AZ 85201",
+    "summary": "A four-story, 129-room Marriott hotel built in 2020, directly across the street from Sloan Park. It has a restaurant and bar, plus an outdoor pool.",
+    "details": [],
+    "link": { "href": "/plan-your-visit#stay", "label": "Where to stay" },
+    "sources": ["travelweekly-courtyard", "mesa-chamber-courtyard", "osm"],
+    "public": true
+  },
+  {
+    "id": "sheraton",
+    "name": "Sheraton Mesa Hotel at Wrigleyville West",
+    "category": "hotel",
+    "lat": 33.43139,
+    "lng": -111.87854,
+    "address": "860 N. Riverview, Mesa, AZ 85201",
+    "summary": "The first piece of Wrigleyville West to open, in April 2015. It's a four-story hotel with 180 rooms, a conference center, and Stats, a sports bar and grill.",
+    "details": [],
+    "link": { "href": "/plan-your-visit#stay", "label": "Where to stay" },
+    "sources": ["hospitality-design-sheraton", "hoteldesigns-sheraton", "marriott-sheraton-dining", "osm"],
+    "public": true
+  },
+  {
+    "id": "riverview-park",
+    "name": "Riverview Park",
+    "category": "park",
+    "lat": 33.43081,
+    "lng": -111.87592,
+    "address": "2100 W. Rio Salado Pkwy., Mesa, AZ 85201",
+    "summary": "A 155-acre City of Mesa park next to the ballpark. It has a fishing lake, a splash pad, and a big shaded playground with a 50-foot climbing tower.",
+    "details": [
+      "Open sunrise to 10 p.m.",
+      "Splash pad hours vary by season. Check the city's page before you go, since it sometimes closes for maintenance."
+    ],
+    "link": { "href": "/plan-your-visit#families", "label": "With kids" },
+    "sources": ["mesa-riverview-park"],
+    "public": true
+  },
+  {
+    "id": "mesa-riverview",
+    "name": "Mesa Riverview",
+    "category": "shopping",
+    "lat": 33.43375,
+    "lng": -111.86971,
+    "address": "1061 N. Dobson Rd., Mesa, AZ 85201",
+    "summary": "A large open-air shopping center that opened in 2007. It has chain restaurants, a Walmart, The Home Depot, and a Cinemark multiplex. On game days in 2026, a free shuttle ran from here to Sloan Park.",
+    "details": [
+      "The nearest cluster of sit-down restaurants to the ballpark."
+    ],
+    "link": { "href": "/plan-your-visit#eat", "label": "Eating and gathering" },
+    "sources": ["wikipedia-mesa-riverview", "selectmesa-riverview", "cubs-transportation-2026", "osm"],
+    "public": true
+  },
+  {
+    "id": "bass-pro",
+    "name": "Bass Pro Shops",
+    "category": "shopping",
+    "lat": 33.43662,
+    "lng": -111.86658,
+    "address": "1133 N. Dobson Rd., Mesa, AZ 85201",
+    "summary": "A large outdoor-sports store on the north edge of Mesa Riverview, by the Loop 202. It's a familiar landmark if you're driving in.",
+    "details": [],
+    "link": null,
+    "sources": ["selectmesa-riverview", "osm"],
+    "public": true
+  },
+  {
+    "id": "hyatt-place",
+    "name": "Hyatt Place Phoenix/Mesa",
+    "category": "hotel",
+    "lat": 33.43596,
+    "lng": -111.86154,
+    "address": "1422 W. Bass Pro Dr., Mesa, AZ 85201",
+    "summary": "A hotel on the far side of Mesa Riverview. The ballpark is walkable from here, but the walk is longer than from the two Wrigleyville West hotels.",
+    "details": [],
+    "link": { "href": "/plan-your-visit#stay", "label": "Where to stay" },
+    "sources": ["hyatt-place-faq", "osm"],
+    "public": true
+  }
+]
