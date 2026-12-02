@@ -25,6 +25,16 @@ async function assertPracticeAnswers(page) {
   assert(await answer.isVisible(), "Practice answer is visible without opening a disclosure");
   assert.match(await answer.innerText(), /isn’t guaranteed/);
 }
+async function assertSeasonNotice(page) {
+  const home = new URL(page.url()).pathname === "/";
+  const notice = page.getByRole("complementary", { name: "Spring training status", exact: true });
+  assert.equal(await notice.count(), 1, "Exactly one spring-training notice on each route");
+  assert(await notice.isVisible());
+  assert.equal(await page.locator(home ? ".atlas-place .orientation-map > .season-banner" : "body > .season-banner").count(), 1, home ? "Home notice belongs above the map" : "Guide notice belongs above the header");
+  assert.equal(await notice.locator("time, .season-banner-date").count(), 0, "No date clutter in the notice");
+  assert.doesNotMatch(await notice.locator(".season-banner-link").innerText(), /\d/, "Update link does not repeat a date");
+  assert.equal(await notice.getByRole("link").getAttribute("href"), "/spring-training/2027/updates");
+}
 try {
   const page = await browser.newPage();
   const errors = [];
@@ -38,6 +48,19 @@ try {
       assert.equal(await page.locator("h1:visible").count(), 1, route);
       assert.equal(await page.locator('a[href^="/my-trip"], .save-experience').count(), 0, `Trip builder CTA on ${route}`);
       assert.equal(await page.locator("main details").count(), 0, `Main content must be visible on ${route}`);
+      await assertSeasonNotice(page);
+      assert(await page.locator(".atlas-choice").evaluateAll(choices => choices.every(choice => {
+        const title = choice.querySelector(".atlas-choice-title");
+        const art = choice.querySelector(".atlas-choice-art");
+        if (!title || !art) return false;
+        const text = document.createRange();
+        text.selectNodeContents(title);
+        return text.getBoundingClientRect().right <= art.getBoundingClientRect().left + 0.5;
+      })), `Activity labels must not overlap their illustrations: ${route} at ${width}px`);
+      for (const map of await page.locator(".orientation-map").all()) {
+        assert.equal(await map.locator(".map-place-fact:visible").count(), await map.locator(".map-place-fact").count(), `All map answers visible on arrival: ${route} at ${width}px`);
+        assert.equal(await map.locator('.map-place-fact[inert], .map-place-fact[aria-hidden="true"], .map-place-buttons').count(), 0, `Map answers need no secondary selection: ${route}`);
+      }
       await assertExternalWarnings(page, `${route} at ${width}px`);
       const brokenImages = await page.locator("main img").evaluateAll(imgs => imgs.filter(img => img.complete && img.naturalWidth === 0).map(img => img.src));
       assert.deepEqual(brokenImages, [], `Broken image on ${route}`);
@@ -46,11 +69,20 @@ try {
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base, { waitUntil: "networkidle" });
+  await assertSeasonNotice(page);
+  await page.locator('.atlas-place .map-place-fact[data-active="true"]').getByRole("link", { name: "Game-day guide", exact: true }).click();
+  await page.waitForURL(base + "/sloan-park");
+  await assertSeasonNotice(page);
+  await page.goBack();
+  await page.waitForURL(url => url.pathname === "/");
+  await assertSeasonNotice(page);
   await page.getByRole("group", { name: "Choose an activity", exact: true }).getByRole("button", { name: "Watch practice", exact: true }).click();
   assert.equal(new URL(page.url()).pathname, "/", "Choosing an activity stays in the illustrated explorer");
   assert.equal(await page.locator(".atlas-place").getAttribute("data-activity"), "practice");
-  await page.locator(".atlas-place .map-place-fact:visible").getByRole("link", { name: "Practice times & access", exact: true }).click();
+  assert.equal(await page.locator(".atlas-place .map-place-fact:visible").count(), 2, "Both practice locations are readable without selecting a pin");
+  await page.locator('.atlas-place .map-place-fact[data-active="true"]').getByRole("link", { name: "Practice times & access", exact: true }).click();
   await page.waitForURL(base + "/watch-practice");
+  await assertSeasonNotice(page);
   assert.match(await page.locator("h1:visible").innerText(), /Yes, you can watch Cubs practice/);
   for (const street of ["Clark St.", "Rio Salado Parkway", "Cubs Way", "Riverview", "Dobson Rd."]) {
     assert(await page.locator(".map-road:visible").filter({ hasText: street }).isVisible(), `Street label ${street}`);
@@ -62,7 +94,7 @@ try {
   assert.equal(page.url(), practiceURL, "A map marker shows information without navigation");
   assert.equal(await practiceMarker.getAttribute("aria-pressed"), "true");
   assert.match(await page.locator('.map-place-fact[data-active="true"]:visible').innerText(), /Across Clark Street/);
-  assert.equal(await page.locator(".map-place-fact:visible").count(), 1);
+  assert.equal(await page.locator(".map-place-fact:visible").count(), 3, "Pin highlights keep every practice answer visible");
   await page.locator(".mobile-nav summary").click();
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".mobile-nav").getAttribute("open"), null);
@@ -158,10 +190,12 @@ try {
     assert.equal(await plain.locator("h1:visible").count(), 1);
     assert(await plain.locator("main").innerText());
     assert.equal(await plain.locator("main details").count(), 0, `No hidden disclosures without JavaScript: ${route}`);
+    await assertSeasonNotice(plain);
     await assertExternalWarnings(plain, `${route} without JavaScript`);
     for (const map of await plain.locator(".orientation-map").all()) {
       assert.equal(await map.locator(".map-place-fact:visible").count(), await map.locator(".map-place-fact").count(), `All map facts readable without JavaScript: ${route}`);
       assert.equal(await map.locator(".map-hotspot:visible, .map-place-buttons:visible").count(), 0, `Hide inactive map controls without JavaScript: ${route}`);
+      assert.equal(await map.locator('.map-place-fact[inert], .map-place-fact[aria-hidden="true"]').count(), 0, `Map answers accessible without JavaScript: ${route}`);
     }
   }
   await plain.goto(base + "/sloan-park");

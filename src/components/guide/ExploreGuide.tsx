@@ -6,7 +6,7 @@ import { useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { experiences } from "@/data/experiences";
 import { activityLandmarks, activityMapNotes, type GuideActivityId } from "@/data/guide-map";
 import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { SeasonNotice } from "@/components/layout/SeasonNotice";
 import { MapHotspots } from "./MapHotspots";
 
 const activities = experiences.slice(0, 6);
@@ -30,7 +30,7 @@ export function ExploreGuide({ mapArtwork }: { mapArtwork: ReactNode }) {
             <span className="atlas-choice-title">{activity.title}</span>
             <span className="atlas-choice-art" aria-hidden="true">
               {id === "game"
-                ? <Image src="/illustrations/sloan-park-watercolor.webp" alt="" width={900} height={900} sizes="72px" loading="eager" />
+                ? <Image src="/illustrations/sloan-park-watercolor.webp" alt="" width={900} height={900} sizes="110px" loading="eager" />
                 : <ExperienceArt object={activity.object} eager />}
             </span>
           </>;
@@ -45,11 +45,11 @@ export function ExploreGuide({ mapArtwork }: { mapArtwork: ReactNode }) {
       </div>
       <div id={panelId} className="atlas-place" data-activity={selected}>
         <figure className="orientation-map">
+          <SeasonNotice atMap />
           <MapHotspots key={selected} landmarks={activityLandmarks[selected]}>
             {mapArtwork}
           </MapHotspots>
           {activityMapNotes[selected] && <p className="atlas-map-note">{activityMapNotes[selected]}</p>}
-          <figcaption>Wrigleyville West · Mesa, Arizona · <ExternalLink compact href="https://www.openstreetmap.org/copyright">Map credits</ExternalLink> · <Link href="/sources#sloan-park-watercolor">Art credits</Link></figcaption>
         </figure>
       </div>
     </section>

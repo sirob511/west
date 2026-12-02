@@ -1,0 +1,5 @@
+Mode: built-in imagegen edit / background-extraction
+Input: public/illustrations/experience-objects.webp
+Output: public/illustrations/experience-objects-transparent.webp
+
+Edit target: the attached 1536 by 1024 watercolor sprite sheet. Task: background-extraction only. Remove the flat ivory paper background to genuine transparent alpha around all six still-life illustrations. Preserve each illustrated object, original colors, watercolor detail and subtle painted contact shadows. Preserve exact canvas aspect ratio 3:2, exact three columns by two rows, each tile 512 square: glove/ball top left, ball/pen/card top middle, cap/folded shirt top right, duffel/keys bottom left, tacos/lemonade bottom middle, suitcase/map bottom right. Absolutely do not move, resize, rearrange, redraw, omit or add objects. No border, no grid, no text, no backdrop, no checkerboard pixels. Keep objects fully within their original tile. Final output transparent PNG.

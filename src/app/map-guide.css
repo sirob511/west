@@ -40,6 +40,7 @@
   .map-hotspot .map-label { font-size: .6875rem; padding: 2px 4px; }
 }
 @media (max-width: 760px) {
+  .map-attribution { top: 2px; right: 36px; bottom: auto; }
   .map-guide-layout { gap: 18px; }
   .map-place-facts,.map-place-facts[data-place-count="2"] { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 17px; }
   .map-place-fact :is(h2,h3) { font-size: 1.35rem; margin-bottom: 9px; }

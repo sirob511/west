@@ -77,11 +77,11 @@ export default function SourcesPage() {
                 . No photographer endorsement is implied.
               </li>
               <li id="sloan-park-watercolor" className="scroll-mt-28">
-                <strong>Sloan Park watercolor:</strong> AI-assisted watercolor adaptation of <ExternalLink compact className="link" href="https://commons.wikimedia.org/wiki/File:Sloan_Park_during_Spring_Training_(2023).jpg">Sloan Park during Spring Training (2023), by Chew</ExternalLink>, <ExternalLink compact className="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>. Repainted, simplified and reframed with OpenAI’s image generation tool. Venue signage is part of the scene; no endorsement is implied.
+                <strong>Sloan Park illustrations:</strong> AI-assisted watercolor and pictorial-map adaptations of <ExternalLink compact className="link" href="https://commons.wikimedia.org/wiki/File:Sloan_Park_during_Spring_Training_(2023).jpg">Sloan Park during Spring Training (2023), by Chew</ExternalLink>, <ExternalLink compact className="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>. Repainted, simplified and reframed with OpenAI’s image generation tool; the map also changes the viewpoint. Venue signage is part of the scene; no endorsement is implied.
               </li>
               <li>
                 <strong>Painted travel illustrations:</strong> created with OpenAI’s image generation tool. The watercolor map uses
-                OpenStreetMap geography, with shallow building relief for recognition. Building heights and roof details are illustrative; the seating diagram is schematic.
+                OpenStreetMap geography, with pictorial buildings for recognition. Building heights, roof details and landscaping are illustrative; the seating diagram is schematic.
               </li>
               <li>
                 <strong>Typography:</strong> Fraunces and DM Sans, under the SIL

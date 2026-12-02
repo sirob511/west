@@ -13,13 +13,17 @@ This is one cohesive activity-and-place overview, not a card grid followed by a 
 
 Experience titles lead; artwork supports the choice. No introductory headline competes with them. No full-screen promotional hero, generic slogans, trip-building CTAs, map-directory controls or PDF promotions. Keep the site compact and use ordinary links and static illustrations.
 
+Keep the accepted activity → map → answer flow. The visual finish should feel like a carefully illustrated field guide: legible artwork, balanced typography and one coherent surface for the map and its answer. The six primary labels are short: Cubs games, Watch practice, Autographs, Cubs gear, Stay nearby, Eat & drink. Maps may use restrained building relief over the actual footprints; preserve the street geometry and hotspot positions, and avoid oversized landmarks or a 3D rendering engine.
+
+Write with the confidence of a useful guide. On the overview, explain the place and experience first: Sloan Park is the Cubs’ spring training home, where every spring home game is played. Entry rules belong in the game-day guide. Put season provenance and check-before-you-go reminders in quieter supporting notes, rather than repeating them in every primary answer. Keep essential restrictions beside the advice and keep actual news or schedule uncertainty explicit.
+
 Assume readers understand an image and a clear title. Activity choices need no description beneath them; their useful facts belong beside the map. Remove decorative eyebrows, repeated introductions, self-description (“an illustrated guide”), slogans, and instructions that merely explain a link. Body text earns its place by adding a location, date, cost, restriction, or useful answer.
 
 A practice page starts with “Yes, you can watch Cubs practice,” followed by a street-labeled watercolor orientation map and the essentials. Secondary details have less visual weight. On game day, seats, shade, and arrival information belong on the first screen.
 
 Use the autograph page as a structural model: where (a map and specific places), when (a short useful answer), then worth knowing (secondary advice). A tab-looking control must switch content in place, with keyboard support and readable content when JavaScript is unavailable. Do not style a scrolling table of contents as tabs.
 
-Map hotspots select useful information beside the map (below it on phones), without scrolling or leaving the page. A separate, explicit guide link offers more information. Use a small local interaction, not a map engine. Useful answers and secondary advice stay visible under well-formatted headings; do not hide them in accordions. The mobile navigation menu may still collapse.
+Show all the relevant place answers together; each activity has only a handful of locations. Map hotspots highlight their matching answer without hiding other answers, scrolling or leaving the page. A separate, explicit guide link offers more information. Name both Courtyard Mesa and Sheraton Mesa under “Wrigleyville West hotels.” Use a small local interaction, not a map engine. Useful answers and secondary advice stay visible under well-formatted headings; do not hide them in accordions. The mobile navigation menu may still collapse.
 
 ## Navigation and dedicated guides
 
@@ -58,7 +62,7 @@ This question deserves its own indexable URL, a descriptive title, a clear answe
 
 ## Trust and business model
 
-Time-sensitive answers take priority: show the first scheduled home game in a compact line near the top of home. A restrained red status notice links to our own dated spring-training updates page. Verify labor developments and distinguish a lockout from a strike; never imply a published schedule guarantees that games will happen.
+Time-sensitive answers take priority: show the first scheduled home game in a compact line near the top of home. A restrained red status notice near the main guide links to our own dated spring-training updates page. The whole notice is clickable with an explicit update link; omit its date in the notice itself. Keep the full news dates on the updates page. Verify labor developments and distinguish a lockout from a strike; never imply a published schedule guarantees that games will happen.
 
 The early Search Console sample supports focusing on 2027 spring-training dates and games. Keep dedicated rental-car and dog-travel pages discoverable as secondary home links, with their own useful answers and search metadata. On the car page, give a simple per-car, per-game-day parking range, with the rate season visible and hotel parking treated separately. Avoid expanding into unrelated team pages from isolated impressions.
 

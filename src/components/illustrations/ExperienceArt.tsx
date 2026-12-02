@@ -38,7 +38,7 @@ export function ExperienceArt({
   return (
     <div className={`experience-art ${className}`} aria-hidden="true">
       <Image
-        src="/illustrations/experience-objects.webp"
+        src="/illustrations/experience-objects-transparent.webp"
         alt=""
         width={1536}
         height={1024}

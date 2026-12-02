@@ -52,6 +52,11 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     for (const v of [...serious, ...minor]) console.log(`    [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length}) e.g. ${v.nodes[0]?.target}`);
     const details = await page.locator("main details").count();
     if (details) { console.log(`✗ ${path} hides main content in ${details} disclosure(s)`); failures++; }
+    const facts = page.locator(".map-place-fact");
+    if (await facts.count() !== await page.locator(".map-place-fact:visible").count() ||
+      await page.locator('.map-place-fact[inert], .map-place-fact[aria-hidden="true"], .map-place-buttons').count()) {
+      console.log(`✗ ${path} must expose every map answer without selecting a pin`); failures++;
+    }
     const badExternal = await page.locator("main a[href]").evaluateAll(anchors => anchors.filter(a => {
       if (!/^https?:/.test(a.href) || new URL(a.href).origin === location.origin) return false;
       const cue = a.querySelector(".external-link-cue");
@@ -95,7 +100,7 @@ if (!sitemap.includes("/spring-training/2027/updates") || sitemap.includes("/my-
   console.log("✗ sitemap must include current updates and exclude retired aliases"); failures++;
 }
 
-// Keyboard: markers reveal a fact in place; only its explicit guide link navigates.
+// Keyboard: markers highlight an already visible answer; only explicit links navigate.
 await page.goto(base + "/neighborhood", { waitUntil: "networkidle" });
 const mapButtons = page.getByRole("group", { name: "Places on the map", exact: true });
 for (const [number, label] of [[3, "Sloan Park"], [1, "Fields 3–6"]]) {
@@ -106,14 +111,14 @@ for (const [number, label] of [[3, "Sloan Park"], [1, "Fields 3–6"]]) {
   await page.waitForFunction(text => [...document.querySelectorAll('.map-place-fact[data-active="true"]')].some(fact => fact.querySelector("h2")?.textContent.includes(text)), label);
   const fact = page.locator('.map-place-fact[data-active="true"]');
   const valid = page.url() === base + "/neighborhood" && await fact.isVisible() &&
-    await page.locator(".map-place-fact:visible").count() === 1 &&
+    await page.locator(".map-place-fact:visible").count() === 5 &&
     await marker.getAttribute("aria-pressed") === "true" &&
     Math.abs(await page.evaluate(() => scrollY) - before) <= 1;
-  if (!valid) { console.log(`✗ map marker ${label} must reveal its fact without navigating or scrolling`); failures++; }
+  if (!valid) { console.log(`✗ map marker ${label} must highlight its answer while keeping all answers visible, without navigating or scrolling`); failures++; }
 }
 await page.locator('.map-place-fact[data-active="true"]').getByRole("link", { name: "Practice times & access", exact: true }).click();
 await page.waitForURL(base + "/watch-practice");
-console.log("✓ keyboard: map markers show facts in place; explicit links open the guide");
+console.log("✓ keyboard: all map answers visible; markers highlight and explicit links open the guide");
 
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll checks passed.");
