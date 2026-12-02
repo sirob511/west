@@ -27,7 +27,7 @@ Show all the relevant place answers together; each activity has only a handful o
 
 ## Navigation and dedicated guides
 
-Primary navigation is **Explore**, **Game day** and **2027 dates**. Home is the shared overview. `/neighborhood` remains an indexable Wrigleyville West map with the same illustration and useful place links, not another primary product or a directory. Rental-car and dog-travel questions remain easy to discover after the core activities and in the footer.
+Desktop navigation is **Home**, **Game day** and **2027 dates**. The mobile menu also links directly to all nine visitor guides, using the six overview activity labels and the dog, rental-car, and Beyond baseball links. Home is the shared overview. `/neighborhood` remains an indexable Wrigleyville West map with the same illustration and useful place links, not another primary product or a directory. Rental-car and dog-travel questions remain easy to discover after the core activities and in the footer.
 
 Keep dedicated URLs for practice, autographs, game day, gear, hotels and dining. Search visitors should land directly on an answer-first guide; they must not return home or make an activity selection to read it. The home selection and explicit full-guide links are complementary. Keep the 2027 schedule and dated status updates directly accessible. Supporting pages, history, sources and legal information stay secondary.
 

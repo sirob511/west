@@ -96,6 +96,29 @@ try {
   assert.match(await page.locator('.map-place-fact[data-active="true"]:visible').innerText(), /Across Clark Street/);
   assert.equal(await page.locator(".map-place-fact:visible").count(), 3, "Pin highlights keep every practice answer visible");
   await page.locator(".mobile-nav summary").click();
+  const mobileLinks = await page.locator(".mobile-menu a").evaluateAll(links =>
+    links.map(link => [link.textContent.trim(), link.getAttribute("href")]));
+  assert.deepEqual(mobileLinks, [
+    ["Home", "/"],
+    ["Cubs games", "/sloan-park"],
+    ["Watch practice", "/watch-practice"],
+    ["Autographs", "/autographs"],
+    ["Cubs gear", "/gear"],
+    ["Stay nearby", "/where-to-stay"],
+    ["Eat & drink", "/food-and-drink"],
+    ["Visit with a dog", "/spring-training-with-a-dog"],
+    ["Do I need a rental car?", "/do-you-need-a-car"],
+    ["Beyond baseball", "/beyond-baseball"],
+    ["2027 dates", "/spring-training/2027"],
+  ]);
+  assert.equal(await page.locator(".mobile-menu [aria-current=page]").innerText(), "Watch practice");
+  await page.setViewportSize({ width: 320, height: 460 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  assert(await page.locator(".mobile-menu").evaluate(menu => {
+    const bounds = menu.getBoundingClientRect();
+    return bounds.bottom <= innerHeight && bounds.left >= 0 &&
+      bounds.right <= innerWidth && menu.scrollHeight > menu.clientHeight;
+  }), "Long menu stays in the viewport and scrolls on short phones");
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".mobile-nav").getAttribute("open"), null);
   await page.locator(".mobile-nav summary").click();
@@ -109,6 +132,7 @@ try {
   console.log("✓ Guide discovery, street labels, in-place map facts, visible answers, mobile navigation and retired URL");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base + "/sloan-park");
+  assert.deepEqual(await page.locator(".desktop-nav a").allTextContents(), ["Home", "Game day", "2027 dates"]);
   const gameTabIds = ["seating", "rules", "layout", "beyond-game", "faq"];
   const gameTabList = page.getByRole("tablist", { name: "Game day", exact: true });
   const gameTabs = gameTabList.getByRole("tab");

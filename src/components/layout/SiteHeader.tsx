@@ -21,7 +21,7 @@ export function SiteHeader() {
           }
         >
           <nav aria-label="Main" className="mobile-menu">
-            <HeaderLinks />
+            <HeaderLinks mobile />
           </nav>
         </MobileMenu>
       </div>

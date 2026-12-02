@@ -287,6 +287,11 @@ details.mobile-nav > summary::-webkit-details-marker {
   right: 0;
   top: calc(100% + 16px);
   width: min(310px, calc(100vw - 32px));
+  /* Leave room for the header and the status banner on guide pages. */
+  max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   background: #faf8f0;
   border: 1px solid #ccd2c2;
   padding: 12px;
@@ -294,7 +299,8 @@ details.mobile-nav > summary::-webkit-details-marker {
 }
 .mobile-menu a {
   display: block;
-  padding: 12px 14px;
+  min-height: 44px;
+  padding: 10px 14px;
   font-size: 0.9375rem;
 }
 .mobile-menu a[aria-current="page"] {

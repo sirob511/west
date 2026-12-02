@@ -13,7 +13,7 @@ export function SiteFooter() {
           <nav aria-label="Footer">
             <div>
               <h2>Explore</h2>
-              <Link href="/">Wrigleyville West</Link>
+              <Link href="/">Home</Link>
               <Link href="/sloan-park">Game day at Sloan Park</Link>
               <Link href="/watch-practice">Watch practice</Link>
               <Link href="/autographs">Autographs</Link>

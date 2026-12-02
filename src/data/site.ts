@@ -1,3 +1,5 @@
+import { experiences } from "./experiences";
+
 export const site = {
   name: "Wrigleyville West",
   domain: "wrigleyvillewest.org",
@@ -11,10 +13,22 @@ export const site = {
   contactEmail: null as string | null, // Set before launch; see docs/LAUNCH-CHECKLIST.md
 };
 
+const homeLink = { href: "/", label: "Home" };
+const scheduleLink = { href: "/spring-training/2027", label: "2027 dates" };
+
 export const nav = [
-  { href: "/", label: "Explore" },
+  homeLink,
   { href: "/sloan-park", label: "Game day" },
-  { href: "/spring-training/2027", label: "2027 dates" },
+  scheduleLink,
+];
+
+export const mobileNav = [
+  homeLink,
+  ...experiences.slice(0, 6).map(({ href, title }) => ({ href, label: title })),
+  { href: "/spring-training-with-a-dog", label: "Visit with a dog" },
+  { href: "/do-you-need-a-car", label: "Do I need a rental car?" },
+  { href: "/beyond-baseball", label: "Beyond baseball" },
+  scheduleLink,
 ];
 
 export const formatChecked = (iso: string) =>
