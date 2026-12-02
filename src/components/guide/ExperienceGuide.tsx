@@ -27,8 +27,8 @@ export function ExperienceGuide({ slug }: { slug: string }) {
           <ExperienceArt object={g.object} eager />
         </aside>
       </div>
-      {g.faqs.length > 0 && <section className="guide-answers" aria-label="Questions">
-        {g.faqs.map((f) => <article className="guide-answer" key={f.q}><h2>{f.q}</h2><p>{f.a}</p></article>)}
+      {g.faqs.length > 0 && <section className="faq-list" aria-label="Questions">
+        {g.faqs.map((f) => <article key={f.q}><h2>{f.q}</h2><p>{f.a}</p></article>)}
       </section>}
       <nav className="related-reading" aria-label="Related guides">
         <Link href={g.id === "autographs" ? "/watch-practice" : "/sloan-park"}>{g.id === "autographs" ? "Watch practice" : "Sloan Park"}</Link>

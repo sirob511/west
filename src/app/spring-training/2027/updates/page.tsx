@@ -61,7 +61,7 @@ export default function SpringUpdatesPage() {
           <div className="updates-advice"><h3>Before you book</h3><p>Check cancellation terms for rooms, flights, and tickets separately. Prefer options you can change while the start date is uncertain.</p></div>
         </aside>
       </div>
-      <section className="guide-answers" aria-labelledby="status-questions"><h2 id="status-questions">Questions</h2>{questions.map(f => <article className="guide-answer" key={f.q}><h3>{f.q}</h3><p>{f.a}</p></article>)}</section>
+      <section className="faq-list" aria-labelledby="status-questions"><h2 id="status-questions">Questions</h2>{questions.map(f => <article key={f.q}><h3>{f.q}</h3><p>{f.a}</p></article>)}</section>
       <nav className="related-reading" aria-label="Useful guides"><Link href="/where-to-stay">Hotels near Sloan Park</Link><Link href="/do-you-need-a-car">Do I need a rental car?</Link><Link href="/watch-practice">Watching Cubs practice</Link></nav>
       <JsonLd data={[
         { "@context": "https://schema.org", "@type": "Article", headline: "Is 2027 spring training happening? MLB lockout updates", description: springStatus.summary, datePublished: springStatus.checked, dateModified: springStatus.checked, author: { "@type": "Organization", name: site.name, url: site.url + "/about" }, publisher: { "@type": "Organization", name: site.name, url: site.url }, mainEntityOfPage: site.url + springStatus.path, image: site.url + "/og/wrigleyville-west.png", citation: Object.values(springStatus.sources) },
