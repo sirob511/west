@@ -10,13 +10,12 @@ export function HeaderLinks({ menu = false }: { menu?: boolean }) {
     <ul className={className}>
       {links.map(({ href, label }) => (
         <li key={href}>
-          <Link
-            href={href}
-            prefetch={menu ? false : undefined}
-            aria-current={pathname === href ? "page" : undefined}
-          >
-            {label}
-          </Link>
+          {menu ? (
+            // Keep dropdown navigation independent of hydration and client routing.
+            <a href={href} aria-current={pathname === href ? "page" : undefined}>{label}</a>
+          ) : (
+            <Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+          )}
         </li>
       ))}
     </ul>

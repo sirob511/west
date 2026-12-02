@@ -123,6 +123,28 @@ try {
   await page.goto(base + "/experiences");
   assert.equal(new URL(page.url()).pathname, "/", "Retired experiences index redirects to the explorer");
   console.log("✓ Guide discovery, street labels, in-place map facts, visible answers, mobile navigation and retired URL");
+  const touchContext = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  try {
+    const touch = await touchContext.newPage();
+    await touch.goto(base, { waitUntil: "networkidle" });
+    const toggle = touch.locator(".site-menu summary");
+    await toggle.tap();
+    await toggle.focus();
+    // Simulate a touch browser that clears focus without focusing the tapped link.
+    await touch.evaluate(() => {
+      document.addEventListener("mousedown", (event) => {
+        if (!event.target.closest(".site-menu-panel a")) return;
+        event.preventDefault();
+        document.activeElement.blur();
+      }, { capture: true });
+    });
+    await touch.locator(".site-menu-panel").getByRole("link", { name: "Autographs", exact: true }).tap();
+    await touch.waitForURL(base + "/autographs");
+    assert.equal(await touch.locator("h1").innerText(), "Cubs autographs");
+    assert.equal(await touch.locator(".site-menu").getAttribute("open"), null);
+  } finally {
+    await touchContext.close();
+  }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base + "/autographs");
   const menuToggle = page.locator(".site-menu summary");
