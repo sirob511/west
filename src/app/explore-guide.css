@@ -124,13 +124,19 @@
   .atlas-choice-art, .atlas-choice-art > img, .atlas-choice-art .experience-art { width: 64px; height: 64px; }
 }
 @media (max-width: 760px) {
-  .activity-atlas { display: block; padding-top: 18px; }
-  .atlas-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 20px; }
-  .atlas-choice > :is(button, a) { min-height: 94px; padding: 9px 5px 9px 9px; grid-template-columns: minmax(0, 1fr) 56px; gap: 5px; }
+  .illustrated-home > .home-opener { padding-block: 11px; row-gap: 5px; }
+  .activity-atlas { display: block; padding-top: 10px; }
+  .atlas-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-bottom: 12px; }
+  .atlas-choice > :is(button, a) {
+    min-height: 66px;
+    padding: 6px 5px 6px 9px;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    gap: 5px;
+  }
   .atlas-choice-title { font-size: 1.1rem; line-height: 1.23; }
-  .atlas-choice-art, .atlas-choice-art > img, .atlas-choice-art .experience-art { width: 56px; height: 56px; }
+  .atlas-choice-art, .atlas-choice-art > img, .atlas-choice-art .experience-art { width: 48px; height: 48px; }
   .activity-atlas .map-guide-layout { padding: 7px 7px 0; }
-  .map-season-notice > a { padding: 10px 12px; font-size: .75rem; gap: 12px; }
+  .map-season-notice > a { align-items: center; padding: 8px 12px; font-size: .75rem; gap: 12px; }
   .map-season-notice .season-banner-link { max-width: 112px; white-space: normal; }
   .activity-atlas .map-place-facts { min-height: 196px; padding: 20px 12px 23px; }
   .activity-atlas .map-place-facts[data-place-count="2"] { grid-template-columns: minmax(0, 1fr); }
