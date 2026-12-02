@@ -76,18 +76,16 @@ npm run map:pdf -- http://localhost:3000   # destination map and facilities key 
 - Policies say which season they apply to. Schedule times are provisional until the club confirms them.
 - Original branding only: no Cubs logos or mascots in the header, icons or illustrations. Licensed documentary photographs may include actual venue signage in context. Keep creator, source, license and crop credits visible. See [docs/ASSET-PROVENANCE.md](docs/ASSET-PROVENANCE.md).
 
-## Experience-planner redesign
+## Illustrated guide redesign
 
-The site starts with decisions a visiting family needs to make: game dates, a home base, car or no car, practice and autographs, and time between games. History is an optional footer destination. The neighborhood map retains its geographic data and category filters, with photographs and illustrated place notes. It is an orientation guide; directions open an external map.
+The homepage opens directly with illustrated experiences. The main reading paths are game day, practice, autographs, nearby hotels, food, and the neighborhood. Short answers precede maps and practical detail. Native disclosures hold secondary information. No trip-builder CTAs or map-directory controls appear on guide pages; `/my-trip` permanently redirects to the guide.
 
-Fraunces and DM Sans, a forest-green/ivory palette, original painted objects and licensed local photographs replace the scorecard-style document layouts. Real place photographs establish expectations; generated scenery is retired. A little baseball imagery connects the objects without team branding.
+The watercolor orientation map is a static WebP based on the existing OSM geometry, with accessible HTML links and street names. No pan/zoom library, external map runtime, or storage is required to read the guide. The core pages and mobile menu work without JavaScript. See `docs/ASSET-PROVENANCE.md` for the map source and generation prompt.
 
-`VacationPlanner` creates a two-to-five-day suggested trip using actual schedule dates, travel party, transportation and saved experiences. It distinguishes home games, away games, split squads and dates without games. Choices persist locally under `wvw-trip-v1`; shared URLs carry a snapshot, and printed trips hide editing controls. Storage and clipboard failures have usable fallbacks. There are no accounts, reservations or server-side trip records.
-
-The rental-car guide leads with “No” for a Sloan Park trip, immediately followed by the two walkable hotels and the estimated PHX ride. The dog guide separates hotel acceptance, stadium restrictions and game-time care. `SeatFinder` compares broad seating preferences, not exact rows or simulated shade. The packing checklist resets on reload.
+Run `npm run qa:guide -- http://localhost:3000` for reading paths, responsive layout, schedule/seat controls, old URL redirects, and JavaScript-disabled checks. `QA_BROWSER=firefox` or `QA_BROWSER=webkit` selects another installed Playwright engine. `npm run qa` checks accessibility and internal links.
 
 ## Booking and future affiliates
 
 `src/data/booking.ts` is the single source for hotel and ticket destinations. All entries currently go directly to official providers and have `affiliate: false`. No commercial account, partner ID, rate, availability feed or conversion tracking is configured.
 
-To activate an approved partner, replace its destination with the actual partner URL and set `affiliate: true`. Every `BookingLink` then displays a nearby commission disclosure and adds `rel="sponsored noopener noreferrer"`; grouped sections also display `BookingDisclosure`. External websites open in new tabs. The map, hotel comparison, planner, homepage and ticket links share this configuration. Keep recommendations grounded in visitor fit, and confirm terms before changing the disclosure text. Transport and activities can use the same pattern once real partners are selected.
+To activate an approved partner, replace its destination with the actual partner URL and set `affiliate: true`. Every `BookingLink` then displays a nearby commission disclosure and adds `rel="sponsored noopener noreferrer"`; grouped sections also display `BookingDisclosure`. External websites open in new tabs. The hotel comparison and ticket links share this configuration. Keep recommendations grounded in visitor fit, and confirm terms before changing the disclosure text. Transport and activities can use the same pattern once real partners are selected.

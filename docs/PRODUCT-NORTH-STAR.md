@@ -1,15 +1,21 @@
 # Wrigleyville West: the product north star
 
-> **WrigleyvilleWest.org should be a spring training experience planner for Cubs fans.**
-> Wikipedia tells you what Sloan Park is. Google Maps tells you where it is. This website should tell you **how to have an amazing Cubs spring training vacation.**
+> **WrigleyvilleWest.org is an illustrated guide to Cubs spring training in Mesa, Arizona.**
+> Help a fan discover what they can do, then give them the useful answer and a clear sense of where to go.
 
-Owner direction, November 30, 2026. Read alongside `Website Idea Wrigleyville West2.pdf`. This principle takes precedence over the earlier geographic destination-guide direction.
+Owner direction, December 2, 2026. This supersedes the November 30 experience-planner direction. The guide is the product; a trip-building tool is not the organizing idea.
 
-## Every page should help a fan make a decision
+## Keep it compact and useful
+
+The homepage opens with “What will you come home talking about?” and the illustrated choices themselves. No full-screen promotional hero, generic slogans, or trip-building CTAs. Start with a small set of good pages. Use ordinary links, static illustrations, and native disclosures. Avoid map-directory interfaces and PDF promotions.
+
+A practice page starts with “Yes, you can watch Cubs practice,” followed by a street-labeled watercolor orientation map and the essentials. Secondary details have less visual weight. On game day, seats, shade, and arrival information belong on the first screen.
+
+## Every page should lead with a useful answer
 
 Lead with a clear, useful recommendation for the intended visitor. Explain the conditions beside it. Put the practical next step immediately after the answer. Background, edge cases and sources should support that decision, not hide it. The reader should not need five minutes to discover what we recommend.
 
-Use experiences as the organizing idea: catch a game, watch practice, try for an autograph, bring home gear, stay close, enjoy a meal and make the time between games count. Preserve the original illustrated character and real credited photographs. Maps support the trip; history is optional.
+Use experiences as the organizing idea: catch a game, watch practice, try for an autograph, bring home gear, stay close, enjoy a meal and make the time between games count. Preserve the original illustrated character and real credited photographs. Maps orient the reader and include street names; history is optional.
 
 ## The owner's example: “Do we need a rental car?”
 

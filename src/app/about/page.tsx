@@ -35,10 +35,10 @@ export default function AboutPage() {
             <p className="mt-4">
               This began with the questions a family asks before a Cubs vacation:
               Do we need a car? Where should we stay? Can we watch practice?
-              WrigleyvilleWest.org is an independent destination guide and spring
-              training experience planner. Wikipedia tells you what Sloan Park is.
-              Google Maps tells you where it is. We help you plan how to have an
-              amazing Cubs spring training vacation in Wrigleyville West.
+              WrigleyvilleWest.org is an independent illustrated guide to Cubs
+              spring training in Mesa. We show you what you can do, where to go,
+              and the most useful things to know before you arrive.
+
             </p>
 
             <h2

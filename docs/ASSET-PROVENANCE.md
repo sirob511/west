@@ -37,3 +37,10 @@ The original generated landscape scenes exaggerate mountains and invent venue de
 An entrance/marquee photograph with a verified reusable license was not located in this pass. The guide links to ABC15’s actual ballpark photo tour instead of copying those copyrighted images. Future photographer permission or a commissioned photo can fill that specific visual gap.
 
 - `public/illustrations/dog-travel-baseball.webp`: original built-in OpenAI image generation, then image-edit mode, of a dog, travel bag, leash and bowl on paper. The owner's requested edit adds a plain green baseball cap and one baseball beside the bowl. No team marks or actual place or facility is represented. Prompts: `docs/art-prompts/dog-travel.txt` and `docs/art-prompts/dog-travel-baseball.txt`. Final output resized to 1024px WebP; the unedited intermediate is not used on the site.
+
+
+## Watercolor orientation map — December 2, 2026
+
+`public/illustrations/sloan-neighborhood-watercolor.webp` is an AI-assisted watercolor treatment of the repository's OpenStreetMap-derived `wrigleyville-west-base.svg`, cropped to viewBox `180 310 840 310`. Generated with the built-in image-generation tool; converted to WebP with Sharp. Field groups, streets, ballpark, hotel area and lake retain their source positions. It is an illustrated orientation map, not a route or gate-access plan. Street names and numbered guide links are rendered as HTML, not baked into the painting. The page carries OpenStreetMap contributor attribution.
+
+Prompt: Apply refined watercolor washes and fine pencil lines to the supplied top-down map. Preserve the exact framing, field positions, street positions, lake outline, and building footprints. North up; panoramic 2.71:1. Warm ivory paper, sage grass, green fields, clay infields, pale roads, muted turquoise lake. Remove existing text; do not add routes, infrastructure, buildings, scenery, or labels. Keep all geographic positions unchanged.

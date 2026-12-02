@@ -3,7 +3,6 @@ import { pageMetadata } from "@/lib/meta";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
 import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
-import { SaveExperience } from "@/components/planner/SaveExperience";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 export const metadata = pageMetadata({
@@ -55,7 +54,6 @@ export default function DogPage() {
               Check the club’s access policy ↗
             </ExternalLink>
           </p>
-          <SaveExperience id="dog" />
         </div>
         <ExperienceArt object="dog" eager />
       </header>
@@ -231,19 +229,6 @@ export default function DogPage() {
             Start planning meals →
           </Link>
         </div>
-      </section>
-      <section className="planner-prompt">
-        <div>
-          <p className="eyebrow">One vacation. Everyone included.</p>
-          <h2>Put dog time into the plan.</h2>
-          <p>
-            Add “With a dog” to your trip for morning walks, a game-time care
-            reminder and an evening reunion.
-          </p>
-        </div>
-        <Link href="/my-trip" className="btn btn-primary">
-          Open my trip →
-        </Link>
       </section>
       <section className="guide-section guide-faq">
         <h2>Before you go.</h2>

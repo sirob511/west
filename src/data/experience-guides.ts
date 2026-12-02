@@ -21,7 +21,7 @@ export const guides: Record<string, Guide> = {
     id: "practice",
     object: "practice",
     label: "Watch Cubs practice",
-    title: "Start on the backfields. Keep the morning open.",
+    title: "Yes, you can watch Cubs practice.",
     description:
       "Where to watch Cubs spring training practice, what to check before going, and how to fit a flexible backfields visit around your Sloan Park game.",
     answer:
@@ -71,12 +71,12 @@ export const guides: Record<string, Guide> = {
     id: "autographs",
     object: "autographs",
     label: "Cubs spring training autographs",
-    title: "Bring a ball. Leave room for a little luck.",
+    title: "Where can you get a Cubs autograph?",
     description:
       "Where fans have found Cubs autograph opportunities near Sloan Park, what children should bring, and how to plan without a promise of signatures.",
     answer:
       "Try around the practice visit or your ballpark arrival, with one item and a pen ready. Start with the fan-reported spots below, follow current staff directions, and keep the day enjoyable whether anyone signs or not.",
-    fit: "Save an optional autograph stop alongside practice or your game. Pick a waiting limit with your family; don’t build the whole vacation around a signature.",
+    fit: "Bring one item and a pen. Set a waiting limit with your family. Player appearances and signatures are never guaranteed.",
     sections: [
       {
         title: "With children: check the Field 1 arrangements",
@@ -124,12 +124,12 @@ export const guides: Record<string, Guide> = {
     id: "gear",
     object: "gear",
     label: "Bring home Cubs gear",
-    title: "Make the souvenir part of your game day.",
+    title: "You can buy Cubs gear at Sloan Park.",
     description:
       "Plan a Cubs souvenir stop at Sloan Park: where the ballpark store is, access to check, and how to shop without a wasted trip.",
     answer:
       "Start with the ballpark store inside Right Field Gate. Fit shopping into your Sloan Park visit; check current hours and entry arrangements before making a separate trip.",
-    fit: "Save a souvenir stop for your ballpark day, with a budget and a little room in your bag.",
+    fit: "Check store access before making a separate visit. Non-game-day entry and hours may differ from game days.",
     sections: [
       {
         title: "Find the store before you start wandering",
@@ -171,7 +171,7 @@ export const guides: Record<string, Guide> = {
     id: "food",
     object: "food",
     label: "Where to eat & drink",
-    title: "Coffee before baseball. Dinner without the scramble.",
+    title: "Where to eat around Sloan Park.",
     description:
       "Plan meals around Cubs spring training: Courtyard Bistro for breakfast, Sheraton Stats for dinner, and more choice at Mesa Riverview.",
     answer:
@@ -199,7 +199,7 @@ export const guides: Record<string, Guide> = {
         body: "The shopping district is about a 20-minute walk east of Sloan Park, depending on your restaurant. Choose a destination before setting out, especially with children after a sunny afternoon.",
         link: {
           href: "/neighborhood#place-mesa-riverview",
-          label: "See Mesa Riverview on the map",
+          label: "Where Mesa Riverview is",
         },
       },
     ],
@@ -228,12 +228,12 @@ export const guides: Record<string, Guide> = {
     id: "family",
     object: "transport",
     label: "Between games in Wrigleyville West",
-    title: "Keep one afternoon for simply being here.",
+    title: "Take a break at Riverview Park.",
     description:
       "Things to do around Sloan Park between Cubs games: Riverview Park, lake walks, family breaks and another Cactus League ballpark.",
     answer:
       "Start with neighboring Riverview Park. Its lake paths, shaded playground and seasonal splash pad give everyone a change of pace without making a second big journey.",
-    fit: "Save some park time between baseball outings. With kids, one main outing plus a relaxed break can be plenty.",
+    fit: "The splash pad has seasonal hours and may close for maintenance. Check before promising the kids a water break.",
     sections: [
       {
         title: "With children: start at Riverview Park",
@@ -246,7 +246,7 @@ export const guides: Record<string, Guide> = {
       {
         title: "For a walk: follow the lake paths",
         body: "Choose a short loop that suits your people. For a longer outing, the Rio Salado Pathway connects the area toward Tempe Town Lake. Plan the distance, water and return journey before committing to the whole route.",
-        link: { href: "/neighborhood", label: "Explore the neighborhood map" },
+        link: { href: "/neighborhood", label: "Explore the neighborhood" },
       },
       {
         title: "For more baseball: choose one other park",

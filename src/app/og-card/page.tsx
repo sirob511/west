@@ -39,9 +39,9 @@ export default function OgCard() {
               marginTop: 20,
             }}
           >
-            Your Cubs spring.
+            Cubs spring training.
             <br />
-            <em style={{ color: "#95603e" }}>A vacation to remember.</em>
+            <em style={{ color: "#95603e" }}>An illustrated guide.</em>
           </p>
           <p style={{ marginTop: 30, fontSize: 21 }}>
             Games. Backfields. A place to call home.
@@ -50,7 +50,7 @@ export default function OgCard() {
         <ExperienceArt object="practice" />
       </div>
       <p style={{ position: "absolute", bottom: 40, fontSize: 16 }}>
-        wrigleyvillewest.org · An independent destination guide & trip planner
+        wrigleyvillewest.org · An illustrated guide to Cubs spring training
       </p>
     </div>
   );

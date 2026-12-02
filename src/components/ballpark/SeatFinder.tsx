@@ -5,19 +5,19 @@ const choices = [
   {
     label: "More shade",
     index: 0,
-    title: "An easier afternoon in the shade.",
+    title: "Start with Infield Reserve.",
     color: "#3c6655",
   },
   {
     label: "Close to the action",
     index: 1,
-    title: "For the view from the infield.",
+    title: "Choose Infield Box.",
     color: "#bc6342",
   },
   {
     label: "A blanket on the lawn",
     index: 3,
-    title: "Spread out. Settle in.",
+    title: "Choose the outfield lawn.",
     color: "#708549",
   },
 ];

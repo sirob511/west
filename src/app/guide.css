@@ -1,0 +1,190 @@
+/* Illustrated field guide: static pages, readable maps, useful answers first. */
+.guide-wrap { max-width: 1200px; }
+.guide-opening { padding: 30px 0 28px; }
+.guide-opening h1 {
+  font: 450 clamp(2rem, 3.25vw, 2.9rem)/1.14 var(--font-display);
+  letter-spacing: -.035em;
+  margin: 10px 0 12px;
+}
+.guide-opening h1 em { color: #95603e; font-weight: 400; }
+.guide-opening > p:not(.eyebrow) { max-width: 800px; color: var(--color-ink-soft); font-size: 1rem; line-height: 1.65; }
+.home-opening { padding-top: 36px; }
+.home-opening h1 { font-size: clamp(2.15rem, 3.5vw, 3.1rem); }
+.home-opening > p:not(.eyebrow) { max-width: none; }
+.illustrated-home { padding-bottom: 48px; }
+.illustrated-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px 26px; }
+.illustrated-card { position: relative; min-width: 0; border-bottom: 1px solid var(--guide-line); }
+.illustrated-card-art { position: relative; background: #f1eddf; height: 210px; overflow: hidden; }
+.illustrated-card-art .experience-art { width: 210px; height: 210px; margin-inline: auto; }
+.illustrated-card-art .place-photo { height: 100%; }
+.illustrated-card-art .place-photo img { width: 100%; height: calc(100% - 38px); object-fit: cover; }
+.illustrated-card-art .place-photo figcaption { position: relative; z-index: 2; background: var(--color-paper); font-size: .6875rem; padding: 5px 0; line-height: 1.35; }
+.illustrated-card-art figcaption a { position: relative; }
+.illustrated-card-copy { padding: 17px 0 20px; }
+.illustrated-card h2,.illustrated-card h3 { font: 450 1.55rem/1.2 var(--font-display); letter-spacing: -.025em; margin-bottom: 8px; }
+.illustrated-card h2 a::after,.illustrated-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.illustrated-card:hover h2,.illustrated-card:hover h3 { color: var(--color-terracotta); }
+.illustrated-card p { color: var(--color-ink-soft); font-size: 1rem; line-height: 1.55; max-width: 36ch; }
+.compact-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+.compact-section-heading h2 { font: 450 clamp(1.7rem,2.4vw,2.25rem)/1.2 var(--font-display); letter-spacing: -.025em; margin-top: 8px; }
+.compact-section-heading > a { flex-shrink: 0; }
+.home-area { padding-top: 52px; }
+.orientation-map { margin: 0; min-width: 0; }
+.orientation-picture { position: relative; background: #f4eddb; }
+.orientation-picture > img { display: block; width: 100%; height: auto; }
+.map-north { position: absolute; top: 4%; right: 2%; font-size: .75rem; font-weight: 700; background: #faf8f0e8; padding: 3px 6px; }
+.map-landmark { position: absolute; transform: translate(-50%,-50%); display: flex; align-items: center; flex-direction: column; gap: 5px; text-decoration: none; }
+.map-marker { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; color: #fffdf4; background: #284a3b; border: 2px solid #fffdf4; font-size: .8125rem; font-weight: 700; }
+.map-label { font-size: .8125rem; font-weight: 600; line-height: 1.4; white-space: nowrap; background: #faf8f0f2; padding: 3px 7px; }
+.map-landmark:hover .map-label { text-decoration: underline; }
+.map-road { position: absolute; font-size: .6875rem; line-height: 1; letter-spacing: .045em; color: #4a493d; background: #faf5e9d9; padding: 2px 4px; pointer-events: none; }
+.map-road-clark { left: 40%; top: 67%; transform: translate(-50%,-50%) rotate(-90deg); }
+.map-road-rio { left: 52%; top: 91%; transform: translate(-50%,-50%); white-space: nowrap; }
+.map-road-cubs { left: 12%; top: 28%; transform: rotate(-27deg); }
+.map-road-riverview { left: 69.8%; top: 66%; transform: translate(-50%,-50%) rotate(-90deg); }
+.map-road-dobson { left: 92%; top: 64%; transform: translate(-50%,-50%) rotate(-82deg); }
+.map-road-loop { left: 15%; top: 7%; transform: rotate(-10deg); }
+.orientation-map > figcaption { font-size: .75rem; line-height: 1.5; color: var(--color-ink-soft); padding-top: 9px; }
+.orientation-map > figcaption a { text-decoration: underline; }
+.map-key { display: none; }
+.practice-layout { display: grid; grid-template-columns: minmax(0,2.6fr) minmax(245px,1fr); gap: 30px; align-items: start; }
+.practice-essentials { border-top: 2px solid var(--color-ink); padding-top: 14px; }
+.practice-essentials h2,.reading-aside h2 { font: 450 1.5rem/1.2 var(--font-display); margin-bottom: 17px; }
+.practice-essentials dl { display: grid; gap: 14px; margin-bottom: 19px; }
+.practice-essentials dt { font-size: .8125rem; font-weight: 700; margin-bottom: 3px; }
+.practice-essentials dd { font-size: .9375rem; color: var(--color-ink-soft); line-height: 1.5; }
+.practice-essentials .text-link { font-size: .875rem; }
+.season-note { margin-top: 17px; font-size: .8125rem; line-height: 1.55; color: #77503b; }
+.field-locations { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 34px; padding-block: 26px; border-block: 1px solid var(--guide-line); }
+.field-locations article { display: flex; gap: 13px; }
+.location-key { background: #e9eddf; width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: .8125rem; font-weight: 700; }
+.field-locations h2 { font: 450 1.45rem/1.2 var(--font-display); margin-bottom: 10px; }
+.field-locations p { color: var(--color-ink-soft); font-size: 1rem; }
+.guide-details { max-width: 840px; padding-top: 30px; }
+.guide-details > h2 { font: 450 1.6rem/1.2 var(--font-display); margin-bottom: 18px; }
+.guide-details details { border-top: 1px solid var(--guide-line); padding: 15px 0; }
+.guide-details details:last-child { border-bottom: 1px solid var(--guide-line); }
+.guide-details summary { font-weight: 500; font-size: 1rem; }
+.guide-details details p { color: var(--color-ink-soft); margin-top: 12px; max-width: 70ch; }
+.guide-details a { text-decoration: underline; }
+.related-reading { display: flex; flex-wrap: wrap; gap: 15px 28px; padding-top: 28px; font-size: .9375rem; }
+.related-reading a { text-decoration: underline; }
+.field-guide { padding-bottom: 32px; }
+.guide-sources { margin-top: 30px; font-size: .75rem; line-height: 1.65; color: var(--color-ink-soft); }
+.guide-sources a { text-decoration: underline; }
+.guide-reading-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 25px; border-top: 1px solid var(--guide-line); margin-top: 38px; padding-top: 25px; }
+.guide-reading-list a { display: flex; flex-direction: column; gap: 7px; }
+.guide-reading-list span { font-size: .875rem; color: var(--color-ink-soft); }
+.guide-reading-list strong { font: 450 1.25rem/1.35 var(--font-display); }
+.guide-reading-list a:hover strong { text-decoration: underline; }
+.neighborhood-stories { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 40px; padding-top: 34px; }
+.neighborhood-stories article { display: grid; grid-template-columns: 115px 1fr; gap: 20px; border-top: 1px solid var(--guide-line); padding-top: 24px; }
+.neighborhood-stories h2 { font: 450 1.5rem/1.2 var(--font-display); margin: 8px 0 12px; }
+.neighborhood-stories p:not(.eyebrow) { color: var(--color-ink-soft); margin-bottom: 14px; }
+.neighborhood-address { display: flex; align-items: center; justify-content: space-between; gap: 25px; border-block: 1px solid var(--guide-line); padding-block: 23px; margin-top: 38px; }
+.neighborhood-address h2 { font: 450 1.5rem/1.2 var(--font-display); margin-bottom: 7px; }
+.neighborhood-address p { color: var(--color-ink-soft); }
+.reading-layout { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 70px; max-width: 1050px; }
+.reading-advice article { border-top: 1px solid var(--guide-line); padding: 23px 0; }
+.reading-advice h2 { font: 450 1.55rem/1.25 var(--font-display); margin-bottom: 12px; }
+.reading-advice p { color: var(--color-ink-soft); margin-bottom: 14px; }
+.reading-aside .experience-art { width: 230px; margin-inline: auto; }
+.reading-aside > div:not(.experience-art) { border-top: 1px solid var(--guide-line); margin-top: 10px; padding-top: 18px; }
+.reading-aside p { color: var(--color-ink-soft); font-size: .9375rem; }
+/* Keep older supporting guides compact while preserving their practical content. */
+.answer-hero { padding-block: 28px; }
+.answer-hero h1,.planner-page-intro h1 { font-size: clamp(2rem,3vw,2.8rem); line-height: 1.15; margin: 12px 0 16px; }
+.answer-hero > p:not(.eyebrow),.answer-hero > div > p:not(.eyebrow) { font-size: 1rem; }
+.hub-opening { grid-template-columns: 1fr 170px; gap: 28px; }
+.hub-opening .experience-art { width: 160px; }
+.page-intro { padding-block: 28px; }
+.page-intro h1 { font-size: clamp(2rem,3vw,2.8rem); }
+.section-heading h2,.editorial-heading { font-size: clamp(1.6rem,2.5vw,2.1rem); }
+.guide-section { padding-block: 38px; }
+.ballpark-nav .essential-strip { margin-top: 0; }
+.ballpark-nav .fine-print { margin-top: 10px; }
+.compact-game-header { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+.compact-game-header .intro-actions { margin: 0; flex-shrink: 0; }
+.game-guide #seating { padding-top: 28px; }
+.game-guide .section-heading { margin-bottom: 18px; }
+.game-guide .seat-content { grid-template-columns: .8fr 1.2fr; }
+.game-guide .seat-illustration svg { max-height: 290px; }
+.site-footer { padding-top: 35px; }
+.footer-tagline { font-size: 1.5rem; }
+.footer-top nav a { font-size: .875rem; }
+@media (max-width: 1000px) {
+  .guide-wrap { width: calc(100% - 48px); }
+  .illustrated-card-art { height: 185px; }
+  .illustrated-card-art .experience-art { width: 185px; height: 185px; }
+  .illustrated-card h2,.illustrated-card h3 { font-size: 1.35rem; }
+  .practice-layout { grid-template-columns: 1fr; gap: 24px; }
+  .practice-essentials dl { grid-template-columns: repeat(3,1fr); gap: 25px; }
+  .practice-essentials h2 { font-size: 1.4rem; }
+  .season-note { display: inline; margin-left: 15px; }
+  .reading-layout { gap: 35px; grid-template-columns: minmax(0,1fr) 220px; }
+  .reading-aside .experience-art { width: 200px; }
+  .neighborhood-stories article { grid-template-columns: 85px 1fr; gap: 15px; }
+  .compact-game-header { align-items: start; }
+  .compact-game-header .intro-actions { flex-direction: column; align-items: start; gap: 12px; }
+}
+@media (max-width: 700px) {
+  .guide-wrap { width: calc(100% - 36px); }
+  .guide-opening,.home-opening { padding-block: 23px; }
+  .guide-opening .eyebrow { font-size: .6875rem; letter-spacing: .1em; }
+  .guide-opening h1 { font-size: 2rem; }
+  .home-opening h1 { font-size: 2.2rem; }
+  .illustrated-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 18px; }
+  .illustrated-card-art { height: 170px; }
+  .illustrated-card-art .experience-art { width: 170px; height: 170px; }
+  .illustrated-card h2,.illustrated-card h3 { font-size: 1.4rem; }
+  .illustrated-card-copy { padding: 14px 0 17px; }
+  .illustrated-card-art .place-photo img { height: calc(100% - 44px); }
+  .illustrated-card-art .place-photo figcaption { font-size: .625rem; }
+  .home-area { padding-top: 34px; }
+  .compact-section-heading { flex-direction: column; align-items: start; gap: 12px; }
+  .map-label { display: none; }
+  .map-marker { width: 26px; height: 26px; }
+  .map-key { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding-top: 14px; list-style: none; }
+  .map-key a { display: flex; align-items: center; gap: 7px; font-size: .8125rem; }
+  .map-key a > span { font-weight: 700; color: #fffdf4; background: #284a3b; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: .6875rem; }
+  .map-road { font-size: .625rem; letter-spacing: 0; padding: 1px 2px; }
+  .map-road-loop { left: 8%; top: 5%; }
+  .map-road-cubs { top: 26%; left: 8%; }
+  .map-north { font-size: .625rem; padding: 1px 3px; }
+  .practice-essentials dl { grid-template-columns: 1fr; gap: 13px; }
+  .practice-essentials dl > div { display: grid; grid-template-columns: 53px 1fr; gap: 12px; }
+  .season-note { display: block; margin: 13px 0 0; }
+  .field-locations { grid-template-columns: 1fr; gap: 24px; margin-top: 25px; }
+  .field-locations h2 { font-size: 1.35rem; }
+  .guide-reading-list { grid-template-columns: 1fr; gap: 20px; }
+  .guide-reading-list a { border-bottom: 1px solid var(--guide-line); padding-bottom: 18px; }
+  .neighborhood-stories { grid-template-columns: 1fr; gap: 23px; }
+  .neighborhood-stories article { grid-template-columns: 85px 1fr; }
+  .neighborhood-address { flex-direction: column; align-items: start; gap: 17px; }
+  .reading-layout { display: flex; flex-direction: column; gap: 10px; }
+  .reading-aside { display: grid; grid-template-columns: 100px 1fr; gap: 20px; align-items: center; padding-bottom: 10px; }
+  .reading-aside .experience-art { width: 100px; }
+  .reading-aside > div:not(.experience-art) { margin: 0; padding-top: 15px; }
+  .reading-aside h2 { font-size: 1.3rem; margin-bottom: 10px; }
+  .hub-opening { grid-template-columns: 1fr; }
+  .hub-opening > .experience-art { display: none; }
+  .compact-game-header { display: block; }
+  .compact-game-header .intro-actions { flex-direction: row; margin-top: 17px; }
+  .game-guide .seat-content { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  .illustrated-cards { grid-template-columns: 1fr; gap: 23px; }
+  .illustrated-card { display: grid; grid-template-columns: 122px minmax(0,1fr); gap: 17px; padding-bottom: 21px; align-items: center; }
+  .illustrated-card-art { height: 132px; }
+  .illustrated-card-art .experience-art { width: 132px; height: 132px; margin-left: -5px; }
+  .illustrated-card-copy { padding: 0; }
+  .illustrated-card h2,.illustrated-card h3 { font-size: 1.35rem; }
+  .illustrated-card p { font-size: .9375rem; }
+  .illustrated-card-art .place-photo img { height: 83px; }
+  .illustrated-card-art .place-photo figcaption { font-size: .5625rem; line-height: 1.3; }
+}
+@media print {
+  .orientation-map,.field-locations,.illustrated-card { break-inside: avoid; }
+  .map-label { display: block; }
+  .map-key { display: none; }
+}

@@ -57,15 +57,13 @@ for (const href of internal) {
 }
 console.log(`Checked ${internal.size} internal links.`);
 
-// Keyboard: map pins are reachable and activate the detail panel.
+// Keyboard: illustrated map links lead to the corresponding guide.
 await page.goto(base + "/neighborhood", { waitUntil: "networkidle" });
-const pin = page.getByRole("button", { name: /Courtyard Mesa/ });
-await pin.focus();
+const fieldLink = page.getByRole("link", { name: "1 Fields 3–6", exact: true });
+await fieldLink.focus();
 await page.keyboard.press("Enter");
-const panelText = await page.locator("[aria-live=polite]").first().innerText();
-const kbOk = panelText.includes("Courtyard Mesa at Wrigleyville West");
-console.log(`${kbOk ? "✓" : "✗"} keyboard: map pin opens detail panel`);
-if (!kbOk) failures++;
+await page.waitForURL(base + "/watch-practice#west-fields");
+console.log("✓ keyboard: illustrated map link opens the field guide");
 
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll checks passed.");

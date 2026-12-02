@@ -1,136 +1,46 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
-import { PageHero } from "@/components/ui/PageHero";
-import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
-import { GuideArt } from "@/components/illustrations/GuideArt";
-import { NeighborhoodExplorer } from "@/components/map/NeighborhoodExplorer";
-import { SourceRefs } from "@/components/ui/Sources";
-import { mapPlaces } from "@/lib/places";
+import { OrientationMap } from "@/components/guide/OrientationMap";
+import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
+import { ExternalLink } from "@/components/ui/ExternalLink";
+
 export const metadata = pageMetadata({
-  title: "Explore Wrigleyville West — The Illustrated Neighborhood Guide",
-  description:
-    "Explore the neighborhood around Sloan Park: an interactive map with hotels, practice fields, Riverview Park, food and walking times.",
+  title: "Around Sloan Park | The Illustrated Wrigleyville West Guide",
+  description: "Practice fields, two nearby hotels, and Riverview Park. Get your bearings with a simple illustrated guide to the neighborhood around Sloan Park in Mesa.",
   path: "/neighborhood",
 });
 export default function NeighborhoodPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Get to know the neighborhood"
-        title={
-          <>
-            There’s more <em>around the corner.</em>
-          </>
-        }
-        crumbs={[{ href: "/neighborhood", label: "Explore the area" }]}
-        lede="The ballpark anchors the trip. The lake, the backfields, and a place to put your feet up make it a getaway. Pick a place and start exploring."
-      />
-      <section className="guide-wrap" aria-labelledby="map-heading">
-        <h2 id="map-heading" className="sr-only">
-          Explore the neighborhood map
-        </h2>
-        <div className="download-map-callout"><div><h2>Take the neighborhood with you.</h2><p>A large, two-page map with a numbered key to the places and visitor facilities.</p></div><a className="btn btn-primary" href="/downloads/wrigleyville-west-map.pdf" download>Download the PDF map ↓</a></div>
-        <NeighborhoodExplorer priority />
-      </section>
-      <section className="guide-wrap guide-section" id="places">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Between the games</p>
-            <h2>
-              Leave room for <em>a little wandering.</em>
-            </h2>
-          </div>
-        </div>
-        <article className="place-feature">
-          <div className="place-feature-art">
-            <PlacePhoto place="park" />
-          </div>
-          <div>
-            <p className="eyebrow">A slower kind of afternoon</p>
-            <h2>
-              Meet you <em>by the lake.</em>
-            </h2>
-            <p>
-              Riverview Park brings a different pace to the neighborhood: a
-              fishing lake, paths, a shaded playground, and a splash pad with
-              seasonal hours. It’s an easy addition to a day with the family.
-            </p>
-            <div className="place-facts">
-              <span>Free park outing</span>
-              <span>Check seasonal splash-pad hours</span>
-            </div>
-            <Link href="/beyond-baseball" className="text-link">
-              Plan some park time
-            </Link>
-          </div>
+    <div className="guide-wrap field-guide">
+      <header className="guide-opening">
+        <p className="eyebrow">Wrigleyville West · Mesa, Arizona</p>
+        <h1>What’s around Sloan Park?</h1>
+        <p>Practice fields to the west. Two hotels and a lakeside park to the east. You can enjoy more than the game without going far.</p>
+      </header>
+      <OrientationMap />
+      <div className="neighborhood-stories">
+        <article id="place-practice-west">
+          <ExperienceArt object="practice" />
+          <div><p className="eyebrow">West of the ballpark</p><h2>Watch the Cubs at work.</h2><p>The practice fields let you see another side of spring training. Find the public viewing areas and check the day’s workout schedule before going.</p><span id="place-practice-main" /><span id="place-performance-center" /><Link href="/watch-practice" className="text-link">Where to watch practice</Link></div>
         </article>
-        <article className="place-feature">
-          <div className="place-feature-art">
-            <GuideArt scene="ballpark" />
-          </div>
-          <div>
-            <p className="eyebrow">For the early birds</p>
-            <h2>
-              Spring starts <em>on the backfields.</em>
-            </h2>
-            <p>
-              The main practice fields sit just west of Sloan Park, with more
-              fields farther west. Check daily public access and workout times
-              before you go; a little flexibility is part of the experience.
-            </p>
-            <div className="place-facts">
-              <span>Main fields: about 5 minutes on foot</span>
-              <span>Workouts vary daily</span>
-            </div>
-            <Link href="/watch-practice" className="text-link">
-              How to watch practice
-            </Link>
-          </div>
+        <article id="place-courtyard">
+          <ExperienceArt object="stay" />
+          <div><p className="eyebrow">Next to Sloan Park</p><h2>Stay close enough to walk.</h2><p>Courtyard Mesa and Sheraton Mesa at Wrigleyville West are the two nearby hotels to start with for a trip centered on Cubs baseball.</p><span id="place-sheraton" /><span id="place-hyatt-place" /><Link href="/where-to-stay" className="text-link">Compare the two hotels</Link></div>
         </article>
+        <article id="place-riverview-park">
+          <ExperienceArt object="transport" />
+          <div><p className="eyebrow">East of the ballpark</p><h2>Take a break at Riverview Park.</h2><p>A lake, walking paths, a playground, and a seasonal splash pad give everyone something to do between games. Check the city’s current splash-pad hours.</p><Link href="/beyond-baseball" className="text-link">Explore Riverview Park</Link></div>
+        </article>
+        <article id="place-mesa-riverview">
+          <ExperienceArt object="food" />
+          <div><p className="eyebrow">A little farther east</p><h2>Find a meal after the game.</h2><p>The nearby hotels offer the closest options. Mesa Riverview has more restaurants beyond the park and Dobson Road.</p><span id="place-bass-pro" /><Link href="/food-and-drink" className="text-link">Where to eat</Link></div>
+        </article>
+      </div>
+      <section id="place-sloan-park" className="neighborhood-address">
+        <div><h2>Getting here</h2><p>Sloan Park · 2330 W. Rio Salado Parkway, Mesa, Arizona</p></div>
+        <ExternalLink href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona" className="text-link">Open driving directions</ExternalLink>
       </section>
-      <section className="pale-section">
-        <div className="guide-wrap">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Keep the useful details close</p>
-              <h2>
-                Your neighborhood <em>shortlist.</em>
-              </h2>
-            </div>
-            <Link href="/plan-your-visit" className="text-link">
-              Put your trip together
-            </Link>
-          </div>
-          <div className="neighborhood-list">
-            {mapPlaces.map((p) => (
-              <article id={`place-${p.id}`} key={p.id}>
-                <p className="eyebrow">
-                  {p.public
-                    ? p.walk
-                      ? `About ${p.walk.minutes} min walk`
-                      : "The ballpark"
-                    : "Private facility"}
-                </p>
-                <h3>{p.name}</h3>
-                <p>{p.summary}</p>
-                {p.link && (
-                  <Link className="text-link mt-3" href={p.link.href}>
-                    {p.link.label}
-                  </Link>
-                )}
-              </article>
-            ))}
-          </div>
-          <p className="fine-print">
-            Walking routes are estimates. Afternoon shade can be limited; take
-            water and allow extra time at crossings.
-          </p>
-          <SourceRefs
-            ids={["osm", "mesa-riverview-park", "cubs-guide-2026"]}
-            className="mt-4"
-          />
-        </div>
-      </section>
-    </>
+      <p className="guide-sources">Sources: <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide">Sloan Park visitor guide</ExternalLink> · <ExternalLink href="https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Riverview-Park">City of Mesa: Riverview Park</ExternalLink> · <Link href="/sources">Sources & illustration credits</Link></p>
+    </div>
   );
 }

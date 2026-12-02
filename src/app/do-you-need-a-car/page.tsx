@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HotelShortlist } from "@/components/guide/HotelShortlist";
-import { SaveExperience } from "@/components/planner/SaveExperience";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { SourceRefs } from "@/components/ui/Sources";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -32,7 +31,6 @@ export default function CarPage() {
           these two Wrigleyville West hotels and walk to the game, practice
           fields and nearby park.
         </p>
-        <SaveExperience id="transport" />
       </header>
       <section
         className="guide-wrap no-car-hotels"
@@ -140,9 +138,6 @@ export default function CarPage() {
             "marriott-sheraton-dining",
           ]}
         />
-        <Link href="/my-trip" className="btn btn-primary">
-          Build my car-free trip →
-        </Link>
       </div>
       <JsonLd
         data={{

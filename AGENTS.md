@@ -10,4 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Product direction
 
-Read `docs/PRODUCT-NORTH-STAR.md` before making product, content or navigation changes. WrigleyvilleWest.org is a spring training experience planner for Cubs fans. Every page should lead with a useful answer and help someone have an amazing Cubs spring training vacation. The rental-car example in that document is the standard for answer hierarchy.
+Read `docs/PRODUCT-NORTH-STAR.md` before making product, content or navigation changes. WrigleyvilleWest.org is a compact illustrated guide to Cubs spring training. Every page should lead with a useful answer, put practical content on the first screen, and help fans discover what they can do. Avoid trip-building CTAs, oversized promotional heroes, and map-directory interfaces. The rental-car example in that document is the standard for answer hierarchy.

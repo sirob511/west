@@ -16,17 +16,6 @@ export function HeaderLinks() {
           </Link>
         </li>
       ))}
-      <li>
-        <Link
-          className="header-schedule"
-          href="/my-trip"
-          aria-current={
-            pathname === "/my-trip" ? "page" : undefined
-          }
-        >
-          My trip →
-        </Link>
-      </li>
     </ul>
   );
 }

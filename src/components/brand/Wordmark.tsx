@@ -18,7 +18,7 @@ export function Wordmark({ tone = "ink", size = "sm" }: Props) {
         <strong>
           Wrigleyville <i>West</i>
         </strong>
-        <small>An independent destination guide</small>
+        <small>An illustrated spring training guide</small>
       </span>
     </span>
   );

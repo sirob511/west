@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HotelShortlist } from "@/components/guide/HotelShortlist";
-import { SaveExperience } from "@/components/planner/SaveExperience";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { pageMetadata } from "@/lib/meta";
 export const metadata = pageMetadata({
@@ -14,18 +13,15 @@ export default function StayPage() {
   return (
     <div className="guide-wrap">
       <header className="answer-hero">
-        <p className="eyebrow">Your Wrigleyville West home base</p>
+        <p className="eyebrow">Where to stay</p>
         <h1>
-          Stay by the ballpark.
-          <br />
-          <em>Get more vacation.</em>
+          Two hotels. A short walk to Sloan Park.
         </h1>
         <p>
           Start with Courtyard or Sheraton at Wrigleyville West. Both are about
           a five-minute walk from Sloan Park: an easy base for games, practice
           and a room break when you need one.
         </p>
-        <SaveExperience id="stay" />
       </header>
       <h2 className="sr-only">Two walkable hotels near Sloan Park</h2>
       <HotelShortlist />
@@ -71,12 +67,6 @@ export default function StayPage() {
           </p>
         </aside>
       </section>
-      <div className="planner-prompt">
-        <h2>Now put the stay around your games.</h2>
-        <Link href="/my-trip" className="btn btn-primary">
-          Build my trip →
-        </Link>
-      </div>
     </div>
   );
 }

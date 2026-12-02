@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
-import { PageHero } from "@/components/ui/PageHero";
-import { SaveExperience } from "@/components/planner/SaveExperience";
 import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
 import { SeatFinder } from "@/components/ballpark/SeatFinder";
 import { PackingList } from "@/components/guide/PackingList";
@@ -23,7 +21,7 @@ export const metadata = pageMetadata({
 });
 export default function SloanParkPage() {
   return (
-    <>
+    <div className="game-guide">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -44,31 +42,10 @@ export default function SloanParkPage() {
           },
         }}
       />
-      <div className="guide-wrap ballpark-opening">
-        <PageHero
-          eyebrow="Your Cubs game day"
-          title={
-            <>
-              Sloan Park.
-              <br />
-              <em>A day well spent.</em>
-            </>
-          }
-          crumbs={[{ href: "/sloan-park", label: "Sloan Park" }]}
-          lede="A seat in the sun, a little shade, and baseball at an easier pace. Here’s how to make the most of a spring afternoon in Mesa."
-        >
-          <div className="intro-actions">
-            <SaveExperience id="game" />
-            <a href="#seating" className="btn btn-primary">
-              Find your kind of seat
-            </a>
-            <Link href="/spring-training/2027" className="text-link">
-              2027 game dates
-            </Link>
-          </div>
-        </PageHero>
-        <PlacePhoto eager />
-      </div>
+      <header className="guide-wrap guide-opening compact-game-header">
+        <div><p className="eyebrow">Cubs spring training · Mesa, Arizona</p><h1>Your guide to Sloan Park.</h1><p>Start with your seat. Then check what to bring and where to enter.</p></div>
+        <div className="intro-actions"><Link href="/spring-training/2027" className="text-link">2027 game dates</Link><BookingLink id="tickets" className="text-link">Official tickets</BookingLink></div>
+      </header>
       <div className="guide-wrap ballpark-nav">
         <nav className="guide-jumps" aria-label="On this page">
           <a href="#seating">Seats & shade</a>
@@ -107,14 +84,12 @@ export default function SloanParkPage() {
       >
         <div className="section-heading">
           <div>
-            <p className="eyebrow">The most important game-day decision</p>
             <h2 id="seating-h">
-              Pick your spot. <em>Mind the sun.</em>
+              Where should you sit?
             </h2>
           </div>
           <p>
-            The best seat depends on your kind of afternoon. Start with what
-            matters to you.
+            For more shade, start with the covered infield reserve.
           </p>
         </div>
         <SeatFinder />
@@ -137,7 +112,7 @@ export default function SloanParkPage() {
             Check official tickets
           </BookingLink>
           <Link href="/spring-training/2027" className="text-link">
-            Find a game for your trip
+            See the Cubs schedule
           </Link>
         </div>
       </section>
@@ -145,9 +120,8 @@ export default function SloanParkPage() {
         <div className="guide-wrap">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">A little preparation goes a long way</p>
               <h2 id="rules-h">
-                Pack light. <em>Enjoy more.</em>
+                What to bring
               </h2>
             </div>
             <a
@@ -191,9 +165,8 @@ export default function SloanParkPage() {
       >
         <div className="section-heading">
           <div>
-            <p className="eyebrow">A smooth arrival</p>
             <h2 id="layout-h">
-              Know your gate. <em>Then relax.</em>
+              Where to enter
             </h2>
           </div>
           <p>
@@ -343,6 +316,6 @@ export default function SloanParkPage() {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

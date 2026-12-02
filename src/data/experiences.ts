@@ -5,7 +5,7 @@ export const experiences = [
     short: "Game day",
     href: "/sloan-park",
     object: "practice",
-    description: "Pick your date. Find your shade. Make an afternoon of it.",
+    description: "Seats, shade, tickets, and what to bring to Sloan Park.",
   },
   {
     id: "practice",
@@ -14,7 +14,7 @@ export const experiences = [
     href: "/watch-practice",
     object: "practice",
     description:
-      "Start on the backfields, with a little room for the unexpected.",
+      "Yes, you can. Here’s where to go and what to know.",
   },
   {
     id: "autographs",
@@ -26,11 +26,11 @@ export const experiences = [
   },
   {
     id: "gear",
-    title: "Bring home a memory",
+    title: "Bring home Cubs gear",
     short: "Gear",
     href: "/gear",
     object: "gear",
-    description: "Make a ballpark shopping stop part of your game day.",
+    description: "Find the ballpark store and check when you can visit.",
   },
   {
     id: "stay",
@@ -38,15 +38,15 @@ export const experiences = [
     short: "Hotel",
     href: "/where-to-stay",
     object: "stay",
-    description: "Two nearby hotels. Less driving. More time together.",
+    description: "Two hotels next to Sloan Park. Walk to baseball.",
   },
   {
     id: "food",
-    title: "Make time for a meal",
+    title: "Eat around the ballpark",
     short: "Food & drink",
     href: "/food-and-drink",
     object: "food",
-    description: "Coffee before practice. A relaxed dinner after the game.",
+    description: "Breakfast, a postgame meal, and nearby places to eat.",
   },
   {
     id: "family",

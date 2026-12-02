@@ -4,7 +4,7 @@ export const OG_IMAGE = {
   url: "/og/wrigleyville-west.png",
   width: 1200,
   height: 630,
-  alt: "Wrigleyville West, an independent destination guide and trip planner: Your Cubs spring. A vacation to remember.",
+  alt: "Wrigleyville West: an illustrated guide to Cubs spring training in Mesa, Arizona.",
 };
 
 /**

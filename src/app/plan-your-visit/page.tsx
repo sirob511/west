@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
-import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
 export const metadata = pageMetadata({
   title: "Plan Your Wrigleyville West Vacation | Cubs Spring Training",
   description:
-    "A practical starting point for your spring training vacation: dates, walkable hotels, airport rides, family outings, dog care and your own saved itinerary.",
+    "A practical starting point for your spring training vacation: dates, walkable hotels, airport rides, family outings and dog care.",
   path: "/plan-your-visit",
 });
 const decisions = [
@@ -72,44 +71,19 @@ const decisions = [
 export default function PlanPage() {
   return (
     <div className="guide-wrap">
-      <header className="answer-hero hub-opening">
-        <div>
-          <p className="eyebrow">Your destination: Wrigleyville West, Mesa</p>
-          <h1>
-            Less figuring it out.
-            <br />
-            <em>More looking forward.</em>
-          </h1>
-          <p>
-            Choose your game, stay nearby, and give the days around it a little
-            shape. Here are the decisions that make the trip easier.
-          </p>
-          <Link href="/my-trip" className="btn btn-primary">
-            Build my trip →
-          </Link>
-        </div>
-        <ExperienceArt object="transport" eager />
+      <header className="guide-opening">
+        <p className="eyebrow">Visitor essentials</p>
+        <h1>A few answers before you go.</h1>
+        <p>Where to stay, how to get here, and what to bring for Cubs spring training.</p>
       </header>
-      <section id="your-day" className="planner-prompt">
-        <div>
-          <p className="eyebrow">A plan you can save, share & print</p>
-          <h2>Put your vacation in one place.</h2>
-          <p>
-            Your dates, real Cubs games, and the experiences your people will
-            enjoy.
-          </p>
-        </div>
-        <Link href="/my-trip" className="btn btn-primary">
-          Open my trip →
-        </Link>
-      </section>
+      <span id="your-day" />
       <section className="decision-grid guide-section">
         {decisions.map((d) => (
           <article id={d.id} key={d.id}>
             <h2>{d.title}</h2>
             <p>{d.answer}</p>
             <Link href={d.href} className="text-link">
-              {d.label} →
+              {d.label}
             </Link>
           </article>
         ))}
