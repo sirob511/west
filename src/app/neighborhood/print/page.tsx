@@ -2,7 +2,7 @@ import { mapPlaces, categories, areaLabels } from "@/lib/places";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 export const metadata = {
-  title: "Wrigleyville West — Printable Destination Map",
+  title: "Printable Wrigleyville West Map",
   robots: { index: false, follow: true },
 };
 const nudges: Record<string, [number, number]> = {

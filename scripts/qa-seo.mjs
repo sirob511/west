@@ -5,6 +5,7 @@ import { chromium } from "playwright";
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
 const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
+const supportingPages = new Set(["/about", "/sources", "/legal"]);
 const normalize = (value = "") => value.replace(/\s+/g, " ").trim();
 const canonicalUrl = (value) => new URL(value).href.replace(/\/$/, "");
 const localUrl = (value) => {
@@ -89,11 +90,15 @@ try {
 
     check(Boolean(data.title.trim()) && !titles.has(data.title), `${path}: missing or duplicate title`);
     check(Boolean(data.description.trim()) && !descriptions.has(data.description), `${path}: missing or duplicate description`);
+    check(!data.title.includes("\u2014"), `${path}: title contains an em dash`);
+    if (!supportingPages.has(path)) {
+      check(/Cubs Spring Training/i.test(data.title), `${path}: title must identify Cubs Spring Training`);
+    }
     titles.add(data.title);
     descriptions.add(data.description);
     check(data.canonical && canonicalUrl(data.canonical) === canonicalUrl(url), `${path}: canonical does not match sitemap`);
     check(data.og.url && canonicalUrl(data.og.url) === canonicalUrl(url), `${path}: OG URL does not match canonical`);
-    check(Boolean(data.og.title) && data.title.includes(data.og.title), `${path}: document and social titles disagree`);
+    check(Boolean(data.og.title) && data.title === data.og.title, `${path}: document and social titles disagree`);
     check(data.description === data.og.description && data.og.description === data.twitter.description, `${path}: social descriptions disagree`);
     check(data.og.title === data.twitter.title, `${path}: OG and Twitter titles disagree`);
     check(Boolean(data.og.image) && data.og.image === data.twitter.image, `${path}: OG and Twitter images disagree`);

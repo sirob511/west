@@ -34,8 +34,7 @@ const sans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default:
-      "Wrigleyville West – Cubs Spring Training & Sloan Park Visitor Guide",
+    default: site.name,
     template: "%s · Wrigleyville West",
   },
   description: site.description,

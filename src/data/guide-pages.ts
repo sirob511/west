@@ -17,7 +17,7 @@ export type GuidePage = {
 export const guidePages: GuidePage[] = [
   {
     path: "/",
-    title: "An Illustrated Guide to Cubs Spring Training",
+    title: "Wrigleyville West | Cubs Spring Training Guide",
     description: "Watch the Cubs, explore the practice fields, try for an autograph and stay near Sloan Park. An independent illustrated guide to spring training in Mesa, Arizona.",
     lastModified: "2026-12-02",
     changeFrequency: "weekly",
@@ -25,7 +25,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/sloan-park",
-    title: "Sloan Park: Map, Seats, Shade & Visitor Guide",
+    title: "Sloan Park: Cubs Spring Training Seats, Shade & Parking",
     description: "Find your seats, entrance and useful facilities on an illustrated Sloan Park map. Practical advice on shade, parking and what to bring to Cubs spring training.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -33,7 +33,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/watch-practice",
-    title: "Yes, You Can Watch Cubs Practice | Sloan Park Field Guide",
+    title: "Where to Watch Cubs Spring Training Practice",
     description: "Find the public practice fields west of Sloan Park, see the illustrated map, and check the Cubs’ workout schedule before you go.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -41,7 +41,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/autographs",
-    title: "Cubs Spring Training Autographs: Where & When",
+    title: "Cubs Spring Training Autographs: Where and When",
     description: "Find the Field 1 children’s autograph area and Home Plate Gate near Sloan Park on a street-labeled map, with timing and access advice for Cubs spring training.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -49,7 +49,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/gear",
-    title: "Cubs Gear at Sloan Park",
+    title: "Where to Buy Cubs Spring Training Gear at Sloan Park",
     description: guides["gear"].description,
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -57,7 +57,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/where-to-stay",
-    title: "Where to Stay for Cubs Spring Training: Two Walkable Sloan Park Hotels",
+    title: "Cubs Spring Training Hotels Near Sloan Park",
     description: "Walk to Cubs spring training from Courtyard or Sheraton at Wrigleyville West. Compare pools, meals, pet policies and nearby park access.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -65,7 +65,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/food-and-drink",
-    title: "Food & Drink Near Sloan Park",
+    title: "Where to Eat Near Sloan Park During Cubs Spring Training",
     description: guides["food-and-drink"].description,
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -73,7 +73,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/beyond-baseball",
-    title: "Beyond Baseball: Things to Do Near Sloan Park",
+    title: "Things to Do Near Sloan Park During Cubs Spring Training",
     description: guides["beyond-baseball"].description,
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -81,7 +81,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/neighborhood",
-    title: "Wrigleyville West Map: Sloan Park, Practice Fields & Hotels",
+    title: "Wrigleyville West Map for Cubs Spring Training",
     description: "A street-labeled map of Wrigleyville West in Mesa: Sloan Park, Cubs practice fields, nearby hotels and Riverview Park, with links to each visitor guide.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -89,7 +89,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/spring-training",
-    title: "Away-Game Ballparks & Drive Times from Sloan Park",
+    title: "Cubs Spring Training Away Games: Ballparks & Drive Times",
     description: "Follow the Cubs around the Cactus League: nine away-game ballparks, their teams, an illustrated Valley map and estimated driving times from Sloan Park in Mesa.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -111,7 +111,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/spring-training/2027/updates",
-    title: "Is 2027 Spring Training Happening? MLB Lockout Updates",
+    title: "2027 Cubs Spring Training Status: MLB Lockout Updates",
     description: `${springStatus.summary} Latest verified status and Cubs dates. Updated ${springStatus.checkedLabel}.`,
     lastModified: springStatus.checked,
     changeFrequency: "weekly",
@@ -119,7 +119,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/plan-your-visit",
-    title: "Visitor Essentials | Cubs Spring Training in Mesa",
+    title: "Cubs Spring Training Visitor FAQ for Sloan Park",
     description: "Answers to common Sloan Park visitor questions: rental cars, nearby hotels, airports, food, family outings, dogs, packing and accessibility.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -127,7 +127,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/do-you-need-a-car",
-    title: "Do I need a rental car for Cubs spring training?",
+    title: "Do You Need a Rental Car for Cubs Spring Training?",
     description: "Stay near Sloan Park and walk to Cubs baseball. Compare airport rides, when a rental helps, and a $12–$20 game-day parking budget based on 2026 prices.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -143,7 +143,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/history",
-    title: "The Story of Wrigleyville West — How Baseball Came to Mesa",
+    title: "Cubs Spring Training History: Wrigleyville West in Mesa",
     description: "From the first spring in Mesa to Sloan Park and its neighborhood: the story behind Wrigleyville West.",
     lastModified: "2026-12-02",
     changeFrequency: "yearly",
@@ -151,7 +151,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/about",
-    title: "About This Independent Guide",
+    title: "About Wrigleyville West: An Independent Visitor Guide",
     description: "WrigleyvilleWest.org is an independent, illustrated visitor guide to Wrigleyville West in Mesa, Arizona. Read how we research and verify facts, how we make the illustrations, and how corrections work.",
     lastModified: "2026-12-02",
     changeFrequency: "yearly",
@@ -159,7 +159,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/sources",
-    title: "Sources & Credits",
+    title: "Sources & Credits | Wrigleyville West",
     description: "Official sources behind the guide’s visitor advice, plus photograph, watercolor illustration and map credits.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
@@ -167,7 +167,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/legal",
-    title: "Privacy, Terms & Attribution",
+    title: "Privacy & Terms | Wrigleyville West",
     description: "Privacy notice, terms of use, trademark notice and data attribution for WrigleyvilleWest.org.",
     lastModified: "2026-12-02",
     changeFrequency: "yearly",

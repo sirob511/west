@@ -20,7 +20,7 @@ export function pageMetadata({ path }: { path: string }): Metadata {
   const { title, description } = page;
   const image = page.image ?? OG_IMAGE;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: path },
     openGraph: {
