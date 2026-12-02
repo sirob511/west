@@ -8,7 +8,7 @@ export type { OrientationLandmark } from "@/data/guide-map";
 /** The single street-labeled artwork shared by the activity explorer and guides. */
 export function MapArtwork({ compact = false }: { compact?: boolean }) {
   return <>
-    <Image src="/illustrations/sloan-neighborhood-watercolor.webp" alt="Watercolor plan: the four west practice fields and two main practice fields are west of Sloan Park; the hotels and Riverview Lake are east. Rio Salado Parkway runs along the south edge." width={2064} height={762} sizes="(max-width: 760px) 100vw, 900px" loading={compact ? "lazy" : "eager"} />
+    <Image src="/illustrations/sloan-neighborhood-relief.webp" alt="Watercolor map with shallow building relief: four west practice fields and two main practice fields are west of Sloan Park; the hotels and Riverview Lake are east. Rio Salado Parkway runs along the south edge." width={2064} height={762} sizes="(max-width: 760px) 100vw, 900px" loading={compact ? "lazy" : "eager"} />
     <span className="map-north" aria-label="North is up">N ↑</span>
     <span className="map-road map-road-clark">Clark St.</span>
     <span className="map-road map-road-rio">Rio Salado Parkway</span>

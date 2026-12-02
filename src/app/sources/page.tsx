@@ -81,7 +81,7 @@ export default function SourcesPage() {
               </li>
               <li>
                 <strong>Painted travel illustrations:</strong> created with OpenAI’s image generation tool. The watercolor map uses
-                OpenStreetMap geography; the seating diagram is schematic.
+                OpenStreetMap geography, with shallow building relief for recognition. Building heights and roof details are illustrative; the seating diagram is schematic.
               </li>
               <li>
                 <strong>Typography:</strong> Fraunces and DM Sans, under the SIL
