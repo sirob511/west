@@ -13,7 +13,7 @@ export default function HistoryPage() {
         <p>The Cubs first trained here in 1952. Sloan Park opened in 2014.</p>
       </header>
       <section className="guide-wrap history-opening">
-        <PlacePhoto eager />
+        <PlacePhoto place="catalina" className="history-photo" eager />
         <div>
           <h2 className="editorial-heading">
             Where the name came from
@@ -54,7 +54,12 @@ export default function HistoryPage() {
                   )}
                   <SourceRefs ids={e.sources} className="mt-3" />
                 </div>
-                {e.photo && <PlacePhoto place={e.photo} className="history-photo" />}
+                {e.photo && (
+                  <PlacePhoto
+                    place={e.photo}
+                    className={e.photo === "wrigley" ? "history-photo history-photo-portrait" : "history-photo"}
+                  />
+                )}
               </div>
             </li>
           ))}

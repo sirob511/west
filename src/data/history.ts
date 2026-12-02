@@ -17,7 +17,8 @@ export const history: HistoryEvent[] = [
     year: "1921",
     title: "Spring training on Catalina Island",
     body:
-      "The Cubs begin training in Avalon, on Santa Catalina Island off Southern California. Except for three wartime springs, it remains their camp through 1951.",
+      "Cubs owner William Wrigley Jr. brings the club to Avalon, on Santa Catalina Island off Southern California. Except for three wartime springs, it remains their camp through 1951.",
+    photo: "wrigley",
     archivePhoto: {
       label: "See the Cubs on Catalina in the late 1920s",
       url: "https://lacountylibrary.contentdm.oclc.org/digital/collection/p15952coll10/id/30/",
@@ -38,6 +39,10 @@ export const history: HistoryEvent[] = [
     title: "First spring in Mesa",
     body:
       "The Cubs move their camp to Mesa and play at Rendezvous Park, a small ballpark near downtown. It is the start of a long relationship between the club and the city.",
+    archivePhoto: {
+      label: "See a 1950s Rendezvous Park photo from the Mesa Historical Museum",
+      url: "https://www.phoenixnewtimes.com/arts-culture/cactus-league-spring-training-in-phoenix-photos-through-the-decades-40646477/#:~:text=Members%20of%20the%20Chicago%20Cubs%20at%20Mesa",
+    },
     sources: ["mesa-hohokam-history"],
     era: "mesa",
   },

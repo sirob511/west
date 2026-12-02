@@ -30,7 +30,7 @@ export default function SourcesPage() {
               {Object.values(historyPhotos).map((photo) => (
                 <li key={photo.src}>
                   <strong>{photo.caption}</strong>{" "}
-                  <ExternalLink compact className="link" href={photo.source}>Photograph by {photo.author}</ExternalLink>,{" "}
+                  <ExternalLink compact className="link" href={photo.source}>{photo.author}</ExternalLink>,{" "}
                   <ExternalLink compact className="link" href={photo.license}>{photo.licenseName}</ExternalLink>.
                   {" "}Displayed image: {photo.changes}.
                 </li>

@@ -5,6 +5,30 @@ const ccBy2 = {
 };
 
 export const historyPhotos = {
+  catalina: {
+    src: "/photos/catalina-ballpark-postcard-1925.webp",
+    alt: "A color postcard showing a baseball diamond below the hills of Avalon, with a W pennant printed in the border.",
+    caption: "The Cubs’ spring training grounds in Avalon, from a postcard postmarked 1925.",
+    author: "Keystone Photo Service; scan from VintageBall",
+    source: "https://www.vintageball.com/ballparkpostcards.html",
+    license: "https://blogs.loc.gov/copyright/2025/01/lifecycle-of-copyright-1929-works-in-the-public-domain/",
+    licenseName: "U.S. public domain",
+    changes: "converted to WebP",
+    width: 868,
+    height: 565,
+  },
+  wrigley: {
+    src: "/photos/william-wrigley-jr-bain.webp",
+    alt: "Black-and-white portrait of William Wrigley Jr. in a suit, with his name handwritten on the negative.",
+    caption: "William Wrigley Jr., photographed about 1915 to 1920.",
+    author: "Bain News Service, Library of Congress",
+    source: "https://www.loc.gov/item/2014710056/",
+    license: "https://www.loc.gov/rr/print/res/274_bain.html",
+    licenseName: "No known copyright restrictions",
+    changes: "resized and converted to WebP",
+    width: 600,
+    height: 824,
+  },
   hohokam: {
     src: "/photos/hohokam-cubs-2007.webp",
     alt: "A batter at home plate with fans filling the grandstand at Hohokam Stadium.",

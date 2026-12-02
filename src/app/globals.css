@@ -2303,6 +2303,9 @@ p {
 .history-photo figcaption {
   font-size: 0.75rem;
 }
+.history-photo-portrait {
+  width: min(100%, 235px);
+}
 .history-entries h3 {
   font: 450 1.6rem var(--font-display);
   margin-bottom: 12px;
