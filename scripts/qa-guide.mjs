@@ -44,9 +44,77 @@ try {
   await page.goto(base + "/my-trip?trip=1&arrival=2027-02-20");
   assert.equal(new URL(page.url()).pathname, "/");
   console.log("✓ Guide discovery, street labels, disclosures, mobile navigation and retired URL");
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base + "/sloan-park");
-  await page.getByRole("button", { name: "A blanket on the lawn", exact: true }).click();
+  const gameTabIds = ["seating", "rules", "layout", "beyond-game", "faq"];
+  const gameTabList = page.getByRole("tablist", { name: "Game day", exact: true });
+  const gameTabs = gameTabList.getByRole("tab");
+  async function assertGameTab(id, focused = false) {
+    await page.waitForFunction(activeId => {
+      const tab = document.getElementById(`tab-${activeId}`);
+      const panel = document.getElementById(activeId);
+      return tab?.getAttribute("aria-selected") === "true" && panel && !panel.hidden;
+    }, id);
+    assert.equal(await page.locator(".game-tab-panel:visible").count(), 1, `One visible game-day panel: ${id}`);
+    assert.equal(await page.locator(".game-tab-panel:visible").getAttribute("id"), id);
+    assert.equal(await gameTabList.locator('[role="tab"][aria-selected="true"]').count(), 1);
+    assert.equal(await gameTabList.locator('[role="tab"][tabindex="0"]').count(), 1, "One tab in the tab order");
+    const selected = page.locator(`#tab-${id}`);
+    assert.equal(await selected.getAttribute("tabindex"), "0");
+    assert.equal(await selected.getAttribute("aria-controls"), id);
+    assert.equal(await page.locator(`#${id}`).getAttribute("aria-labelledby"), `tab-${id}`);
+    assert.equal(new URL(page.url()).hash, `#${id}`);
+    if (focused) assert.equal(await page.evaluate(() => document.activeElement?.id), `tab-${id}`);
+  }
+  async function settleLayout() {
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  }
+  assert.equal(await gameTabs.count(), 5);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const id of gameTabIds) {
+      await page.evaluate(() => window.scrollTo({ top: 80, behavior: "instant" }));
+      await settleLayout();
+      const before = await page.evaluate(() => scrollY);
+      await page.locator(`#tab-${id}`).click();
+      await assertGameTab(id);
+      await settleLayout();
+      assert(Math.abs(await page.evaluate(() => scrollY) - before) <= 1, `Switching to ${id} must not scroll the page at ${width}px`);
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.locator("#tab-seating").click();
+  await page.getByRole("button", { name: "Lawn", exact: true }).click();
   assert.match(await page.locator(".shade-note").innerText(), /full sun/);
+  await page.locator("#tab-seating").focus();
+  for (const [key, id] of [
+    ["ArrowRight", "rules"],
+    ["ArrowLeft", "seating"],
+    ["ArrowLeft", "faq"],
+    ["ArrowRight", "seating"],
+    ["End", "faq"],
+    ["Home", "seating"],
+  ]) {
+    const before = await page.evaluate(() => scrollY);
+    await page.keyboard.press(key);
+    await assertGameTab(id, true);
+    await settleLayout();
+    assert(Math.abs(await page.evaluate(() => scrollY) - before) <= 1, `${key} must not scroll the page`);
+  }
+  for (const id of ["rules", "layout"]) {
+    await page.goto(base + `/sloan-park#${id}`);
+    await assertGameTab(id);
+  }
+  await page.goto(base + "/sloan-park#rules");
+  await page.evaluate(() => { location.hash = "#layout"; });
+  await assertGameTab("layout");
+  await page.evaluate(() => { location.hash = "#faq"; });
+  await assertGameTab("faq");
+  await page.goBack();
+  await assertGameTab("layout");
+  await page.goBack();
+  await assertGameTab("rules");
+  console.log("✓ Game-day tabs: single panels, no scroll jumps, keyboard focus, deep links and history");
   await page.goto(base + "/spring-training/2027");
   await page.getByRole("button", { name: /At Sloan Park/ }).click();
   const schedule = JSON.parse(await readFile(new URL("../src/data/schedule-2027.json", import.meta.url), "utf8"));
@@ -58,6 +126,13 @@ try {
     await plain.goto(base + route);
     assert.equal(await plain.locator("h1:visible").count(), 1);
     assert(await plain.locator("main").innerText());
+  }
+  await plain.goto(base + "/sloan-park");
+  assert(await plain.locator(".game-tab-list").isHidden(), "Hide game-day tab controls without JavaScript");
+  assert.equal(await plain.locator(".game-tab-panel:visible").count(), 5, "All five game-day sections readable without JavaScript");
+  for (const id of gameTabIds) {
+    assert(await plain.locator(`#${id} .game-panel-heading`).isVisible(), `Visible section heading without JavaScript: ${id}`);
+    assert((await plain.locator(`#${id}`).innerText()).trim().length > 40, `Readable section content without JavaScript: ${id}`);
   }
   await plain.goto(base + "/watch-practice");
   await plain.locator(".guide-details summary").first().click();
