@@ -4,13 +4,7 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { SourceRefs } from "@/components/ui/Sources";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { pageMetadata } from "@/lib/meta";
-export const metadata = pageMetadata({
-  title:
-    "Do I need a rental car for Cubs spring training?",
-  description:
-    "Stay near Sloan Park and walk to Cubs baseball. Compare airport rides, when a rental helps, and a $12–$20 game-day parking budget based on 2026 prices.",
-  path: "/do-you-need-a-car",
-});
+export const metadata = pageMetadata({ path: "/do-you-need-a-car" });
 export default function CarPage() {
   return (
     <>

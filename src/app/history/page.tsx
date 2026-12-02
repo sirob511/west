@@ -3,12 +3,7 @@ import { pageMetadata } from "@/lib/meta";
 import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
 import { SourceRefs } from "@/components/ui/Sources";
 import { history } from "@/data/history";
-export const metadata = pageMetadata({
-  title: "The Story of Wrigleyville West — How Baseball Came to Mesa",
-  description:
-    "From the first spring in Mesa to Sloan Park and its neighborhood: the story behind Wrigleyville West.",
-  path: "/history",
-});
+export const metadata = pageMetadata({ path: "/history" });
 export default function HistoryPage() {
   return (
     <>

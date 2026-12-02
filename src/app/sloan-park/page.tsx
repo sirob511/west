@@ -7,11 +7,7 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { POLICY_SEASON } from "@/data/sloan-park";
 
-export const metadata = pageMetadata({
-  title: "Sloan Park: Map, Seats, Shade & Visitor Guide",
-  description: "Find your seats, entrance and useful facilities on an illustrated Sloan Park map. Practical advice on shade, parking and what to bring to Cubs spring training.",
-  path: "/sloan-park",
-});
+export const metadata = pageMetadata({ path: "/sloan-park" });
 
 export default function SloanParkPage() {
   return (

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/data/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Wrigleyville West",
-    short_name: "Wrigleyville West",
-    description:
-      "An independent illustrated guide to the Cubs' spring training neighborhood in Mesa, Arizona.",
+    name: site.name,
+    short_name: site.name,
+    description: site.description,
     start_url: "/",
     display: "browser",
     background_color: "#faf8f0",

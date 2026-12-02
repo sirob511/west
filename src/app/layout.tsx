@@ -15,7 +15,9 @@ import { SeasonNotice } from "@/components/layout/SeasonNotice";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { site } from "@/data/site";
-import { OG_IMAGE } from "@/lib/meta";
+import { OG_IMAGE, isProductionDeployment } from "@/lib/meta";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { websiteStructuredData } from "@/lib/structured-data";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -38,6 +40,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  robots: { index: isProductionDeployment, follow: isProductionDeployment },
   openGraph: {
     type: "website",
     siteName: "Wrigleyville West",
@@ -62,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${sans.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
+        <JsonLd data={websiteStructuredData()} />
         <a href="#main" className="skip-link">Skip to content</a>
         <SeasonNotice />
         <SiteHeader />

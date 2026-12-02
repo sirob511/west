@@ -7,11 +7,7 @@ import { BookingLink } from "@/components/ui/BookingLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { games, homeGames } from "@/data/schedule";
 
-export const metadata = pageMetadata({
-  title: "2027 Cubs Spring Training Schedule & Dates",
-  description: "Cubs spring training games start Feb. 19, 2027. The first Sloan Park home game is Feb. 20 vs. the Reds. See the schedule, Arizona start times and lockout status.",
-  path: "/spring-training/2027",
-});
+export const metadata = pageMetadata({ path: "/spring-training/2027" });
 const faqs = [
   { q: "When does baseball spring training start in 2027?", a: "MLB’s published spring training game schedule starts Friday, February 19, 2027. The Cubs open that day at the Athletics in Mesa. These are game dates; player reporting dates and public practice times are separate. The lockout could affect the schedule." },
   { q: "When is the first Cubs home spring training game in 2027?", a: "The Cubs are scheduled to host the Cincinnati Reds at Sloan Park on Saturday, February 20, 2027. The date is subject to change during MLB’s labor dispute." },

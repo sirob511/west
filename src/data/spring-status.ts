@@ -1,6 +1,7 @@
 // Editorial snapshot. Update the date only after checking the linked reporting.
 // This is deliberately not a live feed or an automatically advancing timestamp.
 export const springStatus = {
+  published: "2026-12-02",
   checked: "2026-12-02",
   checkedLabel: "December 2, 2026",
   checkedShort: "Dec 2",

@@ -67,7 +67,7 @@ export function AwayBallparks({ parks }: { parks: AwayPark[] }) {
                 className="away-pin"
                 aria-label={`${index + 1}. ${park.name}, about ${park.minutes} minutes from Sloan Park`}
                 aria-pressed={selected === index}
-                aria-controls={`${id}-${park.id}`}
+                aria-controls={`ballpark-${park.id}`}
                 style={{ left: `${positions[park.id].x}%`, top: `${positions[park.id].y}%` }}
                 ref={(button) => { markers.current[index] = button; }}
                 onClick={() => setSelected(index)}
@@ -88,7 +88,7 @@ export function AwayBallparks({ parks }: { parks: AwayPark[] }) {
       </figure>
       <div className="away-parks" aria-label="Ballparks by driving time">
         {parks.map((park, index) => (
-          <article key={park.id} id={`${id}-${park.id}`} className="away-park" data-active={selected === index} aria-labelledby={`${id}-title-${park.id}`} onFocusCapture={() => setSelected(index)}>
+          <article key={park.id} id={`ballpark-${park.id}`} className="away-park" data-active={selected === index} aria-labelledby={`${id}-title-${park.id}`} onFocusCapture={() => setSelected(index)}>
             <div className="away-park-heading">
               <h2 id={`${id}-title-${park.id}`}><span className="away-park-number" aria-hidden="true">{index + 1}</span><ExternalLink compact href={park.officialUrl}>{park.name}</ExternalLink></h2>
               <p className="away-drive"><strong>{park.minutes}<span> min</span></strong><span>approx. drive</span></p>

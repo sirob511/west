@@ -90,7 +90,7 @@ The small initial GSC sample points toward 2027 dates and game schedules. Keep t
 
 `src/data/spring-status.ts` owns the dated status shown in the global notice and schedule. The internal `/spring-training/2027/updates` page is an editorial roundup, not an automatic news feed. Before changing it, verify official MLB/club announcements and independent reporting, update the visible date and source registry, and keep the Article schema and sitemap dates aligned. Never advance freshness dates merely because a build ran. Check practice access, schedule copy and the calendar feed when the labor status changes.
 
-Each guide has its own title, description, canonical and social metadata. FAQs describe visible answers. The updates page also has Article structured data. Dates, prices and policies carry their applicable season; the parking budget is explicitly 2026 guidance until 2027 rates are verified.
+`src/data/guide-pages.ts` keeps each guide’s title, description, canonical and social metadata aligned with the sitemap and AI-readable page list. FAQs describe visible answers; the away-game guide lists the nine stadiums in its structured data. The updates page has Article data with separate publication and verification dates. Dates, prices and policies carry their applicable season; the parking budget is explicitly 2026 guidance until 2027 rates are verified. See [SEO metadata maintenance](docs/SEO-METADATA.md) and run `npm run qa:seo -- http://localhost:3000` against a running production build before publishing.
 
 ## Booking and future affiliates
 

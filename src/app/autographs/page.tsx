@@ -5,11 +5,7 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
-export const metadata = pageMetadata({
-  title: "Cubs Spring Training Autographs: Where & When",
-  description: "Find the Field 1 children’s autograph area and Home Plate Gate near Sloan Park on a street-labeled map, with timing and access advice for Cubs spring training.",
-  path: "/autographs",
-});
+export const metadata = pageMetadata({ path: "/autographs" });
 
 const reentryQuestion = "Can I leave the ballpark to try for an autograph?";
 const reentryAnswer = "Try outside before entering Sloan Park. Once you leave the ballpark, you cannot re-enter.";

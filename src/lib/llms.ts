@@ -1,8 +1,10 @@
 import { springStatus } from "@/data/spring-status";
-import { experiences } from "@/data/experiences";
-import { site, nav } from "@/data/site";
+import { awayBallparkDetails } from "@/data/away-ballparks";
+import { guidePages } from "@/data/guide-pages";
+import { visitorQuestions } from "@/data/visitor-questions";
+import { site } from "@/data/site";
 import { games, homeGames, keyDates, longDate } from "@/data/schedule";
-import { mapPlaces, driving } from "@/lib/places";
+import { cactusParks, mapPlaces, driving, drivingMethod, walkingMethod } from "@/lib/places";
 import { policies, POLICY_SEASON, seatingAreas } from "@/data/sloan-park";
 import { history } from "@/data/history";
 import { sources } from "@/data/sources";
@@ -21,16 +23,12 @@ export function llmsSummary() {
     "",
     "## Guide pages",
     "",
-    `- [Home](${abs("/")}): illustrated guide to Cubs baseball, practice and the neighborhood`,
-    ...experiences.map(e => `- [${e.title}](${abs(e.href)}): ${e.description}`),
-    ...nav.map((n) => `- [${n.label}](${abs(n.href)})`),
-    `- [2027 Spring Training Schedule](${abs("/spring-training/2027")}): all ${games.length} games, Arizona times`,
-    `- [Away-game ballparks](${abs("/spring-training")}): nine Cactus League destinations, teams, locations and approximate drive times from Sloan Park without traffic`,
-    `- [2027 spring training status and lockout updates](${abs(springStatus.path)}): checked ${springStatus.checkedLabel}`,
-    `- [Do I need a rental car?](${abs("/do-you-need-a-car")}): airport rides, walkable hotels and parking budget`,
-    `- [Spring training with a dog](${abs("/spring-training-with-a-dog")}): hotel policies, Sloan Park restrictions and walks`,
-    `- [Sources](${abs("/sources")}): every source with verification dates`,
-    `- [About](${abs("/about")}): independence and editorial standards`,
+    ...guidePages.map((page) => `- [${page.title}](${abs(page.path)}): ${page.description}`),
+    "",
+    "## Time-sensitive guidance",
+    "",
+    `Spring training status checked ${springStatus.checkedLabel}: ${springStatus.summary}`,
+    `Sloan Park policies reflect the ${POLICY_SEASON} season unless noted. The full fact sheet preserves source verification dates; a page update does not mean every underlying policy has been reverified.`,
     "",
     "## Optional",
     "",
@@ -40,7 +38,18 @@ export function llmsSummary() {
 }
 
 export function llmsFull() {
-  const L: string[] = [llmsSummary(), "", "# Fact sheet", "", `Last reviewed: ${site.lastReviewed}. Policies are from the ${POLICY_SEASON} season unless noted.`, ""];
+  const L: string[] = [llmsSummary(), "", "# Fact sheet", ""];
+  L.push("## Visitor essentials", "", `Full guide: ${abs("/plan-your-visit")}`, "");
+  for (const question of visitorQuestions) {
+    L.push(
+      `### ${question.title}`,
+      "",
+      `${question.lead} ${question.answer}`,
+      "",
+      `${question.linkLabel}: ${abs(question.href)}`,
+      "",
+    );
+  }
   L.push("## 2027 Cubs spring training", "");
   for (const k of keyDates) L.push(`- ${k.label}: ${longDate(k.date)}, 2027. ${k.detail}.`);
   L.push(
@@ -51,10 +60,48 @@ export function llmsFull() {
     "|---|---|---|---|---|",
   );
   for (const g of games) L.push(`| ${g.date} | ${g.opponent} | ${g.home ? "Home" : "Away"} | ${g.venue}, ${g.city} | ${g.localTime ?? "TBA"} |`);
-  L.push("", "## Places (walking time from Sloan Park)", "");
+  L.push("", "## Places (walking time from Sloan Park)", "", walkingMethod, "");
   for (const p of mapPlaces) L.push(`- ${p.name} (${p.address})${p.walk ? `: about ${p.walk.minutes} min / ${p.walk.miles} mi on foot` : ""}. ${p.summary}`);
-  L.push("", "## Distances by car (no traffic, estimates)", "");
-  for (const d of Object.values(driving)) L.push(`- ${d.name}: about ${d.miles} mi, ${d.minutes} min`);
+  L.push("", "## Airports (estimated driving distance from Sloan Park)", "", drivingMethod, "");
+  for (const id of ["phx", "aza"]) {
+    const route = driving[id];
+    L.push(`- ${route.name}: about ${route.minutes} minutes / ${route.miles} miles. Allow additional time for airport baggage, pickup and traffic.`);
+  }
+  L.push(
+    "",
+    "## Away-game ballparks from Sloan Park",
+    "",
+    `Full illustrated guide: ${abs("/spring-training")}`,
+    "",
+    "Every drive starts at Sloan Park, 2330 W. Rio Salado Pkwy., Mesa, AZ 85201. The nine destinations below are ordered by estimated drive time.",
+    drivingMethod,
+    "Times and miles are approximate. Estimates exclude live traffic, parking queues, finding a space, walking to the gate and entry screening. These are routes between ballpark areas, not to a guaranteed parking entrance. Allow extra time for rush hour and game-day traffic.",
+    "Minutes are rounded to the nearest five, with a five-minute minimum; miles are rounded to the nearest whole mile.",
+    "",
+  );
+  const awayParks = cactusParks
+    .filter((park) => park.id !== "venue-4629")
+    .sort((a, b) => driving[a.id].minutes - driving[b.id].minutes);
+  for (const park of awayParks) {
+    const details = awayBallparkDetails[park.id];
+    const route = driving[park.id];
+    L.push(
+      `### ${details.name}`,
+      "",
+      `- Teams: ${park.teams.join("; ")}.`,
+      `- Location: ${park.city}. Street address: ${details.address}.`,
+      `- From Sloan Park: about ${route.minutes} minutes / ${route.miles} miles by car, without traffic. Parking and gate access are additional.`,
+      `- Quick fact: ${details.quickFact}`,
+      `- Official ballpark website: ${details.officialUrl}`,
+      `- Ballpark facts checked: ${details.checked}.`,
+      ...details.sources.map((source) => `- Source: ${source.title}: ${source.url}. Supports: ${source.supports}`),
+      "",
+    );
+  }
+  L.push("Routing and team-data sources:", "");
+  for (const source of sources.filter((source) => ["statsapi-venues-2027", "osrm", "osm"].includes(source.id))) {
+    L.push(`- ${source.publisher}, "${source.title}": ${source.url} (checked ${source.checked}). ${source.supports}`);
+  }
   L.push("", `## Sloan Park policies (${POLICY_SEASON})`, "");
   for (const p of policies) L.push(`- ${p.topic}: ${p.rule}`);
   L.push("", "## Seating areas and general shade guidance (from the club; shade is never guaranteed)", "");

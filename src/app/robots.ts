@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
+import { isProductionDeployment } from "@/lib/meta";
 
-// Only the production deployment is indexable. Vercel preview deployments
-// (VERCEL_ENV=preview) are blocked so they never compete with the real site.
+// Block preview crawling, alongside the layout's noindex metadata.
 export default function robots(): MetadataRoute.Robots {
-  const isProduction = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : true;
-  if (!isProduction) {
+  if (!isProductionDeployment) {
     return { rules: [{ userAgent: "*", disallow: "/" }] };
   }
   return {

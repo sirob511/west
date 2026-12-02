@@ -4,12 +4,7 @@ import { Container } from "@/components/ui/Section";
 import { sources, type Source } from "@/data/sources";
 import { awayBallparkDetails } from "@/data/away-ballparks";
 
-export const metadata = pageMetadata({
-  title: "Sources",
-  description:
-    "Official sources behind the guide’s visitor advice, plus photograph, watercolor illustration and map credits.",
-  path: "/sources",
-});
+export const metadata = pageMetadata({ path: "/sources" });
 
 const groups: { kind: Source["kind"]; title: string }[] = [
   { kind: "official", title: "Official club & league sources" },

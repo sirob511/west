@@ -2,13 +2,7 @@ import Link from "next/link";
 import { HotelShortlist } from "@/components/guide/HotelShortlist";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { pageMetadata } from "@/lib/meta";
-export const metadata = pageMetadata({
-  title:
-    "Where to Stay for Cubs Spring Training: Two Walkable Sloan Park Hotels",
-  description:
-    "Walk to Cubs spring training from Courtyard or Sheraton at Wrigleyville West. Compare pools, meals, pet policies and nearby park access.",
-  path: "/where-to-stay",
-});
+export const metadata = pageMetadata({ path: "/where-to-stay" });
 export default function StayPage() {
   return (
     <div className="guide-wrap">

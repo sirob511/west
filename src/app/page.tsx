@@ -4,11 +4,7 @@ import { ExploreGuide } from "@/components/guide/ExploreGuide";
 import { HomeOpener } from "@/components/guide/HomeOpener";
 import { MapArtwork } from "@/components/guide/OrientationMap";
 
-export const metadata = pageMetadata({
-  title: "An Illustrated Guide to Cubs Spring Training",
-  description: "Watch the Cubs, explore the practice fields, try for an autograph and stay near Sloan Park. An independent illustrated guide to spring training in Mesa, Arizona.",
-  path: "/",
-});
+export const metadata = pageMetadata({ path: "/" });
 export default function Home() {
   return (
     <div className="guide-wrap illustrated-home">

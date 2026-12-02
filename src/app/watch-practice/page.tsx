@@ -4,11 +4,7 @@ import { OrientationMap } from "@/components/guide/OrientationMap";
 import { activityMapNotes, practiceLandmarks } from "@/data/guide-map";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 
-export const metadata = pageMetadata({
-  title: "Yes, You Can Watch Cubs Practice | Sloan Park Field Guide",
-  description: "Find the public practice fields west of Sloan Park, see the illustrated map, and check the Cubs’ workout schedule before you go.",
-  path: "/watch-practice",
-});
+export const metadata = pageMetadata({ path: "/watch-practice" });
 
 export default function PracticePage() {
   return (

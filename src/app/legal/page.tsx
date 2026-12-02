@@ -3,12 +3,7 @@ import { pageMetadata } from "@/lib/meta";
 import { Container } from "@/components/ui/Section";
 import { site } from "@/data/site";
 
-export const metadata = pageMetadata({
-  title: "Privacy, Terms & Attribution",
-  description:
-    "Privacy notice, terms of use, trademark notice and data attribution for WrigleyvilleWest.org.",
-  path: "/legal",
-});
+export const metadata = pageMetadata({ path: "/legal" });
 
 export default function LegalPage() {
   return (

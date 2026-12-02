@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { guidePages } from "@/data/guide-pages";
+
+export const isProductionDeployment = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
 
 export const OG_IMAGE = {
   url: "/og/wrigleyville-west.png",
@@ -11,7 +14,11 @@ export const OG_IMAGE = {
  * Complete per-page metadata. Next.js merges metadata shallowly, so a page that sets
  * `openGraph` must repeat the shared fields (images, siteName) or lose them.
  */
-export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+export function pageMetadata({ path }: { path: string }): Metadata {
+  const page = guidePages.find((page) => page.path === path);
+  if (!page) throw new Error(`Missing guide metadata for ${path}`);
+  const { title, description } = page;
+  const image = page.image ?? OG_IMAGE;
   return {
     title,
     description,
@@ -23,8 +30,8 @@ export function pageMetadata({ title, description, path }: { title: string; desc
       url: path,
       title,
       description,
-      images: [OG_IMAGE],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: image.url, alt: image.alt }] },
   };
 }

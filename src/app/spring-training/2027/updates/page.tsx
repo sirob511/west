@@ -5,11 +5,7 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { springStatus } from "@/data/spring-status";
 import { site } from "@/data/site";
 
-export const metadata = pageMetadata({
-  title: "Is 2027 Spring Training Happening? MLB Lockout Updates",
-  description: "2027 spring training is still scheduled, but MLB’s lockout creates uncertainty. Latest verified status, Cubs dates and what it means for a Sloan Park visit. Updated Dec. 2, 2026.",
-  path: springStatus.path,
-});
+export const metadata = pageMetadata({ path: "/spring-training/2027/updates" });
 const questions = [
   { q: "Has 2027 spring training been canceled?", a: "Not in the announcements reviewed on December 2, 2026. MLB says it is planning for an on-time start. That is the league’s current position, not a guarantee that negotiations will finish in time." },
   { q: "Is this a baseball strike or a lockout?", a: "The current stoppage is an owners’ lockout, which began December 2, 2026. A strike is initiated by players. Either type of prolonged work stoppage can affect the baseball schedule." },
@@ -64,7 +60,7 @@ export default function SpringUpdatesPage() {
       <section className="faq-list" aria-labelledby="status-questions"><h2 id="status-questions">Questions</h2>{questions.map(f => <article key={f.q}><h3>{f.q}</h3><p>{f.a}</p></article>)}</section>
       <nav className="related-reading" aria-label="Useful guides"><Link href="/where-to-stay">Hotels near Sloan Park</Link><Link href="/do-you-need-a-car">Do I need a rental car?</Link><Link href="/watch-practice">Watching Cubs practice</Link></nav>
       <JsonLd data={[
-        { "@context": "https://schema.org", "@type": "Article", headline: "Is 2027 spring training happening? MLB lockout updates", description: springStatus.summary, datePublished: springStatus.checked, dateModified: springStatus.checked, author: { "@type": "Organization", name: site.name, url: site.url + "/about" }, publisher: { "@type": "Organization", name: site.name, url: site.url }, mainEntityOfPage: site.url + springStatus.path, image: site.url + "/og/wrigleyville-west.png", citation: Object.values(springStatus.sources) },
+        { "@context": "https://schema.org", "@type": "Article", headline: "Is 2027 spring training happening? MLB lockout updates", description: springStatus.summary, datePublished: springStatus.published, dateModified: springStatus.checked, author: { "@type": "Organization", name: site.name, url: site.url + "/about" }, publisher: { "@id": site.url + "/#publisher" }, mainEntityOfPage: site.url + springStatus.path, image: site.url + "/og/wrigleyville-west.png", citation: Object.values(springStatus.sources) },
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
       ]} />
     </article>

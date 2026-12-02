@@ -2,12 +2,7 @@ import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { site } from "@/data/site";
 
-export const metadata = pageMetadata({
-  title: "About This Independent Guide",
-  description:
-    "WrigleyvilleWest.org is an independent, illustrated visitor guide to Wrigleyville West in Mesa, Arizona. Read how we research and verify facts, how we make the illustrations, and how corrections work.",
-  path: "/about",
-});
+export const metadata = pageMetadata({ path: "/about" });
 
 export default function AboutPage() {
   return (

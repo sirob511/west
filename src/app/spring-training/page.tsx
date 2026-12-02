@@ -4,12 +4,10 @@ import { SourceRefs } from "@/components/ui/Sources";
 import { AwayBallparks } from "@/components/guide/AwayBallparks";
 import { awayBallparkDetails } from "@/data/away-ballparks";
 import { cactusParks, driving } from "@/lib/places";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { awayBallparksStructuredData } from "@/lib/structured-data";
 
-export const metadata = pageMetadata({
-  title: "Away-Game Ballparks & Drive Times from Sloan Park",
-  description: "Follow the Cubs around the Cactus League: nine away-game ballparks, their teams, an illustrated Valley map and estimated driving times from Sloan Park in Mesa.",
-  path: "/spring-training",
-});
+export const metadata = pageMetadata({ path: "/spring-training" });
 
 export default function SpringTrainingPage() {
   const parks = cactusParks
@@ -32,6 +30,7 @@ export default function SpringTrainingPage() {
 
   return (
     <div className="guide-wrap away-guide">
+      <JsonLd data={awayBallparksStructuredData()} />
       <header className="guide-opening away-opening">
         <h1>Away games from Sloan Park</h1>
         <p>Nine other Cactus League ballparks, about {parks[0].minutes}–{parks[parks.length - 1].minutes} minutes from Sloan Park. Hohokam and Scottsdale are the shortest drives.</p>

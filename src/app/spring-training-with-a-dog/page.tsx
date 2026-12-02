@@ -4,12 +4,7 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
 import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
 import { BookingLink } from "@/components/ui/BookingLink";
-export const metadata = pageMetadata({
-  title: "Cubs Spring Training With a Dog: Hotels & Sloan Park Rules",
-  description:
-    "Dogs can join your Mesa trip, but pets cannot enter Sloan Park. Find nearby dog-friendly hotels, current pet fees, game-time care tips and Riverview Park walks.",
-  path: "/spring-training-with-a-dog",
-});
+export const metadata = pageMetadata({ path: "/spring-training-with-a-dog" });
 export default function DogPage() {
   return (
     <div className="guide-wrap dog-guide">
