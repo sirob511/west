@@ -32,15 +32,25 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
   return (
     <div className="map-guide-layout" data-place-count={landmarks.length}>
       <noscript><style>{`
-        .map-hotspot { display: none !important; }
+        .map-hotspot, .map-fact-select { display: none !important; }
       `}</style></noscript>
       <div className="map-picture-column">
         <div className="orientation-picture">
           {children}
+          <noscript>
+            <div aria-hidden="true">
+              {landmarks.map((place) => (
+                <span key={place.number} className="map-landmark map-static-marker" style={{ left: `${place.x}%`, top: `${place.y}%` }}>
+                  <span className="map-marker">{place.number}</span>
+                </span>
+              ))}
+            </div>
+          </noscript>
           <div role="group" aria-label="Places on the map">
             {landmarks.map((place, index) => (
               <button
                 key={place.number}
+                id={`${id}-marker-${place.number}`}
                 className={`map-hotspot map-landmark map-landmark-${place.number}`}
                 type="button"
                 aria-label={`${place.number} ${place.label}`}
@@ -49,9 +59,10 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
                 style={{ left: `${place.x}%`, top: `${place.y}%` }}
                 ref={(button) => { markers.current[index] = button; }}
                 onClick={() => setSelected(index)}
+                onFocus={() => setSelected(index)}
                 onKeyDown={(event) => move(event, index)}
               >
-                <span className="map-marker">{place.number}</span>{" "}<span className="map-label">{place.label}</span>
+                <span className="map-marker" aria-hidden="true">{place.number}</span>
               </button>
             ))}
           </div>
@@ -65,11 +76,23 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
             className="map-place-fact"
             data-active={selected === index}
             aria-labelledby={`${id}-heading-${place.number}`}
+            onFocusCapture={() => setSelected(index)}
           >
-            <Heading id={`${id}-heading-${place.number}`}><span className="map-fact-number" aria-hidden="true">{place.number}</span>{place.label}</Heading>
+            <Heading id={`${id}-heading-${place.number}`}>
+              <span className="map-fact-number" aria-hidden="true">{place.number}</span>
+              {place.href ? <Link href={place.href}>{place.label}</Link> : place.label}
+            </Heading>
             {place.highlights && <ul className="map-place-highlights">{place.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}
             <p>{place.description}</p>
             {place.href && place.linkLabel && <Link href={place.href} className="text-link">{place.linkLabel}<span aria-hidden="true"> →</span></Link>}
+            <button
+              type="button"
+              className="map-fact-select"
+              aria-label={`Highlight ${place.label} on the map`}
+              aria-pressed={selected === index}
+              aria-controls={`${id}-marker-${place.number}`}
+              onClick={() => setSelected(index)}
+            />
           </section>
         ))}
       </div>

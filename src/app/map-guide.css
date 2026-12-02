@@ -1,22 +1,28 @@
 /* Static watercolor maps: all place answers remain visible below the artwork. */
 .map-guide-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-.map-picture-column { min-width: 0; }
+.map-picture-column { min-width: 0; container-type: inline-size; }
 .map-attribution { position: absolute; right: 3px; bottom: 2px; padding: 1px 4px; background: #faf8f0ed; color: #4a5144; font-size: .625rem; line-height: 1.4; }
 .map-attribution a { text-decoration: underline; text-underline-offset: 2px; }
 .map-attribution .external-link-cue svg { width: 9px; height: 9px; }
 .map-hotspot { appearance: none; display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; border: 0; background: none; padding: 0; color: inherit; cursor: pointer; font: inherit; }
-.map-hotspot .map-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); }
-.map-hotspot[aria-pressed="true"] .map-marker { background: #a34f34; box-shadow: 0 0 0 2px #faf8f0, 0 0 0 3px #a34f34; }
+.map-hotspot .map-marker { flex-shrink: 0; }
+.map-static-marker { display: grid; place-items: center; width: 44px; height: 44px; pointer-events: none; }
+.map-hotspot[aria-pressed="true"] .map-marker { background: #a34f34; box-shadow: 0 0 0 2px #faf8f0, 0 0 0 4px #a34f34; }
 .map-hotspot:focus-visible { outline: 2px solid #a34f34; outline-offset: 3px; border-radius: 3px; }
 .map-place-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; min-width: 0; border-top: 1px solid var(--guide-line); padding-top: 20px; }
 .map-place-facts[data-place-count="1"] { grid-template-columns: minmax(0, 1fr); }
 .map-place-facts[data-place-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* Selection adds emphasis without moving, hiding or disabling any answer. */
-.map-place-fact { min-width: 0; align-self: start; border-left: 2px solid transparent; padding-left: 14px; }
-.map-place-fact[data-active="true"] { border-left-color: #b76d4b; }
-.map-place-facts[data-place-count="1"] .map-place-fact { border-left: 0; padding-left: 0; }
+.map-place-fact { position: relative; min-width: 0; align-self: start; border: 1px solid transparent; border-left: 4px solid transparent; border-radius: 3px; padding: 14px; }
+.map-place-fact[data-active="true"] { border-color: #bdc9b5; border-left-color: #a34f34; background: #e8edde; }
+.map-fact-select { position: absolute; inset: 0; width: 100%; height: 100%; appearance: none; border: 0; border-radius: 3px; background: transparent; cursor: pointer; }
+.map-fact-select:focus-visible { outline: 2px solid #a34f34; outline-offset: 3px; }
+.map-place-fact a { position: relative; z-index: 1; }
 .map-place-fact :is(h2,h3) { display: flex; align-items: baseline; gap: 9px; font: 450 1.5rem/1.25 var(--font-display); margin: 0 0 12px; }
-.map-fact-number { color: #a34f34; font: 600 .875rem/1.2 var(--font-sans); }
+.map-place-fact :is(h2,h3) a { text-decoration: underline; text-decoration-color: #b5bcae; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.map-place-fact :is(h2,h3) a:hover { color: #87442e; text-decoration-color: currentColor; }
+.map-fact-number { display: inline-grid; place-items: center; flex-shrink: 0; width: 25px; height: 25px; border: 1px solid #284a3b; border-radius: 50%; background: #284a3b; color: #fffdf4; font: 700 .75rem/1 var(--font-sans); }
+.map-place-fact[data-active="true"] .map-fact-number { background: #a34f34; border-color: #a34f34; }
 .map-place-highlights { list-style: none; padding: 0; margin: 0 0 12px; color: var(--color-ink); font-size: .9375rem; line-height: 1.5; font-weight: 600; }
 .map-place-highlights li + li { margin-top: 3px; }
 .map-place-fact p { color: var(--color-ink-soft); font-size: .9375rem; line-height: 1.6; margin: 0 0 15px; }
@@ -37,7 +43,6 @@
   .map-place-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .map-place-fact :is(h2,h3) { font-size: 1.25rem; }
   .map-place-fact p { font-size: .875rem; }
-  .map-hotspot .map-label { font-size: .6875rem; padding: 2px 4px; }
 }
 @media (max-width: 760px) {
   .map-attribution { top: 2px; right: 36px; bottom: auto; }
@@ -61,15 +66,30 @@
 .map-field-three { left: 21%; top: 68%; }
 .map-field-four { left: 12.7%; top: 75%; }
 .map-field-five { left: 10%; top: 48%; }
-.map-field-six { left: 17.4%; top: 36%; }
+.map-field-six { left: 20%; top: 40%; }
 .map-site-staff { left: 27%; top: 71%; color: #7b4534; }
 .map-site-red { left: 35.5%; top: 77%; color: #8b3e30; }
 .map-site-blue { left: 47.6%; top: 83%; color: #285e88; }
 .map-site-brown { left: 48%; top: 31%; color: #745431; }
-/* Contextual detail: keep the home overview legible when exploring other activities. */
+/* Show field detail where it helps the activity; the numbered key carries names. */
 .atlas-place .map-field-name,.atlas-place .map-site-note { display: none; }
-.atlas-place:is([data-activity="practice"],[data-activity="autographs"]) :is(.map-field-name,.map-site-staff,.map-site-red) { display: block; }
+.atlas-place[data-activity="practice"] :is(.map-field-name,.map-site-staff) { display: block; }
+.atlas-place[data-activity="autographs"] .map-site-red { display: block; }
+.autograph-guide :is(.map-field-name,.map-site-note) { display: none; }
+.autograph-guide .map-site-red { display: block; }
+.practice-guide :is(.map-site-red,.map-site-blue,.map-site-brown) { display: none; }
 @media (max-width: 760px) {
   .map-field-name,.map-site-note { font-size: .5625rem; padding: 1px 2px; }
   .map-site-staff { top: 78%; }
+}
+/* Small maps keep the street frame and numbered locations. Field/lot names
+   remain in the visible place answers instead of crowding the artwork. */
+@container (max-width: 520px) {
+  .map-picture-column .orientation-picture :is(.map-field-name,.map-site-note) { display: none; }
+  .orientation-picture :is(.map-road-loop,.map-road-riverview) { display: none; }
+  .orientation-picture .map-road { font-size: .5625rem; letter-spacing: 0; padding: 1px 2px; }
+  .orientation-picture .map-road-clark { left: 41%; top: 16%; transform: translate(-50%,-50%); }
+  .orientation-picture .map-road-cubs { left: 8%; top: 18%; }
+  .orientation-picture .map-road-rio { top: 95%; }
+  .orientation-picture .map-attribution { top: calc(100% + 3px); bottom: auto; right: 0; padding: 0; background: none; font-size: .5625rem; }
 }

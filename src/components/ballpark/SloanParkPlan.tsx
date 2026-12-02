@@ -36,7 +36,7 @@ export function SloanParkPlan({ view }: { view: ParkMapView }) {
         {wide && <>
           <span className="park-field park-field-one">Field 1</span>
           <span className="park-field park-field-two">Field 2</span>
-          <span className="park-staff">Performance center · staff only</span>
+          <span className="park-staff"><span className="park-staff-building">Performance center · </span>staff only</span>
         </>}
       </MapHotspots>
       <figcaption>

@@ -22,18 +22,13 @@
 .sloan-map .map-place-fact { padding-left: 10px; }
 .sloan-map .map-place-fact h3 { font-size: 1.25rem; line-height: 1.25; margin-bottom: 7px; }
 .sloan-map .map-place-fact p { font-size: .9375rem; line-height: 1.5; margin-bottom: 0; }
-.sloan-map .map-place-fact a { display: inline-block; margin-top: 8px; }
-.sloan-map .map-label { display: block; font-size: .75rem; padding: 3px 5px; }
+.sloan-map .map-place-fact > a { display: inline-block; margin-top: 8px; }
 .sloan-map .map-north { top: 9%; right: 3%; font-size: .875rem; }
 .park-road { position: absolute; font-size: .75rem; line-height: 1; color: #4a493d; background: #faf8f0e8; padding: 3px; pointer-events: none; white-space: nowrap; }
 .park-road-clark { left: 14.5%; top: 34%; transform: translate(-50%,-50%) rotate(-90deg); }
 .park-road-sheffield { left: 76.5%; top: 40%; transform: translate(-50%,-50%) rotate(-90deg); }
 .park-road-cubs { left: 45%; top: 4%; transform: translateX(-50%); }
 .park-road-rio { left: 50%; bottom: 1%; transform: translateX(-50%); }
-.sloan-map[data-map-view="layout"] .map-landmark-1 .map-label,
-.sloan-map[data-map-view="rules"] .map-landmark-1 .map-label { top: -20px; }
-.sloan-map[data-map-view="seating"] .map-landmark-1 .map-label { top: -24px; }
-.sloan-map[data-map-view="seating"] .map-landmark-4 .map-label { top: -24px; }
 .sloan-map-wide .orientation-picture { aspect-ratio: 1489 / 1056; }
 .sloan-map-wide .park-map-art img { width: 100%; height: 100%; inset: 0; }
 .sloan-map-wide .park-road-clark { left: 30.3%; top: 64%; }
@@ -49,7 +44,7 @@
 .park-lot-brown { top: 6%; left: 62%; color: #745431; }
 .park-lot-blue { top: 88%; left: 73%; color: #285e88; }
 .park-lot-red { top: 79%; left: 17%; color: #9d3c30; }
-.park-field-one { top: 54%; left: 18%; }
+.park-field-one { top: 60%; left: 18%; }
 .park-field-two { top: 23%; left: 17%; }
 .park-staff { top: 71%; left: 15%; max-width: 100px; text-align: center; font-size: .6875rem; }
 .sloan-map > figcaption { font-size: .75rem; line-height: 1.5; padding-top: 10px; color: var(--color-ink-soft); }
@@ -99,15 +94,17 @@
   .park-answer h2 { font-size: 1.65rem; }
   .park-answer p { font-size: 1rem; }
   .sloan-map .orientation-picture { aspect-ratio: .94; }
-  .sloan-map .map-label { font-size: .6875rem; }
   .sloan-map .map-place-facts { gap: 20px; }
   .sloan-map-wide .orientation-picture { aspect-ratio: 1489 / 1056; }
-  .sloan-map-wide .map-label { white-space: normal; width: 80px; }
   .sloan-map-wide .park-road { font-size: .625rem; }
   .park-lot,.park-field { font-size: .6875rem; }
   .park-lot-brown { left: 74%; }
-  .park-lot-blue { left: 35%; top: 85%; }
-  .sloan-map[data-map-view="layout"] .map-landmark-2 .map-label { top: 90%; }
+  .sloan-map[data-map-view="layout"] .park-road-cubs { left: 24%; }
+  .sloan-map[data-map-view="layout"] .park-road-sheffield { top: 27%; }
+  .park-lot-blue { top: 84%; left: 76%; }
+  .sloan-map[data-map-view="rules"] .park-road-sheffield { top: 60%; }
+  .sloan-map-wide .park-staff { left: 12%; max-width: 65px; font-size: .5625rem; }
+  .sloan-map-wide .park-staff-building { display: none; }
   .park-essentials { gap: 14px 22px; }
   .park-essentials dd { font-size: .9375rem; }
   .park-faq { margin: 32px 0 0; padding-top: 24px; }
@@ -117,9 +114,6 @@
 @media (max-width: 380px) {
   .park-choice-detail { display: none; }
   .park-guide .game-tab-list button { min-height: 64px; }
-  .sloan-map .map-label { font-size: .625rem; }
-  .park-lot-blue { left: 36%; }
-  .sloan-map[data-map-view="layout"] .map-landmark-2 .map-label { margin-left: 10px; }
 }
 @media print {
   .park-guide .game-day-tabs { display: block; }

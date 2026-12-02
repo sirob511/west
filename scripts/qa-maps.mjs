@@ -68,7 +68,8 @@ try {
       assert.equal(await atlas.locator(".map-hotspot").count(), activity.count, `${activity.id}: matching locations`);
       await assertReadableFacts(atlas, activity.count, `${activity.id} at ${width}px`);
       assert(await atlas.getByRole("heading", { name: activity.first, exact: true }).isVisible());
-      assert.equal(await atlas.locator(".map-place-fact a").first().getAttribute("href"), activity.guide);
+      assert.equal(await atlas.locator(".map-place-fact :is(h2,h3) a").first().getAttribute("href"), activity.guide);
+      assert.equal(await atlas.locator(".map-place-fact > .text-link").first().getAttribute("href"), activity.guide);
       assert.equal(page.url(), homeURL, `${activity.id}: selecting an activity must not navigate`);
       assert(Math.abs(await page.evaluate(() => scrollY) - beforeScroll) < 1, `${activity.id}: selecting an activity must not scroll at ${width}px`);
     }
@@ -134,6 +135,15 @@ try {
       await assertReadableFacts(map, count, `${route} after keyboard selection`);
       assert.equal(page.url(), beforeURL);
       assert(Math.abs(await page.evaluate(() => scrollY) - beforeScroll) < 1, `${route}: keyboard moved page`);
+      const cards = map.locator(".map-fact-select");
+      await cards.last().click();
+      await assertSelectedFact(map, markers.last(), `${route}: answer card click`);
+      await cards.first().evaluate(el => el.focus({ preventScroll: true }));
+      await page.keyboard.press("Space");
+      await assertSelectedFact(map, markers.first(), `${route}: answer card keyboard`);
+      assert.equal(await cards.first().getAttribute("aria-pressed"), "true");
+      assert(await map.locator('.map-place-fact[data-active="true"]').evaluate(el => getComputedStyle(el).backgroundColor !== "rgba(0, 0, 0, 0)"), `${route}: selected answer needs a clear background`);
+      assert.equal(page.url(), beforeURL, `${route}: answer selection changed URL`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
       assert.equal(overflow, false, `${route}: horizontal overflow at ${width}`);
       if (route === "/autographs") await page.screenshot({ path: `/tmp/west-map-${width}.png`, fullPage: true });
@@ -144,9 +154,13 @@ try {
   const plain = await noJS.newPage();
   for (const [route, count] of routes) {
     await plain.goto(base + route, { waitUntil: "networkidle" });
-    assert.equal(await plain.locator(".map-hotspot:visible, .map-place-buttons button:visible").count(), 0, `${route}: no-JS controls visible`);
+    assert.equal(await plain.locator(".map-hotspot:visible, .map-fact-select:visible, .map-place-buttons button:visible").count(), 0, `${route}: no-JS controls visible`);
+    assert.equal(await plain.locator(".map-static-marker:visible").count(), count, `${route}: no-JS map references missing`);
     await assertReadableFacts(plain.locator(".orientation-map"), count, `${route} without JavaScript`);
-    if (["/", "/neighborhood"].includes(route)) assert.equal(await plain.locator(".map-place-fact a:visible").count(), count, `${route}: no-JS guide links missing`);
+    if (["/", "/neighborhood"].includes(route)) {
+      assert.equal(await plain.locator(".map-place-fact > .text-link:visible").count(), count, `${route}: no-JS guide links missing`);
+      assert.equal(await plain.locator(".map-place-fact :is(h2,h3) a:visible").count(), count, `${route}: no-JS heading links missing`);
+    }
     if (route === "/") {
       const choices = plain.getByRole("group", { name: "Choose an activity", exact: true });
       assert.equal(await choices.getByRole("button").count(), 0, "No nonworking activity controls without JavaScript");
