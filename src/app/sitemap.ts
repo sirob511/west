@@ -9,7 +9,6 @@ const routes: {
   changeFrequency: "weekly" | "monthly" | "yearly";
 }[] = [
   ...[
-    "/experiences",
     "/do-you-need-a-car",
     "/where-to-stay",
     "/watch-practice",

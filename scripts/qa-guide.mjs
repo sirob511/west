@@ -45,8 +45,11 @@ try {
     console.log(`✓ Guide layout, headings, images and CTA cleanup at ${width}px`);
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(base);
-  await page.getByRole("link", { name: "Watch practice", exact: true }).last().click();
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.getByRole("group", { name: "Choose an activity", exact: true }).getByRole("button", { name: "Watch practice", exact: true }).click();
+  assert.equal(new URL(page.url()).pathname, "/", "Choosing an activity stays in the illustrated explorer");
+  assert.equal(await page.locator(".atlas-place").getAttribute("data-activity"), "practice");
+  await page.locator(".atlas-place .map-place-fact:visible").getByRole("link", { name: "Practice times & access", exact: true }).click();
   await page.waitForURL(base + "/watch-practice");
   assert.match(await page.locator("h1:visible").innerText(), /Yes, you can watch Cubs practice/);
   for (const street of ["Clark St.", "Rio Salado Parkway", "Cubs Way", "Riverview", "Dobson Rd."]) {
@@ -64,11 +67,13 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".mobile-nav").getAttribute("open"), null);
   await page.locator(".mobile-nav summary").click();
-  await page.locator(".mobile-menu").getByRole("link", { name: "Around Sloan Park" }).click();
-  await page.waitForURL(base + "/neighborhood");
+  await page.locator(".mobile-menu").getByRole("link", { name: "2027 dates", exact: true }).click();
+  await page.waitForURL(base + "/spring-training/2027");
   await page.waitForFunction(() => !document.querySelector(".mobile-nav")?.open);
   await page.goto(base + "/my-trip?trip=1&arrival=2027-02-20");
   assert.equal(new URL(page.url()).pathname, "/");
+  await page.goto(base + "/experiences");
+  assert.equal(new URL(page.url()).pathname, "/", "Retired experiences index redirects to the explorer");
   console.log("✓ Guide discovery, street labels, in-place map facts, visible answers, mobile navigation and retired URL");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base + "/sloan-park");

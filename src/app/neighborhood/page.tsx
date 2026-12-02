@@ -4,15 +4,15 @@ import { OrientationMap } from "@/components/guide/OrientationMap";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 
 export const metadata = pageMetadata({
-  title: "Around Sloan Park | The Illustrated Wrigleyville West Guide",
-  description: "Practice fields, two nearby hotels, and Riverview Park. Get your bearings with a simple illustrated guide to the neighborhood around Sloan Park in Mesa.",
+  title: "Wrigleyville West Map: Sloan Park, Practice Fields & Hotels",
+  description: "A street-labeled map of Wrigleyville West in Mesa: Sloan Park, Cubs practice fields, nearby hotels and Riverview Park, with links to each visitor guide.",
   path: "/neighborhood",
 });
 export default function NeighborhoodPage() {
   return (
     <div className="guide-wrap field-guide">
       <header className="guide-opening">
-        <h1>What’s around Sloan Park?</h1>
+        <h1>Wrigleyville West map</h1>
       </header>
       <section aria-label="Places around Sloan Park">
         {/* Keep existing guide links usable while details now live beside the map. */}

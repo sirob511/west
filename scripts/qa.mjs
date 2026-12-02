@@ -6,6 +6,7 @@ import { readFile } from "node:fs/promises";
 
 const base = process.argv[2] || "http://localhost:3000";
 const pages = ["/my-trip", "/experiences", "/do-you-need-a-car", "/where-to-stay", "/watch-practice", "/autographs", "/gear", "/food-and-drink", "/beyond-baseball", "/spring-training-with-a-dog", "/", "/neighborhood", "/sloan-park", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/plan-your-visit", "/history", "/about", "/sources", "/legal"];
+const homeAliases = new Set(["/my-trip", "/experiences"]);
 const axeSource = await readFile(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
 
 const browser = await chromium.launch();
@@ -26,18 +27,24 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     const minor = result.violations.filter((v) => !["serious", "critical"].includes(v.impact));
     const h1 = await page.locator("h1").count();
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
-    const expectedCanonical = "https://wrigleyvillewest.org" + (path === "/" || path === "/my-trip" ? "" : path);
+    const expectedCanonical = "https://wrigleyvillewest.org" + (path === "/" || homeAliases.has(path) ? "" : path);
     const description = await page.locator('meta[name="description"]').getAttribute("content");
     const title = await page.title();
     if (canonical?.replace(/\/$/, "") !== expectedCanonical || !description || !title) {
       console.log(`✗ metadata incomplete or canonical incorrect on ${path}`); failures++;
     }
-    if (w === 1440 && path !== "/my-trip") {
+    if (w === 1440 && !homeAliases.has(path)) {
       if (titles.has(title)) { console.log(`✗ duplicate title on ${path} and ${titles.get(title)}`); failures++; }
       titles.set(title, path);
     }
     for (const raw of await page.locator('script[type="application/ld+json"]').allTextContents()) {
       try { JSON.parse(raw); } catch { console.log(`✗ invalid JSON-LD on ${path}`); failures++; }
+    }
+    if (path === "/") {
+      const activityButtons = page.getByRole("group", { name: "Choose an activity", exact: true }).getByRole("button");
+      if (await activityButtons.count() !== 6 || await page.locator("main .orientation-map").count() !== 1 || await page.locator("main .home-area").count() !== 0) {
+        console.log("✗ home must offer six activity choices beside one shared map"); failures++;
+      }
     }
     const label = `${path} @${w}px`;
     if (serious.length || h1 !== 1) failures++;
@@ -84,8 +91,8 @@ for (const href of internal) {
 console.log(`Checked ${internal.size} internal links.`);
 
 const sitemap = await (await page.request.get(base + "/sitemap.xml")).text();
-if (!sitemap.includes("/spring-training/2027/updates") || sitemap.includes("/my-trip")) {
-  console.log("✗ sitemap must include current updates and exclude retired trip builder"); failures++;
+if (!sitemap.includes("/spring-training/2027/updates") || sitemap.includes("/my-trip") || sitemap.includes("/experiences")) {
+  console.log("✗ sitemap must include current updates and exclude retired aliases"); failures++;
 }
 
 // Keyboard: markers reveal a fact in place; only its explicit guide link navigates.

@@ -13,21 +13,25 @@ export function SiteFooter() {
           <nav aria-label="Footer">
             <div>
               <h2>Explore</h2>
-              <Link href="/neighborhood">Around the neighborhood</Link>
-              <Link href="/sloan-park">Sloan Park</Link>
-              <Link href="/spring-training-with-a-dog">With a dog</Link>
-              <Link href="/history">History</Link>
+              <Link href="/">Wrigleyville West</Link>
+              <Link href="/sloan-park">Game day at Sloan Park</Link>
+              <Link href="/watch-practice">Watch practice</Link>
+              <Link href="/autographs">Autographs</Link>
+              <Link href="/gear">Cubs gear</Link>
+              <Link href="/food-and-drink">Food & drink</Link>
+              <Link href="/neighborhood">Wrigleyville West map</Link>
             </div>
             <div>
-              <h2>Good to know</h2>
-              <Link href="/watch-practice">Watch Cubs practice</Link>
-              <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
-              <Link href="/where-to-stay">Places to stay</Link>
+              <h2>Your visit</h2>
               <Link href="/spring-training/2027">2027 game dates</Link>
               <Link href="/spring-training/2027/updates">Spring training status</Link>
+              <Link href="/where-to-stay">Hotels near Sloan Park</Link>
+              <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
+              <Link href="/spring-training-with-a-dog">Visiting with your dog</Link>
             </div>
             <div>
               <h2>The guide</h2>
+              <Link href="/history">History</Link>
               <Link href="/about">About & independence</Link>
               <Link href="/sources">Sources & credits</Link>
               <Link href="/legal">Privacy & legal</Link>

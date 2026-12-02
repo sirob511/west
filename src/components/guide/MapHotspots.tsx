@@ -63,13 +63,13 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
             ))}
           </div>
         </div>
-        <div className="map-place-buttons" role="group" aria-label="Choose a place">
+        {landmarks.length > 1 && <div className="map-place-buttons" role="group" aria-label="Choose a place">
           {landmarks.map((place, index) => (
             <button key={place.number} type="button" aria-pressed={selected === index} aria-controls={`${id}-fact-${place.number}`} onClick={() => setSelected(index)}>
               <span>{place.number}</span>{place.label}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
       <div className="map-place-facts" aria-live="polite" aria-atomic="true">
         {landmarks.map((place, index) => (

@@ -12,10 +12,9 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/", label: "The guide" },
+  { href: "/", label: "Explore" },
   { href: "/sloan-park", label: "Game day" },
-  { href: "/watch-practice", label: "Watch practice" },
-  { href: "/neighborhood", label: "Around Sloan Park" },
+  { href: "/spring-training/2027", label: "2027 dates" },
 ];
 
 export const formatChecked = (iso: string) =>

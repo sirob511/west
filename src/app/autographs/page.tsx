@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { OrientationMap, type OrientationLandmark } from "@/components/guide/OrientationMap";
+import { OrientationMap } from "@/components/guide/OrientationMap";
+import { autographLandmarks } from "@/data/guide-map";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { pageMetadata } from "@/lib/meta";
@@ -10,12 +11,6 @@ export const metadata = pageMetadata({
   path: "/autographs",
 });
 
-// Approximate areas checked against the parking map in the 2026 visitor report.
-// Field 1 is the southern main practice field; Home Plate Gate is southwest.
-const autographPlaces: OrientationLandmark[] = [
-  { number: 1, label: "Field 1 · Red Lot", description: "A children’s autograph area for ages 12 and under was reported next to Field 1 and the Red Lot in 2026. Ask staff whether it’s operating.", x: 34, y: 55 },
-  { number: 2, label: "Home Plate Gate", description: "The player walkway outside the southwest side of the stadium. Players sometimes stop here, generally for children.", x: 43.5, y: 73 },
-];
 const reentryQuestion = "Can I leave the ballpark to try for an autograph?";
 const reentryAnswer = "The 2026 rules do not allow re-entry. Try outside before entering Sloan Park; check the current rules for your visit.";
 
@@ -26,7 +21,7 @@ export default function AutographsPage() {
       <section aria-label="Autograph locations">
         <span id="field-1" className="map-guide-anchor" />
         <span id="home-plate-gate" className="map-guide-anchor" />
-        <OrientationMap landmarks={autographPlaces} caption="Reported areas · Markers approximate · Follow staff directions" />
+        <OrientationMap landmarks={autographLandmarks.map((place) => ({ ...place, href: undefined, linkLabel: undefined }))} caption="Reported areas · Markers approximate · Follow staff directions" />
       </section>
       <div className="map-guide-support">
         <section aria-labelledby="autograph-when">

@@ -6,7 +6,10 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   async redirects() {
-    return [{ source: "/my-trip", destination: "/", permanent: true }];
+    return [
+      { source: "/my-trip", destination: "/", permanent: true },
+      { source: "/experiences", destination: "/", permanent: true },
+    ];
   },
   turbopack: {
     rules: {

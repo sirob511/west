@@ -3,19 +3,29 @@
 > **WrigleyvilleWest.org is an illustrated guide to Cubs spring training in Mesa, Arizona.**
 > Help a fan discover what they can do, then give them the useful answer and a clear sense of where to go.
 
-Owner direction, December 2, 2026. This supersedes the November 30 experience-planner direction. The guide is the product; a trip-building tool is not the organizing idea.
+Owner direction, December 2, 2026. This supersedes the November 30 experience-planner direction and the subsequent homepage with separate activity and neighborhood indexes. The guide is the product; activities and their real places belong in one overview.
 
 ## Keep it compact and useful
 
-The homepage opens directly with the illustrated experiences: catch a Cubs game, watch practice, try for an autograph. Experience titles lead; artwork is smaller and supports the choice. No introductory headline competes with those choices. No full-screen promotional hero, generic slogans, or trip-building CTAs. Start with a small set of good pages. Use ordinary links and static illustrations. Avoid map-directory interfaces and PDF promotions.
+Home has one shared Wrigleyville West map and six visible activity choices: catch a Cubs game, watch practice, try for an autograph, bring home Cubs gear, stay nearby and eat around the ballpark. On wider screens, choices sit beside the map and answer. Selecting an activity highlights its relevant places and shows the essentials directly, without leaving the page or opening a popup. An explicit full-guide link offers more detail. Keep all six choices easy to find on phones, with readable map labels and answers in the same flow.
 
-Assume readers understand an image and a clear title. Discovery cards need no description beneath them. Remove decorative eyebrows, repeated introductions, self-description (“an illustrated guide”), slogans, and instructions that merely explain a link. Body text earns its place by adding a location, date, cost, restriction, or useful answer.
+This is one cohesive activity-and-place overview, not a card grid followed by a second neighborhood product. The map supplies location; the selected activity supplies the useful answer. Multiple activities may share a place, and an activity may involve several places. Do not invent separate map points for gear inside Sloan Park or force outlying restaurants into the map crop. Use only the small interaction needed to connect the choice, map and answer. Keep content readable and full-guide links usable without JavaScript.
+
+Experience titles lead; artwork supports the choice. No introductory headline competes with them. No full-screen promotional hero, generic slogans, trip-building CTAs, map-directory controls or PDF promotions. Keep the site compact and use ordinary links and static illustrations.
+
+Assume readers understand an image and a clear title. Activity choices need no description beneath them; their useful facts belong beside the map. Remove decorative eyebrows, repeated introductions, self-description (“an illustrated guide”), slogans, and instructions that merely explain a link. Body text earns its place by adding a location, date, cost, restriction, or useful answer.
 
 A practice page starts with “Yes, you can watch Cubs practice,” followed by a street-labeled watercolor orientation map and the essentials. Secondary details have less visual weight. On game day, seats, shade, and arrival information belong on the first screen.
 
 Use the autograph page as a structural model: where (a map and specific places), when (a short useful answer), then worth knowing (secondary advice). A tab-looking control must switch content in place, with keyboard support and readable content when JavaScript is unavailable. Do not style a scrolling table of contents as tabs.
 
 Map hotspots select useful information beside the map (below it on phones), without scrolling or leaving the page. A separate, explicit guide link offers more information. Use a small local interaction, not a map engine. Useful answers and secondary advice stay visible under well-formatted headings; do not hide them in accordions. The mobile navigation menu may still collapse.
+
+## Navigation and dedicated guides
+
+Primary navigation is **Explore**, **Game day** and **2027 dates**. Home is the shared overview. `/neighborhood` remains an indexable Wrigleyville West map with the same illustration and useful place links, not another primary product or a directory. Rental-car and dog-travel questions remain easy to discover after the core activities and in the footer.
+
+Keep dedicated URLs for practice, autographs, game day, gear, hotels and dining. Search visitors should land directly on an answer-first guide; they must not return home or make an activity selection to read it. The home selection and explicit full-guide links are complementary. Keep the 2027 schedule and dated status updates directly accessible. Supporting pages, history, sources and legal information stay secondary.
 
 ## Every page should lead with a useful answer
 

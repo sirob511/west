@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
-import { OrientationMap, type OrientationLandmark } from "@/components/guide/OrientationMap";
+import { OrientationMap } from "@/components/guide/OrientationMap";
+import { practiceLandmarks } from "@/data/guide-map";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 
 export const metadata = pageMetadata({
@@ -9,12 +10,6 @@ export const metadata = pageMetadata({
   path: "/watch-practice",
 });
 
-const practicePlaces: OrientationLandmark[] = [
-  { number: 1, label: "Fields 3–6", description: "Public workout fields at the west end of the complex. Start here and follow posted access signs and staff directions.", x: 15.5, y: 57 },
-  { number: 2, label: "Main practice fields", description: "Across Clark Street from Sloan Park. Watch from public viewing areas when access is open. The performance center building is private.", x: 34.5, y: 44 },
-  { number: 3, label: "Sloan Park", description: "The game-day ballpark is east of the practice fields, across Clark Street. Leave time to walk back and enter before first pitch.", href: "/sloan-park", linkLabel: "Game-day details", x: 47, y: 55 },
-];
-
 export default function PracticePage() {
   return (
     <div className="guide-wrap field-guide practice-guide">
@@ -22,7 +17,7 @@ export default function PracticePage() {
       <section aria-label="Practice fields">
         <span id="west-fields" className="map-guide-anchor" />
         <span id="main-fields" className="map-guide-anchor" />
-        <OrientationMap practice landmarks={practicePlaces} />
+        <OrientationMap practice landmarks={practiceLandmarks.map(({ href, linkLabel, ...place }) => href === "/watch-practice" ? place : { ...place, href, linkLabel })} />
       </section>
       <div className="map-guide-support">
         <section aria-labelledby="practice-when">
