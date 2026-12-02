@@ -370,6 +370,8 @@ p {
 .menu-about a { font-size: 0.8125rem; }
 @media (max-width: 600px) {
   .site-menu-panel { padding: 10px 14px; }
+  .menu-shortcuts { display: block; }
+  .menu-shortcuts a { font-weight: inherit; }
   .menu-groups { grid-template-columns: 1fr; gap: 20px; padding: 20px 0; }
   .menu-groups section + section { border-top: 1px solid var(--guide-line); padding-top: 20px; }
   .menu-groups h2 { padding-bottom: 6px; }
