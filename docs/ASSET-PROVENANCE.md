@@ -1,6 +1,6 @@
 # Asset provenance manifest
 
-Updated 2026-11-30 for the experience-planner redesign. Active illustrated objects are AI-generated original compositions; documentary photographs are separately licensed and credited. Real venue signage within a photograph is not used as site branding. No photographer or venue endorsement is implied.
+Active illustrations include original generated still lifes and credited watercolor adaptations described below. Documentary photographs are separately licensed and credited. Real venue signage within an image is not used as site branding. No photographer or venue endorsement is implied.
 
 | Asset | Origin | License / credits | Treatment |
 |---|---|---|---|
@@ -48,3 +48,7 @@ Prompt: Apply refined watercolor washes and fine pencil lines to the supplied to
 ## Seating illustration — December 2, 2026
 
 `public/illustrations/baseball-seating-watercolor.webp`: built-in OpenAI image generation, style-transfer/edit mode, using the site's original code-drawn seating schematic as the reference. Saved at 1200 × 800 WebP. The watercolor retains a simple diamond, lawn and two seating bands; it does not depict actual sections, facilities or measured shade. Text labels remain HTML and respond to the seat preference. Visible caption: “Schematic · not a section or shade map.” Full prompt: `docs/art-prompts/baseball-seating-watercolor.txt`.
+
+## Sloan Park card watercolor — December 2, 2026
+
+`public/illustrations/sloan-park-watercolor.webp`: built-in OpenAI image generation, style-transfer/edit mode, adapting [Sloan Park during Spring Training (2023), by Chew](https://commons.wikimedia.org/wiki/File:Sloan_Park_during_Spring_Training_(2023).jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The reference is `public/photos/sloan-park-2023.webp`. Repainted, simplified, reframed as a square vignette, then converted with Sharp to 900 × 900 WebP. Shows the ballpark and Sloan Park scoreboard sign; it is an illustration, not a current documentary view. An adjacent “Art credit” links to full source, creator, license and changes at `/sources#sloan-park-watercolor`. Full prompt: `docs/art-prompts/sloan-park-watercolor.txt`.

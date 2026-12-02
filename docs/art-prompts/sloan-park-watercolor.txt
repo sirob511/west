@@ -1,0 +1,8 @@
+Use case: style-transfer.
+Asset type: small square watercolor illustration for the “Catch a Cubs game” card in an illustrated travel guide.
+Input image: the supplied photograph is the exact real Sloan Park architectural and field reference. Turn this scene into a refined hand-painted watercolor vignette.
+Primary request: Sloan Park ballpark and its SLOAN PARK sign. Keep the real low outfield concourse, green outfield berm, striped green grass, warm clay infield, tall thin floodlights and the center-field scoreboard with its navy SLOAN PARK plaque directly underneath. Frame the ballpark and scoreboard clearly together. Do not invent a grand entrance or relocate an entrance marquee.
+Style: warm, elegant watercolor on ivory paper (#faf8ef), softly feathered painted edges, delicate pencil detail, warm ochre and forest green with restrained blue; match an editorial watercolor baseball glove or leather travel bag illustration. Clearly painted, not a photo filter.
+Composition: square, simple and legible as a small thumbnail, stadium occupies most of the image, minimal pale blue sky, no crowd close-up, remove advertising clutter. The ballpark and sign are the subjects.
+Text (verbatim): “SLOAN PARK” in the actual dark sign below the scoreboard. No other lettering, captions or watermark.
+Preserve the real stadium’s proportions and geometry. Simplify people to tiny brush marks. No decorative border, no giant invented sign, no photorealistic sky.

@@ -27,14 +27,14 @@ export function ExperienceGuide({ slug }: { slug: string }) {
           <ExperienceArt object={g.object} eager />
         </aside>
       </div>
-      {g.faqs.length > 0 && <section className="guide-details" aria-label="Questions">
-        {g.faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      {g.faqs.length > 0 && <section className="guide-answers" aria-label="Questions">
+        {g.faqs.map((f) => <article className="guide-answer" key={f.q}><h2>{f.q}</h2><p>{f.a}</p></article>)}
       </section>}
       <nav className="related-reading" aria-label="Related guides">
         <Link href={g.id === "autographs" ? "/watch-practice" : "/sloan-park"}>{g.id === "autographs" ? "Watch practice" : "Sloan Park"}</Link>
         <Link href="/neighborhood">Around Sloan Park</Link>
       </nav>
-      <p className="guide-sources">Reviewed November 30, 2026 · {g.sources.map((s, i) => <span key={s.href}>{i > 0 && " · "}<ExternalLink href={s.href}>{s.label}</ExternalLink></span>)}</p>
+      <p className="guide-sources">{g.sources.map((s, i) => <span key={s.href}>{i > 0 && " · "}<ExternalLink compact href={s.href}>{s.label}</ExternalLink></span>)}</p>
       {g.faqs.length > 0 && <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />}
     </div>
   );

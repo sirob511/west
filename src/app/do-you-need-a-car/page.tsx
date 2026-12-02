@@ -48,14 +48,13 @@ export default function CarPage() {
           href="https://www.skyharbor.com/ground-transportation/ride-share/"
           className="text-link"
         >
-          PHX rideshare pickup ↗
+          PHX rideshare pickup
         </ExternalLink>
       </section>
       <section className="guide-wrap parking-cost" aria-labelledby="parking-budget">
         <h2 id="parking-budget">Parking: $12–$20 per car, per game day.</h2>
         <p>Sloan Park’s <ExternalLink href="https://www.bleedcubbieblue.com/chicago-cubs-spring-training/201926/2026-arizona-spring-training-visitors-guide" className="text-link">2026 rates</ExternalLink>; 2027 prices are not confirmed.</p>
         <p><strong>Hotel parking:</strong> <ExternalLink href="https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/overview/" className="text-link">Courtyard</ExternalLink> and <ExternalLink href="https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/overview/" className="text-link">Sheraton</ExternalLink> list free on-site guest parking. Walk from your hotel to avoid the ballpark charge; confirm terms for your dates.</p>
-        <p className="fine-print">Parking checked December 2, 2026.</p>
       </section>
       <section className="guide-wrap guide-section answer-details">
         <div>

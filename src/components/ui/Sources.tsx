@@ -7,7 +7,7 @@ export function SourceRefs({ ids, className = "", prefix = "Sources" }: { ids: r
   const list = ids.map((id) => sourceById[id]).filter(Boolean);
   if (!list.length) return null;
   return (
-    <p className={`text-sm text-ink-soft ${className}`}>
+    <p className={`source-refs text-sm text-ink-soft ${className}`}>
       <span className="label mr-1.5 text-[0.7rem] text-ink-soft">{list.length === 1 ? prefix.replace(/s$/, "") : prefix}:</span>
       {list.map((s, i) => (
         <span key={s.id}>

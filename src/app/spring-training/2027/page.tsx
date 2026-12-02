@@ -31,10 +31,10 @@ export default function Schedule2027Page() {
           <a className="text-link" download href="/spring-training/2027/cubs-spring-training-2027.ics">Add home games to your calendar</a>
         </div>
         <ScheduleTable />
-        <details className="rule-details"><summary>About start times & Arizona’s time zone</summary><div><TimesNotice /></div></details>
+        <article className="guide-answer"><h2>Arizona start times</h2><TimesNotice /></article>
         <div className="gate-actions"><BookingLink id="tickets" className="text-link">Official Cubs tickets</BookingLink><Link href="/sloan-park#seating" className="text-link">Seats & shade</Link><Link href="/where-to-stay" className="text-link">Hotels near Sloan Park</Link></div>
       </section>
-      <section className="guide-details" aria-label="2027 spring training questions">{faqs.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+      <section className="guide-answers" aria-label="2027 spring training questions">{faqs.map(f => <article className="guide-answer" key={f.q}><h2>{f.q}</h2><p>{f.a}</p></article>)}</section>
       <SourceRefs ids={["statsapi-2027", "mlb-2027-spring-release", "cubs-tickets"]} className="mt-6" />
       <p className="guide-sources">{games.length} published Cubs games. Confirm dates and start times with the club before traveling.</p>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />

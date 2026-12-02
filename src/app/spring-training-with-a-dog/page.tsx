@@ -23,7 +23,7 @@ export default function DogPage() {
           <p className="dog-policy-note">
             Qualifying service animals are excepted.{" "}
             <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">
-              Sloan Park access policy ↗
+              Sloan Park access policy
             </ExternalLink>
           </p>
         </div>
@@ -41,7 +41,7 @@ export default function DogPage() {
               pets per room.
             </p>
             <BookingLink id="courtyard" className="btn btn-primary">
-              Rooms & pet policy ↗
+              Rooms & pet policy
             </BookingLink>
           </article>
           <article className="hotel-choice">
@@ -51,12 +51,12 @@ export default function DogPage() {
               pets per room, up to 60 lb each.
             </p>
             <BookingLink id="sheraton" className="btn btn-primary">
-              Rooms & pet policy ↗
+              Rooms & pet policy
             </BookingLink>
           </article>
         </div>
         <p className="fine-print">
-          Hotel policies checked December 2, 2026. Confirm your dog’s eligibility,
+          Confirm your dog’s eligibility,
           pet-room availability and total fees before booking. Service-animal
           access is separate from pet policies.
         </p>
@@ -99,13 +99,13 @@ export default function DogPage() {
             href="https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Park-Rules"
             className="text-link"
           >
-            Mesa park rules ↗
+            Mesa park rules
           </ExternalLink>
         </div>
       </section>
-      <section className="guide-section guide-faq">
-        <details>
-          <summary>Flying & airport rides</summary>
+      <section className="guide-answers">
+        <article className="guide-answer">
+          <h2>Flying & airport rides</h2>
           <p>
             Check your airline’s pet requirements and book a pet-accepting airport
             transfer; not every rideshare takes dogs.
@@ -117,17 +117,17 @@ export default function DogPage() {
           <Link href="/do-you-need-a-car" className="text-link">
             Rental cars & airport transfers →
           </Link>
-        </details>
-        <details>
-          <summary>What to pack</summary>
+        </article>
+        <article className="guide-answer">
+          <h2>What to pack</h2>
           <p>
             Usual food, medication, leash, waste bags, water bowl, bedding and
             records required by your airline, hotel or care provider. Keep a
             local veterinary contact handy.
           </p>
-        </details>
-        <details>
-          <summary>Restaurant patios & hotel common areas</summary>
+        </article>
+        <article className="guide-answer">
+          <h2>Restaurant patios & hotel common areas</h2>
           <p>
             Ask restaurants about patio pet rules. A pet-friendly hotel’s
             restaurant and pool areas may have separate restrictions.
@@ -135,16 +135,15 @@ export default function DogPage() {
           <Link href="/food-and-drink" className="text-link">
             Places to eat →
           </Link>
-        </details>
+        </article>
       </section>
       <p className="guide-sources">
-        Park policies reviewed November 30, 2026 ·{" "}
         <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">
-          Sloan Park access ↗
+          Sloan Park access
         </ExternalLink>{" "}
         ·{" "}
         <ExternalLink href="https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Park-Rules">
-          Mesa park rules ↗
+          Mesa park rules
         </ExternalLink>
       </p>
     </div>

@@ -21,7 +21,7 @@ export default function Home() {
         <div className="compact-section-heading">
           <h2 id="home-area-title"><Link href="/neighborhood">Around Sloan Park →</Link></h2>
         </div>
-        <OrientationMap compact />
+        <OrientationMap compact headingLevel={3} />
       </section>
       <nav className="guide-reading-list" aria-label="More useful guides">
         <Link href="/do-you-need-a-car">Do you need a rental car?</Link>

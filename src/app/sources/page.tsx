@@ -1,12 +1,12 @@
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { pageMetadata } from "@/lib/meta";
 import { Container } from "@/components/ui/Section";
 import { sources, type Source } from "@/data/sources";
-import { formatChecked } from "@/data/site";
 
 export const metadata = pageMetadata({
   title: "Sources",
   description:
-    "Every source behind the facts on WrigleyvilleWest.org, with what each one supports and the date it was last checked.",
+    "Official sources behind the guide’s visitor advice, plus photograph, watercolor illustration and map credits.",
   path: "/sources",
 });
 
@@ -32,49 +32,52 @@ export default function SourcesPage() {
             <ul className="mt-5 space-y-4">
               <li>
                 <strong>Sloan Park, March 2023:</strong>{" "}
-                <a rel="noopener noreferrer" target="_blank"
+                <ExternalLink compact
                   className="link"
                   href="https://commons.wikimedia.org/wiki/File:Sloan_Park_during_Spring_Training_(2023).jpg"
                 >
                   Photograph by Chew
-                </a>
+                </ExternalLink>
                 ,{" "}
-                <a rel="noopener noreferrer" target="_blank"
+                <ExternalLink compact
                   className="link"
                   href="https://creativecommons.org/licenses/by/4.0/"
                 >
                   CC BY 4.0
-                </a>
+                </ExternalLink>
                 . Resized and encoded as WebP; cropped by the page layout.
               </li>
               <li><strong>Sloan Park grandstand, February 2017:</strong>{" "}
-                <a target="_blank" rel="noopener noreferrer" className="link" href="https://commons.wikimedia.org/wiki/File:Sloan_Park_(35676163164).jpg">Sloan Park by redlegsfan21</a>,{" "}
-                <a target="_blank" rel="noopener noreferrer" className="link" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.
+                <ExternalLink compact className="link" href="https://commons.wikimedia.org/wiki/File:Sloan_Park_(35676163164).jpg">Sloan Park by redlegsfan21</ExternalLink>,{" "}
+                <ExternalLink compact className="link" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</ExternalLink>.
                 Resized and converted to WebP; display crops vary. The adapted image remains available under the same license. Visible team signs are part of the photographed venue; no endorsement is implied.
               </li>
               <li>
                 <strong>Riverview Lake, January 2024:</strong>{" "}
-                <a rel="noopener noreferrer" target="_blank"
+                <ExternalLink compact
                   className="link"
                   href="https://www.flickr.com/photos/13769222@N02/53489870776"
                 >
                   PXL_20240126_224851829 by Max
-                </a>
+                </ExternalLink>
                 ,{" "}
-                <a rel="noopener noreferrer" target="_blank"
+                <ExternalLink compact
                   className="link"
                   href="https://creativecommons.org/licenses/by/2.0/"
                 >
                   CC BY 2.0
-                </a>
+                </ExternalLink>
                 . Cropped WebP obtained from the{" "}
-                <a rel="noopener noreferrer" target="_blank"
+                <ExternalLink compact
                   className="link"
                   href="https://outdoorsadventures4u.com/2026/11/11/riverview-lake-fishing-mesa-parking-shore-access/"
                 >
                   attributed Riverview Lake article
-                </a>
+                </ExternalLink>
                 . No photographer endorsement is implied.
+              </li>
+              <li id="sloan-park-watercolor" className="scroll-mt-28">
+                <strong>Sloan Park watercolor:</strong> AI-assisted watercolor adaptation of <ExternalLink compact className="link" href="https://commons.wikimedia.org/wiki/File:Sloan_Park_during_Spring_Training_(2023).jpg">Sloan Park during Spring Training (2023), by Chew</ExternalLink>, <ExternalLink compact className="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>. Repainted, simplified and reframed with OpenAI’s image generation tool. Venue signage is part of the scene; no endorsement is implied.
               </li>
               <li>
                 <strong>Painted travel illustrations:</strong> created with OpenAI’s image generation tool. The watercolor map uses
@@ -113,13 +116,12 @@ export default function SourcesPage() {
                         {s.publisher}
                       </p>
                       <h3 className="mt-1 text-lg font-semibold leading-snug">
-                        <a target="_blank"
+                        <ExternalLink compact
                           href={s.url}
                           className="hover:text-brick hover:underline"
-                          rel="noopener noreferrer"
                         >
-                          {s.title} ↗
-                        </a>
+                          {s.title}
+                        </ExternalLink>
                       </h3>
                       <p className="mt-1.5 leading-relaxed text-ink-soft">
                         <span className="font-semibold text-ink">
@@ -130,9 +132,6 @@ export default function SourcesPage() {
                       {s.note ? (
                         <p className="mt-1 text-sm text-ink-soft">{s.note}</p>
                       ) : null}
-                      <p className="mt-1.5 text-sm text-ink-soft">
-                        Checked {formatChecked(s.checked)}
-                      </p>
                     </li>
                   ))}
                 </ul>

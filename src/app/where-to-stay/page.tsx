@@ -47,7 +47,7 @@ export default function StayPage() {
             Hyatt Place Phoenix/Mesa is near Mesa Riverview, roughly a 30-minute
             walk from Sloan Park.
           </p>
-          <BookingLink id="hyatt">Check Hyatt rooms & dates ↗</BookingLink>
+          <BookingLink id="hyatt">Check Hyatt rooms & dates</BookingLink>
         </aside>
       </section>
     </div>

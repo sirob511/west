@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
 import { OrientationMap } from "@/components/guide/OrientationMap";
-import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 
 export const metadata = pageMetadata({
@@ -15,25 +14,16 @@ export default function NeighborhoodPage() {
       <header className="guide-opening">
         <h1>What’s around Sloan Park?</h1>
       </header>
-      <OrientationMap />
-      <div className="neighborhood-stories">
-        <article id="place-practice-west">
-          <ExperienceArt object="practice" />
-          <div><h2><Link href="/watch-practice">Watch practice →</Link></h2><span id="place-practice-main" /><span id="place-performance-center" /></div>
-        </article>
-        <article id="place-courtyard">
-          <ExperienceArt object="stay" />
-          <div><h2><Link href="/where-to-stay">Hotels near Sloan Park →</Link></h2><span id="place-sheraton" /><span id="place-hyatt-place" /></div>
-        </article>
-        <article id="place-riverview-park">
-          <ExperienceArt object="transport" />
-          <div><h2><Link href="/beyond-baseball">Riverview Park →</Link></h2></div>
-        </article>
-        <article id="place-mesa-riverview">
-          <ExperienceArt object="food" />
-          <div><h2><Link href="/food-and-drink">Eat around the ballpark →</Link></h2><span id="place-bass-pro" /></div>
-        </article>
-      </div>
+      <section aria-label="Places around Sloan Park">
+        {/* Keep existing guide links usable while details now live beside the map. */}
+        {["practice-west", "practice-main", "performance-center", "courtyard", "sheraton", "hyatt-place", "riverview-park"].map((place) => <span key={place} id={`place-${place}`} />)}
+        <OrientationMap />
+      </section>
+      <nav className="guide-reading-list" aria-label="More around the ballpark">
+        <Link href="/food-and-drink" id="place-mesa-riverview"><span id="place-bass-pro" />Eat around the ballpark</Link>
+        <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
+        <Link href="/spring-training-with-a-dog">Visiting with your dog</Link>
+      </nav>
       <section id="place-sloan-park" className="neighborhood-address">
         <div><h2>Getting here</h2><p>Sloan Park · 2330 W. Rio Salado Parkway, Mesa, Arizona</p></div>
         <ExternalLink href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona" className="text-link">Open driving directions</ExternalLink>

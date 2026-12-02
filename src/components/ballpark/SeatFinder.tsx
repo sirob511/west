@@ -1,4 +1,5 @@
 "use client";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { useState } from "react";
 import Image from "next/image";
 import { seatingAreas } from "@/data/sloan-park";
@@ -71,14 +72,12 @@ export function SeatFinder() {
             <strong>Sun & shade</strong>
             <p>{area.shade}</p>
           </div>
-          <a
-            rel="noopener noreferrer"
-            target="_blank"
+          <ExternalLink
             className="text-link"
             href="https://map.3ddigitalvenue.com/chicago-cubs-sloanpark"
           >
             Official seat map
-          </a>
+          </ExternalLink>
         </div>
       </div>
       <p className="fine-print">

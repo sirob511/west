@@ -4,7 +4,6 @@ import { GameDayTabs } from "@/components/ballpark/GameDayTabs";
 import { SeatFinder } from "@/components/ballpark/SeatFinder";
 import { HomeOpener } from "@/components/guide/HomeOpener";
 import { ExperienceCards } from "@/components/guide/ExperienceCards";
-import { PackingList } from "@/components/guide/PackingList";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { SourceRefs } from "@/components/ui/Sources";
@@ -47,9 +46,7 @@ export default function SloanParkPage() {
             label: "Seats & shade",
             content: <>
               <SeatFinder />
-              <details className="rule-details">
-                <summary>Outfield seats, rooftop & groups</summary>
-                <div className="more-seats">
+              <section className="more-seats" aria-label="Other seating options">
                   {[2, 4, 5].map((index) => (
                     <div key={seatingAreas[index].name}>
                       <h3>{seatingAreas[index].name}</h3>
@@ -57,27 +54,38 @@ export default function SloanParkPage() {
                       <p>{seatingAreas[index].shade}</p>
                     </div>
                   ))}
-                </div>
-              </details>
+              </section>
             </>,
           },
           {
             id: "rules",
             label: "What to bring",
             content: <>
-              <div className="game-panel-grid">
-                <div>
-                  <PackingList />
-                  <p className="fine-print">No chairs, hard coolers, glass, cans or aerosols.</p>
-                </div>
-                <div>
-                  {policies.filter((policy) => !["Parking", "Gates"].includes(policy.topic)).map((policy) => (
-                    <details className="rule-details" key={policy.topic}>
-                      <summary>{policy.topic}</summary>
-                      <div><p>{policy.rule}</p>{policy.tip && <p>{policy.tip}</p>}</div>
-                    </details>
-                  ))}
-                </div>
+              <div className="game-panel-grid guide-answers">
+                <article className="guide-answer">
+                  <h3>Tickets & payment</h3>
+                  <p>Load mobile tickets in the MLB Ballpark app. Bring a card or mobile wallet; the park is cashless. No re-entry.</p>
+                </article>
+                <article className="guide-answer">
+                  <h3>Bags: 16 × 16 × 8 inches or smaller</h3>
+                  <p>Clear bags aren’t required. Medical and diaper bags are exempt from the size limit. No hard coolers. Bags are inspected; there is no bag check.</p>
+                </article>
+                <article className="guide-answer">
+                  <h3>Water & food</h3>
+                  <p>Factory-sealed plastic water bottles, empty refillable bottles and a personal amount of food are allowed. No glass, cans or alcohol. Refill stations are by the restrooms.</p>
+                </article>
+                <article className="guide-answer">
+                  <h3>Sun protection</h3>
+                  <p>Bring a hat, sunglasses and lotion sunscreen. Aerosols are not allowed.</p>
+                </article>
+                <article className="guide-answer">
+                  <h3>Lawn blankets & strollers</h3>
+                  <p>Blankets and towels are allowed; chairs are not. Strollers must collapse under a seat or lie flat on the grass.</p>
+                </article>
+                <article className="guide-answer">
+                  <h3>Umbrellas</h3>
+                  <p>Small collapsible umbrellas are allowed: no metal tips, and no longer than 10 inches when folded.</p>
+                </article>
               </div>
               <p className="fine-print">{POLICY_SEASON} policies · <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide">Current official rules</ExternalLink></p>
             </>,
@@ -100,10 +108,10 @@ export default function SloanParkPage() {
                   </article>
                 ))}
               </div>
-              <details className="rule-details">
-                <summary>Parking</summary>
-                <div>{policies.filter((policy) => policy.topic === "Parking").map((policy) => <div key={policy.topic}><p>{policy.rule}</p><p>{policy.tip}</p></div>)}</div>
-              </details>
+              <article className="guide-answer">
+                <h3>Parking</h3>
+                <div>{policies.filter((policy) => policy.topic === "Parking").map((policy) => <div key={policy.topic}><p>{policy.tip}</p><p>{policy.rule}</p></div>)}</div>
+              </article>
               <nav className="related-reading" aria-label="Arrival information">
                 <ExternalLink href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona">Directions</ExternalLink>
                 <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
@@ -121,26 +129,26 @@ export default function SloanParkPage() {
                 <ExperienceCards ids={["practice", "autographs", "food"]} />
               </div>
               <p className="related-reading"><Link href="/beyond-baseball">Riverview Park</Link></p>
-              <details className="rule-details">
-                <summary>Where is the replica marquee?</summary>
-                <div>Inside First Base Gate, when access allows. <ExternalLink href="https://www.abc15.com/news/news-photo-gallery/take-a-tour-of-sloan-park-the-spring-training-home-of-the-chicago-cubs">Ballpark photo tour</ExternalLink></div>
-              </details>
+              <article className="guide-answer">
+                <h3>Where is the replica marquee?</h3>
+                <p>Inside First Base Gate, when access allows. <ExternalLink href="https://www.abc15.com/news/news-photo-gallery/take-a-tour-of-sloan-park-the-spring-training-home-of-the-chicago-cubs">Ballpark photo tour</ExternalLink></p>
+              </article>
             </>,
           },
           {
             id: "faq",
             label: "Quick answers",
-            content: <>
+            content: <div className="guide-answers">
               {[
                 ["Is the lawn a good choice for families?", "Bring a blanket and arrive early for a spot. Expect full sun; chairs are not permitted."],
                 ["Can I leave and come back?", "The 2026 guide does not allow re-entry. Bring what you need before entering."],
                 ["What about accessibility?", "Contact the club before booking for specific seating or mobility needs. Fan Services is just inside First Base Gate."],
                 ["Can I visit the practice fields?", "Public access and workouts vary. Check the club’s current practice schedule before going."],
               ].map(([question, answer]) => (
-                <details className="rule-details" key={question}><summary>{question}</summary><div>{answer}</div></details>
+                <article className="guide-answer" key={question}><h3>{question}</h3><p>{answer}</p></article>
               ))}
               <SourceRefs ids={["cubs-guide-2026"]} />
-            </>,
+            </div>,
           },
         ]} />
       </div>

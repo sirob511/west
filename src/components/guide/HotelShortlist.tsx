@@ -17,7 +17,7 @@ export function HotelShortlist() {
           </p>
           <div className="hotel-choice-bottom">
             <BookingLink id="courtyard" className="btn btn-primary">
-              Check rooms & dates ↗
+              Check rooms & dates
             </BookingLink>
           </div>
         </article>
@@ -35,7 +35,7 @@ export function HotelShortlist() {
           </p>
           <div className="hotel-choice-bottom">
             <BookingLink id="sheraton" className="btn btn-primary">
-              Check rooms & dates ↗
+              Check rooms & dates
             </BookingLink>
           </div>
         </article>

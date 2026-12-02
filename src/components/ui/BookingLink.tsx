@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { bookingLinks, type BookingKey } from "@/data/booking";
 export function BookingLink({
   id,
@@ -12,8 +13,7 @@ export function BookingLink({
   const link = bookingLinks[id];
   return (
     <span className="booking-link">
-      <a
-        target="_blank"
+      <ExternalLink
         className={className}
         href={link.href}
         rel={
@@ -23,7 +23,7 @@ export function BookingLink({
         }
       >
         {children}
-      </a>
+      </ExternalLink>
       {link.affiliate && (
         <small className="affiliate-note">
           Affiliate link · We may earn a commission if you book.

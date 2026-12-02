@@ -1,0 +1,17 @@
+/* Mark off-site destinations without adding a confirmation step. */
+.external-link-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: .2em;
+  margin-inline-start: .35em;
+  font-family: var(--font-sans);
+  font-size: .75em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.external-link-cue svg { display: inline-block; width: .9em; height: .9em; min-width: 10px; min-height: 10px; flex: none; }
+.external-link.btn { flex-wrap: wrap; }
+.external-link.btn .external-link-cue { font-size: .75em; }

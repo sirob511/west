@@ -1,3 +1,4 @@
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import Image from "next/image";
 const photos = {
   grandstand: {
@@ -58,13 +59,13 @@ export function PlacePhoto({
       />
       <figcaption>
         {p.caption} ·{" "}
-        <a rel="noopener noreferrer" target="_blank" href={p.source}>
+        <ExternalLink compact href={p.source}>
           {p.author}
-        </a>{" "}
+        </ExternalLink>{" "}
         ·{" "}
-        <a rel="noopener noreferrer" target="_blank" href={p.license}>
+        <ExternalLink compact href={p.license}>
           {p.licenseName}
-        </a>{" "}
+        </ExternalLink>{" "}
         · resized / cropped
       </figcaption>
     </figure>

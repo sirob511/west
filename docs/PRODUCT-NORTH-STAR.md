@@ -7,13 +7,15 @@ Owner direction, December 2, 2026. This supersedes the November 30 experience-pl
 
 ## Keep it compact and useful
 
-The homepage opens directly with the illustrated experiences: catch a Cubs game, watch practice, try for an autograph. No introductory headline competes with those choices. No full-screen promotional hero, generic slogans, or trip-building CTAs. Start with a small set of good pages. Use ordinary links, static illustrations, and native disclosures. Avoid map-directory interfaces and PDF promotions.
+The homepage opens directly with the illustrated experiences: catch a Cubs game, watch practice, try for an autograph. Experience titles lead; artwork is smaller and supports the choice. No introductory headline competes with those choices. No full-screen promotional hero, generic slogans, or trip-building CTAs. Start with a small set of good pages. Use ordinary links and static illustrations. Avoid map-directory interfaces and PDF promotions.
 
 Assume readers understand an image and a clear title. Discovery cards need no description beneath them. Remove decorative eyebrows, repeated introductions, self-description (“an illustrated guide”), slogans, and instructions that merely explain a link. Body text earns its place by adding a location, date, cost, restriction, or useful answer.
 
 A practice page starts with “Yes, you can watch Cubs practice,” followed by a street-labeled watercolor orientation map and the essentials. Secondary details have less visual weight. On game day, seats, shade, and arrival information belong on the first screen.
 
 Use the autograph page as a structural model: where (a map and specific places), when (a short useful answer), then worth knowing (secondary advice). A tab-looking control must switch content in place, with keyboard support and readable content when JavaScript is unavailable. Do not style a scrolling table of contents as tabs.
+
+Map hotspots select useful information beside the map (below it on phones), without scrolling or leaving the page. A separate, explicit guide link offers more information. Use a small local interaction, not a map engine. Useful answers and secondary advice stay visible under well-formatted headings; do not hide them in accordions. The mobile navigation menu may still collapse.
 
 ## Every page should lead with a useful answer
 
@@ -52,13 +54,13 @@ The early Search Console sample supports focusing on 2027 spring-training dates 
 
 Original independent branding only; no Cubs logos or mascots as site identity. Licensed documentary photographs may contain real signs and marks in context. Keep the independence disclosure clear.
 
-Booking links should follow useful advice. Use real providers and real partner URLs, label affiliate links when activated, and never invent rates, availability, reviews or partnerships. Date-sensitive claims need a season or review date. Distinguish official guidance, visitor reports, routing estimates and editorial recommendations.
+Booking links should follow useful advice. Use real providers and real partner URLs, label affiliate links when activated, and never invent rates, availability, reviews or partnerships. Keep dates that identify a news update, game, photograph or policy season. Remove routine “Checked” and “Reviewed” notes from visitor-facing advice; an access warning and the status link are sufficient. Distinguish official guidance, visitor reports, routing estimates and editorial recommendations.
 
 ## Links and visual truth
 
-External websites open in a new tab with `noopener noreferrer`; affiliate links also retain `sponsored`. Internal navigation stays in the current tab.
+External websites open in a new tab with `noopener noreferrer`; affiliate links also retain `sponsored`. Give them a consistent visible external-link cue and an accessible new-tab warning. Small citations may use a compact arrow. Do not add a confirmation dialog. Internal navigation stays in the current tab.
 
-Real photographs establish expectations about actual places, facilities and scenery. Generated still-life illustrations may support planning and editorial storytelling. Do not use fabricated vistas, invented facilities or generated hotel/stadium scenes as representations of real destinations. Maps and diagrams must reflect verified information and be labeled when schematic.
+Real photographs establish expectations about actual places, facilities and scenery. Faithful watercolor adaptations may use a credited real photograph as their reference; preserve the actual place and record the source and changes. Generated still-life illustrations may support planning and editorial storytelling. Do not use fabricated vistas, invented facilities or ungrounded generated hotel/stadium scenes as representations of real destinations. Maps and diagrams must reflect verified information and be labeled when schematic.
 
 Use a light baseball thread in the illustrations: a glove, a baseball, a plain cap, or a ball beside a dog's travel bowl. Keep it understated and free of team insignia. The guide should feel connected to a baseball vacation without turning every object into merchandise.
 

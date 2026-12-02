@@ -20,7 +20,7 @@ export default function SpringTrainingPage() {
         <Link id="autographs" href="/autographs"><strong>Try for an autograph</strong></Link>
         <Link href="/sloan-park"><strong>Seats &amp; shade</strong></Link>
       </div>
-      <section id="cactus-league" className="guide-details"><details><summary>Other Cactus League ballparks & driving estimates</summary><div className="league-grid">{parks.map(p => <article key={p.id}><span>{p.name === "Sloan Park" ? "Cubs home games" : driving[p.id] ? `About ${driving[p.id].minutes} min drive` : p.city}</span><h3>{p.name}</h3><p>{p.city} · {p.teams.join(", ")}</p></article>)}</div><p>Estimated driving times from Sloan Park without traffic. Allow extra time on game days. Check tickets with the home club.</p><SourceRefs ids={["statsapi-venues-2027", "osrm", "osm"]} /></details></section>
+      <section id="cactus-league" className="guide-answers"><h2>Other Cactus League ballparks & driving estimates</h2><div className="league-grid">{parks.map(p => <article key={p.id}><span>{p.name === "Sloan Park" ? "Cubs home games" : driving[p.id] ? `About ${driving[p.id].minutes} min drive` : p.city}</span><h3>{p.name}</h3><p>{p.city} · {p.teams.join(", ")}</p></article>)}</div><p>Estimated driving times from Sloan Park without traffic. Allow extra time on game days. Check tickets with the home club.</p><SourceRefs ids={["statsapi-venues-2027", "osrm", "osm"]} /></section>
       <SourceRefs ids={["mlb-2027-spring-release", "statsapi-2027"]} className="mt-6" />
     </div>
   );

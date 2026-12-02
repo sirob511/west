@@ -1,3 +1,4 @@
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { pageMetadata } from "@/lib/meta";
 import { Container } from "@/components/ui/Section";
 import { site } from "@/data/site";
@@ -37,9 +38,9 @@ export default function LegalPage() {
               sites, country, and device or browser type. Like any web host,
               Vercel processes standard request information, such as IP
               addresses, to deliver the site and keep it secure. See{" "}
-              <a rel="noopener noreferrer" target="_blank" href="https://vercel.com/docs/analytics/privacy-policy">
+              <ExternalLink href="https://vercel.com/docs/analytics/privacy-policy">
                 Vercel&rsquo;s Web Analytics privacy notes
-              </a>
+              </ExternalLink>
               .
             </p>
             <p>
@@ -108,15 +109,15 @@ export default function LegalPage() {
             <ul className="mt-4 list-disc space-y-2 pl-5">
               <li>
                 Map geometry and place coordinates: ©{" "}
-                <a rel="noopener noreferrer" target="_blank" href="https://www.openstreetmap.org/copyright">
+                <ExternalLink href="https://www.openstreetmap.org/copyright">
                   OpenStreetMap contributors
-                </a>
+                </ExternalLink>
                 , available under the Open Database License (ODbL). Our maps are
                 Produced Works made from that data.
               </li>
               <li>
                 Drive-time estimates were calculated with the{" "}
-                <a rel="noopener noreferrer" target="_blank" href="https://project-osrm.org/">OSRM</a> routing engine on
+                <ExternalLink href="https://project-osrm.org/">OSRM</ExternalLink> routing engine on
                 OpenStreetMap data.
               </li>
               <li>

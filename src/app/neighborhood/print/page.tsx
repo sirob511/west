@@ -216,8 +216,7 @@ export default function PrintableMap() {
           <p>
             Sources & updates: wrigleyvillewest.org/sources
             <br />
-            Route estimates: OpenStreetMap / Project OSRM · Reviewed November
-            30, 2026
+            Route estimates: OpenStreetMap / Project OSRM
           </p>
         </footer>
       </section>
