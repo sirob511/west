@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   devIndicators: false,
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/my-trip", destination: "/", permanent: true }];
+  },
   turbopack: {
     rules: {
       "*.css": {
