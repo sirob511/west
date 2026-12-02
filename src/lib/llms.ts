@@ -25,6 +25,7 @@ export function llmsSummary() {
     ...experiences.map(e => `- [${e.title}](${abs(e.href)}): ${e.description}`),
     ...nav.map((n) => `- [${n.label}](${abs(n.href)})`),
     `- [2027 Spring Training Schedule](${abs("/spring-training/2027")}): all ${games.length} games, Arizona times`,
+    `- [Away-game ballparks](${abs("/spring-training")}): nine Cactus League destinations, teams, locations and approximate drive times from Sloan Park without traffic`,
     `- [2027 spring training status and lockout updates](${abs(springStatus.path)}): checked ${springStatus.checkedLabel}`,
     `- [Do I need a rental car?](${abs("/do-you-need-a-car")}): airport rides, walkable hotels and parking budget`,
     `- [Spring training with a dog](${abs("/spring-training-with-a-dog")}): hotel policies, Sloan Park restrictions and walks`,

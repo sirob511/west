@@ -2,6 +2,7 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { pageMetadata } from "@/lib/meta";
 import { Container } from "@/components/ui/Section";
 import { sources, type Source } from "@/data/sources";
+import { awayBallparkDetails } from "@/data/away-ballparks";
 
 export const metadata = pageMetadata({
   title: "Sources",
@@ -88,6 +89,20 @@ export default function SourcesPage() {
                 Open Font License. DM Sans is hosted locally; the license is
                 included with the font files.
               </li>
+            </ul>
+          </section>
+          <section id="away-ballparks" className="mb-14 scroll-mt-28">
+            <h2 className="display text-3xl font-semibold">Away-game ballparks &amp; map</h2>
+            <p className="mt-4">The regional watercolor locator is an AI-assisted adaptation of <ExternalLink compact className="link" href="https://www.openstreetmap.org/copyright">OpenStreetMap geography, © OpenStreetMap contributors</ExternalLink>. Road shapes and the map crop follow the reference; terrain and textures are illustrative. Numbered ballpark positions use MLB venue coordinates. Drive times use OSRM routes without live traffic, rounded to the nearest five minutes; parking and entry time are excluded.</p>
+            <ul className="mt-5 space-y-5">
+              {Object.entries(awayBallparkDetails).map(([id, park]) => (
+                <li key={id}>
+                  <h3 className="text-lg font-semibold">{park.name}</h3>
+                  <ul className="mt-2 space-y-2">
+                    {park.sources.map((source) => <li key={source.url}><ExternalLink compact className="link" href={source.url}>{source.title}</ExternalLink>{" — "}{source.supports}</li>)}
+                  </ul>
+                </li>
+              ))}
             </ul>
           </section>
           {groups.map((g) => {

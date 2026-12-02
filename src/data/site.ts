@@ -45,7 +45,7 @@ export const menuGroups: { title: string; links: NavLink[] }[] = [
       { href: "/do-you-need-a-car", label: "Do I need a rental car?" },
       { href: "/spring-training-with-a-dog", label: "Visit with a dog" },
       { href: "/plan-your-visit", label: "Visitor essentials" },
-      { href: "/spring-training", label: "Cubs spring training" },
+      { href: "/spring-training", label: "Away-game ballparks" },
       { href: "/spring-training/2027/updates", label: "Spring training status" },
     ],
   },

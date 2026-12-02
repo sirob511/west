@@ -16,7 +16,8 @@
     "qa": "node scripts/qa.mjs",
     "qa:guide": "node scripts/qa-guide.mjs",
     "qa:maps": "node scripts/qa-maps.mjs",
-    "map:pdf": "node scripts/build-guide-map.mjs"
+    "map:pdf": "node scripts/build-guide-map.mjs",
+    "qa:away": "node scripts/qa-away-games.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

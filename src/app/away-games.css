@@ -1,0 +1,115 @@
+/* The regional map and every park answer stay visible together. */
+.away-opening { padding-bottom: 21px; }
+.away-opening > p { max-width: 820px; }
+.away-guide-links { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 17px; font-size: 1rem; }
+.away-guide-links a,.away-park-links a,.away-return a,.away-sources > a { text-decoration: underline; text-decoration-color: #9eae99; text-underline-offset: 5px; }
+.away-guide-links a:hover,.away-park a:hover,.away-return a:hover,.away-sources a:hover { color: var(--color-terracotta); text-decoration-color: currentColor; }
+.away-travel-note { border-block: 1px solid var(--guide-line); padding: 15px 0; margin-bottom: 28px; scroll-margin-top: 110px; }
+.away-travel-note p { max-width: 100ch; font-size: 1rem; line-height: 1.6; color: var(--color-ink-soft); }
+.away-travel-note strong { color: var(--color-ink); font-weight: 600; }
+.away-layout { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 28px 34px; align-items: start; }
+.away-map { position: sticky; top: 92px; margin: 0; min-width: 0; }
+.away-map-art { position: relative; width: 100%; aspect-ratio: 14 / 9; background: #f1e7cf; }
+.away-map-art > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.away-map-north { position: absolute; right: 2%; top: 3%; padding: 2px 5px; background: #faf8f0e8; color: var(--color-ink); font-size: .75rem; line-height: 1.4; font-weight: 700; }
+.away-pin,.away-static-pin,.away-origin { position: absolute; transform: translate(-50%,-50%); display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 2px solid #fffaf0; border-radius: 50%; background: #294c41; color: #fffaf0; font: 700 .875rem/1 var(--font-sans); box-shadow: 0 1px 4px #253f3540; }
+.away-pin { z-index: 3; }
+.away-pin:hover { background: #365e46; }
+.away-pin[aria-pressed="true"] { z-index: 4; background: var(--color-terracotta); box-shadow: 0 0 0 2px #faf8f0,0 0 0 4px var(--color-terracotta); }
+.away-pin:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 6px; }
+.away-origin { z-index: 2; background: var(--color-terracotta); pointer-events: none; }
+.away-static-pin { z-index: 3; }
+.away-city { position: absolute; transform: translate(-50%,-50%); color: #40513e; background: #faf8f0d9; padding: 1px 4px; font-size: .75rem; line-height: 1.35; font-weight: 600; pointer-events: none; }
+.away-city-phoenix { left: 53%; top: 70%; }
+.away-city-mesa { left: 90%; top: 90%; }
+.away-city-scottsdale { left: 83%; top: 29%; }
+.away-map > figcaption { padding-top: 13px; }
+.away-map-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; color: var(--color-ink-soft); font-size: .8125rem; line-height: 1.5; }
+.away-map-key > span:first-child { display: inline-flex; align-items: center; gap: 7px; }
+.away-map-key b { display: inline-grid; place-items: center; width: 23px; height: 23px; flex: none; border-radius: 50%; background: var(--color-terracotta); color: var(--color-paper); font-size: .75rem; }
+.away-map-selection { display: flex; align-items: flex-start; gap: 12px; border-block: 1px solid var(--guide-line); padding: 16px 0; margin-top: 15px; }
+.away-selection-number { display: grid; place-items: center; width: 29px; height: 29px; flex: none; margin-top: 2px; border-radius: 50%; color: #fffaf0; background: var(--color-terracotta); font-size: .875rem; font-weight: 700; }
+.away-map-selection p { min-width: 0; margin: 0; }
+.away-map-selection strong { display: block; font: 500 1.25rem/1.3 var(--font-display); }
+.away-map-selection p > span { display: block; margin-top: 5px; font-size: .9375rem; line-height: 1.5; color: var(--color-ink-soft); }
+.away-map-credit { margin-top: 10px; font-size: .75rem; line-height: 1.5; color: var(--color-ink-soft); }
+.away-map-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.away-parks { min-width: 0; }
+.away-park { position: relative; isolation: isolate; min-width: 0; padding: 23px 20px 25px; border-top: 1px solid var(--guide-line); border-left: 4px solid transparent; scroll-margin-top: 110px; }
+.away-park:last-child { border-bottom: 1px solid var(--guide-line); }
+.away-park:hover { background: #f0f1e8; }
+.away-park[data-active="true"] { border-left-color: var(--color-terracotta); background: #e9eee1; }
+.away-park-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.away-park h2 { display: flex; align-items: flex-start; gap: 10px; min-width: 0; margin: 0; font: 450 clamp(1.5rem,1.8vw,1.625rem)/1.25 var(--font-display); letter-spacing: -.02em; text-wrap: pretty; }
+.away-park h2 a { font: inherit; color: inherit; min-width: 0; text-decoration: underline; text-decoration-color: #a9b5a4; text-decoration-thickness: 1px; text-underline-offset: 5px; overflow-wrap: break-word; }
+.away-park h2 .external-link-cue { font-size: .55em; }
+.away-park-number { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; margin-top: 3px; border-radius: 50%; background: #294c41; color: #fffaf0; font: 700 .8125rem/1 var(--font-sans); letter-spacing: 0; }
+.away-park[data-active="true"] .away-park-number { background: var(--color-terracotta); }
+.away-drive { flex: none; min-width: 80px; margin: 0; text-align: right; }
+.away-drive > strong { display: block; font: 500 2rem/1.1 var(--font-display); letter-spacing: -.025em; color: var(--color-ink); white-space: nowrap; }
+.away-drive > strong > span { font: 500 .9375rem/1 var(--font-sans); letter-spacing: 0; }
+.away-drive > span { display: block; margin-top: 5px; color: var(--color-ink-soft); font-size: .75rem; line-height: 1.4; white-space: nowrap; }
+.away-teams { margin-top: 13px; font-size: 1rem; line-height: 1.5; font-weight: 600; }
+.away-location { margin-top: 5px; font-size: .9375rem; line-height: 1.5; color: var(--color-ink-soft); }
+.away-quick-fact { margin-top: 15px; font-size: 1rem; line-height: 1.65; color: var(--color-ink-soft); }
+.away-address { margin-top: 10px; font-size: .875rem; line-height: 1.55; color: var(--color-ink-soft); }
+.away-park-links { display: flex; flex-wrap: wrap; gap: 8px 23px; margin-top: 15px; font-size: .9375rem; line-height: 1.6; }
+.away-card-select { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.away-card-select:focus-visible { outline: 3px solid var(--color-terracotta); outline-offset: -3px; }
+.away-park a { position: relative; z-index: 2; }
+.away-return { grid-column: 2; margin: 0; padding-left: 24px; color: var(--color-ink-soft); font-size: 1rem; }
+.away-sources { margin: 30px 0 42px; border-top: 1px solid var(--guide-line); padding-top: 16px; color: var(--color-ink-soft); font-size: .8125rem; line-height: 1.6; }
+.away-sources > a { display: inline-block; margin-top: 6px; }
+@media (max-width: 1100px) {
+  .away-layout { gap: 25px 24px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .away-park { padding-inline: 15px; }
+  .away-park-heading { gap: 12px; }
+}
+@media (max-width: 900px) {
+  .away-layout { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .away-map { position: static; }
+  .away-map-art { max-width: 100%; }
+  .away-map-selection { max-width: 100%; }
+  .away-park { padding: 25px 20px; }
+  .away-return { grid-column: 1; padding-left: 24px; }
+}
+@media (max-width: 600px) {
+  .away-opening { padding-bottom: 20px; }
+  .away-guide-links { gap: 9px 20px; }
+  .away-travel-note { margin-bottom: 22px; }
+  .away-layout { gap: 24px; }
+  .away-pin,.away-static-pin { width: 26px; height: 26px; font-size: .75rem; }
+  .away-origin { width: 24px; height: 24px; font-size: .6875rem; }
+  .away-pin[aria-pressed="true"] { box-shadow: 0 0 0 1px #faf8f0,0 0 0 3px var(--color-terracotta); }
+  .away-city { font-size: .75rem; padding: 0 3px; }
+  .away-map-north { font-size: .625rem; padding: 1px 4px; }
+  .away-map-key { font-size: .75rem; gap: 7px 13px; }
+  .away-map-selection { padding-block: 13px; margin-top: 12px; }
+  .away-map-selection strong { font-size: 1.2rem; }
+  .away-map-selection p > span { font-size: .875rem; }
+  .away-park { padding: 22px 13px; }
+  .away-park-heading { gap: 12px; }
+  .away-park h2 { font-size: 1.5rem; }
+  .away-park h2 a { overflow-wrap: anywhere; }
+  .away-park-number { width: 24px; height: 24px; margin-top: 3px; }
+  .away-drive { min-width: 73px; }
+  .away-park-links { gap: 10px 20px; }
+  .away-return { padding-left: 17px; }
+}
+@media (max-width: 420px) {
+  .away-park-heading { flex-wrap: wrap; gap: 12px; }
+  .away-park h2 { width: 100%; }
+  .away-drive { display: flex; align-items: baseline; gap: 8px; width: calc(100% - 34px); margin-left: 34px; text-align: left; }
+  .away-drive > span { margin: 0; }
+  .away-teams { margin-top: 12px; }
+  .away-pin,.away-static-pin { width: 24px; height: 24px; font-size: .6875rem; }
+  .away-origin { width: 16px; height: 16px; border-width: 1px; font-size: .625rem; }
+  .away-pin[aria-pressed="true"] { box-shadow: 0 0 0 1px #faf8f0,0 0 0 2px var(--color-terracotta); }
+  .away-map-key { align-items: flex-start; flex-direction: column; gap: 5px; }
+}
+@media print {
+  .away-layout { display: block; }
+  .away-map { position: static; max-width: 600px; margin-bottom: 24px; }
+  .away-park { break-inside: avoid; }
+  .away-card-select { display: none; }
+}

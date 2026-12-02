@@ -26,6 +26,7 @@ export function SiteFooter() {
             <div>
               <h2>Your visit</h2>
               <Link href="/spring-training/2027">2027 game dates</Link>
+              <Link href="/spring-training">Away-game ballparks</Link>
               <Link href="/spring-training/2027/updates">Spring training status</Link>
               <Link href="/where-to-stay">Hotels near Sloan Park</Link>
               <Link href="/do-you-need-a-car">Do I need a rental car?</Link>

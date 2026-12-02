@@ -33,6 +33,8 @@ Every screen size has the same clearly labeled **Menu**, with direct links to ev
 
 Keep dedicated URLs for practice, autographs, game day, gear, hotels and dining. Search visitors should land directly on an answer-first guide; they must not return home or make an activity selection to read it. The home selection and explicit full-guide links are complementary. Keep the 2027 schedule and dated status updates directly accessible. Supporting pages, history, sources and legal information stay secondary.
 
+`/spring-training` is the **Away-game ballparks** guide. Its purpose is to help a Sloan Park visitor follow the Cubs to other Cactus League stadiums: all nine away destinations, their teams and locations, and prominent approximate drive times from Sloan Park, shortest drive first. Pair a geographically grounded illustrated regional map with concise park facts and directions. Explain traffic and parking exclusions beside the estimates. Keep the Cubs schedule one clear link away instead of repeating the schedule and practice introductions here.
+
 ## Every page should lead with a useful answer
 
 Lead with a clear, useful recommendation for the intended visitor. Explain the conditions beside it. Put the practical next step immediately after the answer. Background, edge cases and sources should support that decision, not hide it. The reader should not need five minutes to discover what we recommend.

@@ -1,27 +1,53 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
-import { LaborNotice } from "@/components/schedule/Notices";
 import { SourceRefs } from "@/components/ui/Sources";
+import { AwayBallparks } from "@/components/guide/AwayBallparks";
+import { awayBallparkDetails } from "@/data/away-ballparks";
 import { cactusParks, driving } from "@/lib/places";
+
 export const metadata = pageMetadata({
-  title: "Cubs Spring Training in Mesa: Dates, Practice & Ballparks",
-  description: "Cubs spring training at Sloan Park: 2027 games begin February 19, with the first home game February 20. Find the schedule, practice guide and latest lockout updates.",
+  title: "Away-Game Ballparks & Drive Times from Sloan Park",
+  description: "Follow the Cubs around the Cactus League: nine away-game ballparks, their teams, an illustrated Valley map and estimated driving times from Sloan Park in Mesa.",
   path: "/spring-training",
 });
+
 export default function SpringTrainingPage() {
-  const parks = [...cactusParks].sort((a,b) => (driving[a.id]?.minutes ?? 0) - (driving[b.id]?.minutes ?? 0));
+  const parks = cactusParks
+    .filter((park) => park.id !== "venue-4629")
+    .map((park) => {
+      const details = awayBallparkDetails[park.id];
+      return {
+        id: park.id,
+        name: details.name,
+        city: park.city,
+        teams: park.teams,
+        address: details.address,
+        officialUrl: details.officialUrl,
+        quickFact: details.quickFact,
+        minutes: driving[park.id].minutes,
+        miles: driving[park.id].miles,
+      };
+    })
+    .sort((a, b) => a.minutes - b.minutes);
+
   return (
-    <div className="guide-wrap field-guide">
-      <header className="guide-opening"><h1>Cubs spring training</h1><p>Home games at Sloan Park in Mesa, Arizona. Practice fields just west of the ballpark.</p></header>
-      <section className="spring-start"><h2>When does spring training start in 2027?</h2><p>Games are scheduled to begin <strong>Friday, February 19</strong>. The Cubs open at the Athletics, then play their <strong>first home game on February 20 against the Reds</strong>.</p><Link href="/spring-training/2027" className="text-link">The complete 2027 Cubs schedule</Link></section>
-      <LaborNotice className="mt-6" />
-      <div className="guide-reading-list">
-        <Link id="practices" href="/watch-practice"><strong>Watch practice</strong></Link>
-        <Link id="autographs" href="/autographs"><strong>Try for an autograph</strong></Link>
-        <Link href="/sloan-park"><strong>Sloan Park</strong></Link>
+    <div className="guide-wrap away-guide">
+      <header className="guide-opening away-opening">
+        <h1>Away games from Sloan Park</h1>
+        <p>Nine other Cactus League ballparks, about {parks[0].minutes}–{parks[parks.length - 1].minutes} minutes from Sloan Park. Hohokam and Scottsdale are the shortest drives.</p>
+        <nav className="away-guide-links" aria-label="Away-game planning">
+          <Link href="/spring-training/2027">2027 Cubs schedule</Link>
+          <Link href="/do-you-need-a-car">Do I need a rental car?</Link>
+        </nav>
+      </header>
+      <div id="cactus-league" className="away-travel-note">
+        <p><strong>Every drive starts at Sloan Park.</strong> Times and miles are approximate, without traffic. Allow extra time for rush hour, game-day traffic, parking and the walk to your gate.</p>
       </div>
-      <section id="cactus-league" className="guide-answers"><h2>Other Cactus League ballparks & driving estimates</h2><div className="league-grid">{parks.map(p => <article key={p.id}><span>{p.name === "Sloan Park" ? "Cubs home games" : driving[p.id] ? `About ${driving[p.id].minutes} min drive` : p.city}</span><h3>{p.name}</h3><p>{p.city} · {p.teams.join(", ")}</p></article>)}</div><p>Estimated driving times from Sloan Park without traffic. Allow extra time on game days. Check tickets with the home club.</p><SourceRefs ids={["statsapi-venues-2027", "osrm", "osm"]} /></section>
-      <SourceRefs ids={["mlb-2027-spring-release", "statsapi-2027"]} className="mt-6" />
+      <AwayBallparks parks={parks} />
+      <div className="away-sources">
+        <SourceRefs ids={["statsapi-venues-2027", "osrm", "osm"]} />
+        <Link href="/sources#away-ballparks">Ballpark facts & map credits</Link>
+      </div>
     </div>
   );
 }
