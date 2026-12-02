@@ -1,17 +1,18 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { mobileNav, nav } from "@/data/site";
-export function HeaderLinks({ mobile = false }: { mobile?: boolean }) {
-  const links = mobile ? mobileNav : nav;
+import { menuAboutLinks, menuGroups, menuShortcuts, nav, type NavLink } from "@/data/site";
+
+export function HeaderLinks({ menu = false }: { menu?: boolean }) {
   const pathname = usePathname();
-  return (
-    <ul>
+
+  const renderLinks = (links: NavLink[], className?: string) => (
+    <ul className={className}>
       {links.map(({ href, label }) => (
         <li key={href}>
           <Link
             href={href}
-            prefetch={mobile ? false : undefined}
+            prefetch={menu ? false : undefined}
             aria-current={pathname === href ? "page" : undefined}
           >
             {label}
@@ -19,5 +20,22 @@ export function HeaderLinks({ mobile = false }: { mobile?: boolean }) {
         </li>
       ))}
     </ul>
+  );
+
+  if (!menu) return renderLinks(nav);
+
+  return (
+    <>
+      {renderLinks(menuShortcuts, "menu-shortcuts")}
+      <div className="menu-groups">
+        {menuGroups.map(({ title, links }) => (
+          <section key={title}>
+            <h2>{title}</h2>
+            {renderLinks(links)}
+          </section>
+        ))}
+      </div>
+      {renderLinks(menuAboutLinks, "menu-about")}
+    </>
   );
 }

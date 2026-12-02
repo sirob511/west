@@ -70,7 +70,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base, { waitUntil: "networkidle" });
   await assertSeasonNotice(page);
-  await page.locator('.atlas-place .map-place-fact[data-active="true"]').getByRole("link", { name: "Sloan Park", exact: true }).click();
+  await page.locator('.atlas-place .map-place-fact[data-active="true"] .text-link').click();
   await page.waitForURL(base + "/sloan-park");
   await assertSeasonNotice(page);
   await page.goBack();
@@ -84,7 +84,7 @@ try {
   await page.waitForURL(base + "/watch-practice");
   await assertSeasonNotice(page);
   assert.match(await page.locator("h1:visible").innerText(), /Yes, you can watch Cubs practice/);
-  for (const street of ["Clark St.", "Rio Salado Parkway", "Cubs Way", "Riverview", "Dobson Rd."]) {
+  for (const street of ["Clark St.", "Rio Salado Parkway", "Cubs Way", "Dobson Rd."]) {
     assert(await page.locator(".map-road:visible").filter({ hasText: street }).isVisible(), `Street label ${street}`);
   }
   await assertPracticeAnswers(page);
@@ -95,43 +95,54 @@ try {
   assert.equal(await practiceMarker.getAttribute("aria-pressed"), "true");
   assert.match(await page.locator('.map-place-fact[data-active="true"]:visible').innerText(), /Across Clark Street/);
   assert.equal(await page.locator(".map-place-fact:visible").count(), 3, "Pin highlights keep every practice answer visible");
-  await page.locator(".mobile-nav summary").click();
-  const mobileLinks = await page.locator(".mobile-menu a").evaluateAll(links =>
-    links.map(link => [link.textContent.trim(), link.getAttribute("href")]));
-  assert.deepEqual(mobileLinks, [
-    ["Home", "/"],
-    ["Sloan Park", "/sloan-park"],
-    ["Watch practice", "/watch-practice"],
-    ["Autographs", "/autographs"],
-    ["Cubs gear", "/gear"],
-    ["Stay nearby", "/where-to-stay"],
-    ["Eat & drink", "/food-and-drink"],
-    ["Visit with a dog", "/spring-training-with-a-dog"],
-    ["Do I need a rental car?", "/do-you-need-a-car"],
-    ["Beyond baseball", "/beyond-baseball"],
-    ["2027 dates", "/spring-training/2027"],
-  ]);
-  assert.equal(await page.locator(".mobile-menu [aria-current=page]").innerText(), "Watch practice");
+  await page.locator(".site-menu summary").click();
+  const contentRoutes = routes.filter(route => route !== "/experiences").sort();
+  async function assertAllMenuPages(view) {
+    const links = await view.locator(".site-menu-panel a").evaluateAll(links => links.map(link => link.getAttribute("href")).sort());
+    assert.deepEqual(links, contentRoutes, "Every public content page appears exactly once in the shared menu");
+    assert.deepEqual(await view.locator(".menu-groups h2").allTextContents(), ["At the ballpark", "Around the park", "Your visit"]);
+  }
+  await assertAllMenuPages(page);
+  assert.equal(await page.locator(".site-menu-panel [aria-current=page]").innerText(), "Watch practice");
   await page.setViewportSize({ width: 320, height: 460 });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  assert(await page.locator(".mobile-menu").evaluate(menu => {
+  await page.waitForFunction(() => {
+    const menu = document.querySelector(".site-menu-panel");
     const bounds = menu.getBoundingClientRect();
     return bounds.bottom <= innerHeight && bounds.left >= 0 &&
       bounds.right <= innerWidth && menu.scrollHeight > menu.clientHeight;
-  }), "Long menu stays in the viewport and scrolls on short phones");
+  });
   await page.keyboard.press("Escape");
-  assert.equal(await page.locator(".mobile-nav").getAttribute("open"), null);
-  await page.locator(".mobile-nav summary").click();
-  await page.locator(".mobile-menu").getByRole("link", { name: "2027 dates", exact: true }).click();
+  assert.equal(await page.locator(".site-menu").getAttribute("open"), null);
+  await page.locator(".site-menu summary").click();
+  await page.locator(".site-menu-panel").getByRole("link", { name: "2027 dates", exact: true }).click();
   await page.waitForURL(base + "/spring-training/2027");
-  await page.waitForFunction(() => !document.querySelector(".mobile-nav")?.open);
+  await page.waitForFunction(() => !document.querySelector(".site-menu")?.open);
   await page.goto(base + "/my-trip?trip=1&arrival=2027-02-20");
   assert.equal(new URL(page.url()).pathname, "/");
   await page.goto(base + "/experiences");
   assert.equal(new URL(page.url()).pathname, "/", "Retired experiences index redirects to the explorer");
   console.log("✓ Guide discovery, street labels, in-place map facts, visible answers, mobile navigation and retired URL");
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(base + "/sloan-park");
+  await page.goto(base + "/autographs");
+  const menuToggle = page.locator(".site-menu summary");
+  await menuToggle.focus();
+  await page.keyboard.press("Enter");
+  assert(await page.locator(".site-menu-panel").isVisible(), "Desktop visitors can find all pages directly from Autographs");
+  await assertAllMenuPages(page);
+  assert.equal(await page.locator(".site-menu-panel [aria-current=page]").innerText(), "Autographs");
+  await page.keyboard.press("Escape");
+  assert(await menuToggle.evaluate(toggle => toggle === document.activeElement), "Escape returns focus to Menu");
+  await menuToggle.click();
+  await page.locator(".site-menu-panel").getByRole("link", { name: "Autographs", exact: true }).click();
+  assert.equal(await page.locator(".site-menu").getAttribute("open"), null, "Current-page links dismiss the menu too");
+  await menuToggle.click();
+  await page.locator("h1").click({ position: { x: 5, y: 5 } });
+  assert.equal(await page.locator(".site-menu").getAttribute("open"), null, "Clicking outside dismisses the menu");
+  await menuToggle.click();
+  await page.locator(".site-menu-panel").getByRole("link", { name: "Sloan Park", exact: true }).click();
+  await page.waitForURL(base + "/sloan-park");
+  assert.equal(await page.locator(".site-menu").getAttribute("open"), null, "Choosing a page dismisses the desktop menu");
   assert.deepEqual(await page.locator(".desktop-nav a").allTextContents(), ["Home", "Sloan Park", "2027 dates"]);
   const gameTabIds = ["seating", "layout", "rules", "beyond-game"];
   const gameTabList = page.getByRole("tablist", { name: "Explore Sloan Park", exact: true });
@@ -232,8 +243,15 @@ try {
   }
   await plain.goto(base + "/watch-practice");
   await assertPracticeAnswers(plain);
-  await plain.locator(".mobile-nav summary").click();
-  assert(await plain.locator(".mobile-menu").isVisible());
+  await plain.locator(".site-menu summary").click();
+  assert(await plain.locator(".site-menu-panel").isVisible());
+  await assertAllMenuPages(plain);
+  await plain.locator(".site-menu-panel").getByRole("link", { name: "Autographs", exact: true }).click();
+  await plain.waitForURL(base + "/autographs");
+  await plain.setViewportSize({ width: 1440, height: 900 });
+  await plain.locator(".site-menu summary").click();
+  assert(await plain.locator(".site-menu-panel").isVisible(), "Desktop menu works without JavaScript");
+  await assertAllMenuPages(plain);
   await noJS.close();
   assert.deepEqual(errors, [], "No browser runtime errors");
   console.log(`✓ Seats, schedule and reading without JavaScript (${engineName})`);

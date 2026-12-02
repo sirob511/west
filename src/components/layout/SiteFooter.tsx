@@ -20,6 +20,7 @@ export function SiteFooter() {
               <Link href="/autographs">Autographs</Link>
               <Link href="/gear">Cubs gear</Link>
               <Link href="/food-and-drink">Food & drink</Link>
+              <Link href="/beyond-baseball">Beyond baseball</Link>
               <Link href="/neighborhood">Wrigleyville West map</Link>
             </div>
             <div>

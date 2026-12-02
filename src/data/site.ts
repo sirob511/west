@@ -22,13 +22,40 @@ export const nav = [
   scheduleLink,
 ];
 
-export const mobileNav = [
-  homeLink,
-  ...experiences.slice(0, 6).map(({ href, title }) => ({ href, label: title })),
-  { href: "/spring-training-with-a-dog", label: "Visit with a dog" },
-  { href: "/do-you-need-a-car", label: "Do I need a rental car?" },
-  { href: "/beyond-baseball", label: "Beyond baseball" },
-  scheduleLink,
+export type NavLink = { href: string; label: string };
+
+export const menuShortcuts: NavLink[] = [homeLink, scheduleLink];
+
+export const menuGroups: { title: string; links: NavLink[] }[] = [
+  {
+    title: "At the ballpark",
+    links: experiences.slice(0, 4).map(({ href, title }) => ({ href, label: title })),
+  },
+  {
+    title: "Around the park",
+    links: [
+      ...experiences.slice(4, 6).map(({ href, title }) => ({ href, label: title })),
+      { href: "/beyond-baseball", label: "Beyond baseball" },
+      { href: "/neighborhood", label: "Wrigleyville West map" },
+    ],
+  },
+  {
+    title: "Your visit",
+    links: [
+      { href: "/do-you-need-a-car", label: "Do I need a rental car?" },
+      { href: "/spring-training-with-a-dog", label: "Visit with a dog" },
+      { href: "/plan-your-visit", label: "Visitor essentials" },
+      { href: "/spring-training", label: "Cubs spring training" },
+      { href: "/spring-training/2027/updates", label: "Spring training status" },
+    ],
+  },
+];
+
+export const menuAboutLinks: NavLink[] = [
+  { href: "/history", label: "History" },
+  { href: "/about", label: "About & independence" },
+  { href: "/sources", label: "Sources & credits" },
+  { href: "/legal", label: "Privacy & legal" },
 ];
 
 export const formatChecked = (iso: string) =>
