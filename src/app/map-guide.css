@@ -53,3 +53,23 @@
   .map-guide-layout,.map-place-facts { display: block; }
   .map-place-fact { border-left: 0; padding-left: 0; margin-bottom: 1rem; }
 }
+
+/* Field and lot names from the club's complex plan, aligned to the OSM map. */
+.map-field-name,.map-site-note { position: absolute; transform: translate(-50%,-50%); padding: 2px 4px; background: #faf8f0e6; color: #394d37; font-size: .6875rem; line-height: 1.25; white-space: nowrap; pointer-events: none; }
+.map-field-one { left: 36%; top: 60%; }
+.map-field-two { left: 34.4%; top: 26%; }
+.map-field-three { left: 21%; top: 68%; }
+.map-field-four { left: 12.7%; top: 75%; }
+.map-field-five { left: 10%; top: 48%; }
+.map-field-six { left: 17.4%; top: 36%; }
+.map-site-staff { left: 27%; top: 71%; color: #7b4534; }
+.map-site-red { left: 35.5%; top: 77%; color: #8b3e30; }
+.map-site-blue { left: 47.6%; top: 83%; color: #285e88; }
+.map-site-brown { left: 48%; top: 31%; color: #745431; }
+/* Contextual detail: keep the home overview legible when exploring other activities. */
+.atlas-place .map-field-name,.atlas-place .map-site-note { display: none; }
+.atlas-place:is([data-activity="practice"],[data-activity="autographs"]) :is(.map-field-name,.map-site-staff,.map-site-red) { display: block; }
+@media (max-width: 760px) {
+  .map-field-name,.map-site-note { font-size: .5625rem; padding: 1px 2px; }
+  .map-site-staff { top: 78%; }
+}

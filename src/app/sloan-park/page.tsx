@@ -1,156 +1,114 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
 import { GameDayTabs } from "@/components/ballpark/GameDayTabs";
-import { SeatFinder } from "@/components/ballpark/SeatFinder";
-import { HomeOpener } from "@/components/guide/HomeOpener";
-import { ExperienceCards } from "@/components/guide/ExperienceCards";
+import { SloanParkPlan } from "@/components/ballpark/SloanParkPlan";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { SourceRefs } from "@/components/ui/Sources";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { gates, policies, POLICY_SEASON, seatingAreas } from "@/data/sloan-park";
+import { POLICY_SEASON } from "@/data/sloan-park";
 
 export const metadata = pageMetadata({
-  title: "Sloan Park: Seats, Shade, Gates & Bag Rules",
-  description:
-    "Sloan Park seating and shade, gate locations, bag rules, and what to bring to a Cubs spring training game in Mesa.",
+  title: "Sloan Park: Map, Seats, Shade & Visitor Guide",
+  description: "Find your seats, entrance and useful facilities on an illustrated Sloan Park map. Practical advice on shade, parking and what to bring to Cubs spring training.",
   path: "/sloan-park",
 });
 
 export default function SloanParkPage() {
   return (
-    <div className="game-guide">
+    <div className="game-guide park-guide">
       <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "StadiumOrArena",
-        name: "Sloan Park",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "2330 W. Rio Salado Pkwy.",
-          addressLocality: "Mesa",
-          addressRegion: "AZ",
-          postalCode: "85201",
-          addressCountry: "US",
-        },
+        "@context": "https://schema.org", "@type": "StadiumOrArena", name: "Sloan Park",
+        address: { "@type": "PostalAddress", streetAddress: "2330 W. Rio Salado Pkwy.", addressLocality: "Mesa", addressRegion: "AZ", postalCode: "85201", addressCountry: "US" },
         geo: { "@type": "GeoCoordinates", latitude: 33.43139, longitude: -111.88164 },
       }} />
       <header className="guide-wrap guide-opening compact-game-header">
-        <h1>Game day at Sloan Park</h1>
-        <BookingLink id="tickets" className="text-link">Official tickets</BookingLink>
+        <h1>Sloan Park</h1>
+        <nav className="park-header-links" aria-label="Sloan Park tickets and dates">
+          <BookingLink id="tickets" className="text-link">Official tickets</BookingLink>
+          <Link href="/spring-training/2027">2027 dates</Link>
+        </nav>
       </header>
       <div className="guide-wrap">
-        <HomeOpener />
         <GameDayTabs tabs={[
           {
-            id: "seating",
-            label: "Seats & shade",
+            id: "seating", label: "Seats & shade", detail: "Sections, lawn & rooftop",
             content: <>
-              <SeatFinder />
-              <section className="more-seats" aria-label="Other seating options">
-                  {[2, 4, 5].map((index) => (
-                    <div key={seatingAreas[index].name}>
-                      <h3>{seatingAreas[index].name}</h3>
-                      <p>{seatingAreas[index].feel}</p>
-                      <p>{seatingAreas[index].shade}</p>
-                    </div>
-                  ))}
-              </section>
-            </>,
-          },
-          {
-            id: "rules",
-            label: "What to bring",
-            content: <>
-              <div className="game-panel-grid guide-answers">
-                <article className="guide-answer">
-                  <h3>Tickets & payment</h3>
-                  <p>Load mobile tickets in the MLB Ballpark app. Bring a card or mobile wallet; the park is cashless. No re-entry.</p>
-                </article>
-                <article className="guide-answer">
-                  <h3>Bags: 16 × 16 × 8 inches or smaller</h3>
-                  <p>Clear bags aren’t required. Medical and diaper bags are exempt from the size limit. No hard coolers. Bags are inspected; there is no bag check.</p>
-                </article>
-                <article className="guide-answer">
-                  <h3>Water & food</h3>
-                  <p>Factory-sealed plastic water bottles, empty refillable bottles and a personal amount of food are allowed. No glass, cans or alcohol. Refill stations are by the restrooms.</p>
-                </article>
-                <article className="guide-answer">
-                  <h3>Sun protection</h3>
-                  <p>Bring a hat, sunglasses and lotion sunscreen. Aerosols are not allowed.</p>
-                </article>
-                <article className="guide-answer">
-                  <h3>Lawn blankets & strollers</h3>
-                  <p>Blankets and towels are allowed; chairs are not. Strollers must collapse under a seat or lie flat on the grass.</p>
-                </article>
-                <article className="guide-answer">
-                  <h3>Umbrellas</h3>
-                  <p>Small collapsible umbrellas are allowed: no metal tips, and no longer than 10 inches when folded.</p>
-                </article>
+              <header className="park-answer">
+                <h2>Start with Infield Reserved for shade.</h2>
+                <p>Choose Infield Box to be close to the action, or the lawn for a blanket on the grass. Shade changes with your seat, date and start time.</p>
+              </header>
+              <SloanParkPlan view="seating" />
+              <div className="park-support">
+                <p><strong>Farther down the lines:</strong> Outfield Reserved offers fixed seats; many gain shade later in the game. Group party decks are booked through the club.</p>
+                <ExternalLink className="text-link" href="https://map.3ddigitalvenue.com/chicago-cubs-sloanpark">Check your section on the official seat map</ExternalLink>
               </div>
-              <p className="fine-print">{POLICY_SEASON} policies · <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide">Current official rules</ExternalLink></p>
             </>,
           },
           {
-            id: "layout",
-            label: "Arriving",
+            id: "layout", label: "Arriving", detail: "Gates, parking & rides",
             content: <>
-              <dl className="game-arrival-facts" id="at-a-glance">
-                <div><dt>Address</dt><dd>2330 W. Rio Salado Pkwy.</dd></div>
-                <div><dt>Gates</dt><dd>Open 90 minutes before first pitch</dd></div>
-                <div><dt>Entry & payment</dt><dd>Mobile tickets · Cashless</dd></div>
+              <header className="park-answer">
+                <h2>Be at the gate 90 minutes before first pitch.</h2>
+                <p>That’s when gates open. It gives you time to find your seat, get food or claim a spot on the lawn.</p>
+              </header>
+              <dl className="park-essentials" id="at-a-glance">
+                <div><dt>Driving</dt><dd>$12–$20 parking <small>per car · {POLICY_SEASON} rates</small></dd></div>
+                <div><dt>Staying next door</dt><dd>About a 5-minute walk <small>Courtyard or Sheraton</small></dd></div>
               </dl>
-              <div className="gate-grid">
-                {gates.map((gate) => (
-                  <article className="gate-card" key={gate.name}>
-                    <span>{gate.side} side</span>
-                    <h3>{gate.name}</h3>
-                    <p>{gate.note}</p>
-                  </article>
-                ))}
+              <SloanParkPlan view="layout" />
+              <div className="park-support">
+                <p><strong>2330 W. Rio Salado Parkway, Mesa.</strong> Parking lots open four hours before the game. Pay by card or mobile wallet. Accessible parking is in the Blue and Yellow Lots, with golf-cart shuttles to the gates.</p>
+                <nav className="park-links" aria-label="Arrival information">
+                  <ExternalLink href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona">Directions</ExternalLink>
+                  <ExternalLink href="https://www.mlb.com/cubs/sloan-park/transportation">Parking & shuttle map</ExternalLink>
+                  <Link href="/do-you-need-a-car">Do I need a rental car?</Link>
+                </nav>
               </div>
-              <article className="guide-answer">
-                <h3>Parking</h3>
-                <div>{policies.filter((policy) => policy.topic === "Parking").map((policy) => <div key={policy.topic}><p>{policy.tip}</p><p>{policy.rule}</p></div>)}</div>
-              </article>
-              <nav className="related-reading" aria-label="Arrival information">
-                <ExternalLink href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona">Directions</ExternalLink>
-                <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
-                <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">Accessibility</ExternalLink>
-              </nav>
-              <p className="fine-print">Gate, parking and shuttle guidance: {POLICY_SEASON} season.</p>
-              <SourceRefs ids={["cubs-guide-2026", "cubs-transportation-2026", "bcb-2026-visitor"]} />
             </>,
           },
           {
-            id: "beyond-game",
-            label: "Before & after",
+            id: "rules", label: "What to bring", detail: "Bags, water & tickets",
             content: <>
-              <div className="game-before-after">
-                <ExperienceCards ids={["practice", "autographs", "food"]} />
+              <header className="park-answer">
+                <h2>A small bag, water and sun protection.</h2>
+                <p>Load your mobile ticket before leaving. Bring a card or mobile wallet: the park is cashless, and there’s no re-entry.</p>
+              </header>
+              <ul className="park-packing">
+                <li><strong>Bag: up to 16 × 16 × 8 inches.</strong> Clear bags aren’t required. Medical and diaper bags are exempt; no hard coolers or bag storage.</li>
+                <li><strong>Water and a personal amount of food are allowed.</strong> Bring sealed plastic water bottles or an empty refillable bottle. No glass, cans or alcohol.</li>
+                <li><strong>Hat, sunglasses and lotion sunscreen.</strong> No aerosols. For the lawn, bring a blanket, not a chair.</li>
+              </ul>
+              <SloanParkPlan view="rules" />
+              <div className="park-support">
+                <p><strong>Water and restrooms:</strong> Drinking fountains are outside restrooms; bottle-filling stations are available around the park.</p>
+                <p><strong>Strollers and umbrellas:</strong> Strollers must fold under a seat or lie flat on the grass. Small collapsible umbrellas are allowed, up to 10 inches folded and without metal tips.</p>
               </div>
-              <p className="related-reading"><Link href="/beyond-baseball">Riverview Park</Link></p>
-              <article className="guide-answer">
-                <h3>Where is the replica marquee?</h3>
-                <p>Inside First Base Gate. Stop for a photo after entering the ballpark. <ExternalLink href="https://www.abc15.com/news/news-photo-gallery/take-a-tour-of-sloan-park-the-spring-training-home-of-the-chicago-cubs">Ballpark photo tour</ExternalLink></p>
-              </article>
             </>,
           },
           {
-            id: "faq",
-            label: "Quick answers",
-            content: <div className="guide-answers">
-              {[
-                ["Is the lawn a good choice for families?", "Bring a blanket and arrive early for a spot. Expect full sun; chairs are not permitted."],
-                ["Can I leave and come back?", "No re-entry. Bring what you need before entering."],
-                ["What about accessibility?", "Contact the club before booking for specific seating or mobility needs. Fan Services is just inside First Base Gate."],
-                ["Can I visit the practice fields?", "Yes. The public practice fields are west of Sloan Park. Use the club’s daily workout schedule to time your visit."],
-              ].map(([question, answer]) => (
-                <article className="guide-answer" key={question}><h3>{question}</h3><p>{answer}</p></article>
-              ))}
-              <SourceRefs ids={["cubs-guide-2026"]} />
-            </div>,
+            id: "beyond-game", label: "Before & after", detail: "Practice, shopping & a meal",
+            content: <>
+              <header className="park-answer">
+                <h2>Practice before the game. A meal afterward.</h2>
+                <p>The practice fields are west of the park; Courtyard and Sheraton are just east. Leave your shop visit until you’re inside the ballpark.</p>
+              </header>
+              <SloanParkPlan view="beyond-game" />
+              <div className="park-support">
+                <p><strong>Trying for an autograph?</strong> Allow time before the game near Field 1 or the Home Plate Gate area. <Link href="/autographs">Autographs</Link></p>
+                <p><strong>More time to explore?</strong> Riverview Park’s lake and playground are east of the hotels. <Link href="/beyond-baseball">Beyond baseball</Link></p>
+              </div>
+            </>,
           },
         ]} />
+        <section className="park-faq" id="faq" aria-labelledby="park-faq-title">
+          <h2 id="park-faq-title">A few more questions</h2>
+          <article><h3>Can I leave and come back?</h3><p>No. Once you leave, you can’t re-enter. Do your outside errands before scanning your ticket.</p></article>
+          <article><h3>Is the lawn a good choice with kids?</h3><p>It can be, if you’re comfortable sitting on the ground in full sun. Bring a blanket and arrive when gates open for a spot. Choose shaded reserved seats if sun exposure is a concern.</p></article>
+          <article><h3>What if I need accessible seating or help getting in?</h3><p>Contact the club before booking to discuss your seating and mobility needs. Fan Services is inside First Base Gate. <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">Accessibility information</ExternalLink></p></article>
+          <article><h3>Can I bring my dog?</h3><p>Pets can’t enter Sloan Park; qualifying service animals are permitted. Arrange care during the game. <Link href="/spring-training-with-a-dog">Visiting with your dog</Link></p></article>
+          <article><h3>Where is the replica marquee?</h3><p>Inside First Base Gate. Stop for a photo after you enter.</p></article>
+        </section>
+        <p className="park-sources">Visitor guidance: {POLICY_SEASON} season. <ExternalLink compact href="https://www.mlb.com/cubs/sloan-park/guide">Official park guide</ExternalLink>{" · "}<ExternalLink compact href="https://www.mlb.com/cubs/sloan-park/transportation">Transportation</ExternalLink>{" · "}<Link href="/sources">Sources</Link></p>
       </div>
     </div>
   );

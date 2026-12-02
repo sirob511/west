@@ -21,7 +21,7 @@ export default function NeighborhoodPage() {
       </section>
       <nav className="guide-reading-list" aria-label="More around the ballpark">
         <Link href="/food-and-drink" id="place-mesa-riverview"><span id="place-bass-pro" />Eat around the ballpark</Link>
-        <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
+        <Link href="/do-you-need-a-car">Do I need a rental car?</Link>
         <Link href="/spring-training-with-a-dog">Visiting with your dog</Link>
       </nav>
       <section id="place-sloan-park" className="neighborhood-address">

@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 export const metadata = pageMetadata({
   title:
-    "Do You Need a Rental Car for Cubs Spring Training?",
+    "Do I need a rental car for Cubs spring training?",
   description:
     "Stay near Sloan Park and walk to Cubs baseball. Compare airport rides, when a rental helps, and a $12–$20 game-day parking budget based on 2026 prices.",
   path: "/do-you-need-a-car",
@@ -119,7 +119,7 @@ export default function CarPage() {
             },
             {
               "@type": "Question",
-              name: "Do you need a rental car for Cubs spring training?",
+              name: "Do I need a rental car for Cubs spring training?",
               acceptedAnswer: {
                 "@type": "Answer",
                 text: "No, for a trip centered on Sloan Park: stay at Courtyard Mesa at Wrigleyville West or Sheraton Mesa Hotel at Wrigleyville West, walk locally, and use rideshare for airport transfers. A rental can help for multiple ballparks or wider exploring.",

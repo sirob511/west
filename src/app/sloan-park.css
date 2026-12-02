@@ -1,0 +1,129 @@
+/* Sloan Park: visible choices, one illustrated place and a useful answer. */
+.park-guide .compact-game-header { padding-block: 24px; border-bottom: 1px solid var(--guide-line); }
+.park-header-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: .875rem; }
+.park-header-links a { text-decoration: underline; text-underline-offset: 4px; }
+.park-guide .game-day-tabs { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 30px; align-items: start; padding-top: 26px; }
+.park-guide .game-tab-list { display: flex; flex-direction: column; gap: 8px; margin: 0; border: 0; }
+.park-guide .game-tab-list button { text-align: left; white-space: normal; padding: 18px 14px; border: 1px solid var(--guide-line); border-left: 4px solid transparent; background: #f0f1e9; color: var(--color-ink); min-height: 94px; }
+.park-guide .game-tab-list button[aria-selected="true"] { border-color: #57745e; border-left-color: var(--color-terracotta); background: #e2e9da; box-shadow: inset 0 0 0 1px #57745e; }
+.park-guide .game-tab-list button:hover { background: #e8eddf; }
+.park-choice-label { display: block; font: 500 1.2rem/1.2 var(--font-display); }
+.park-choice-detail { display: block; font-size: .8125rem; line-height: 1.4; margin-top: 7px; color: var(--color-ink-soft); }
+.park-guide .game-tab-panel { padding: 0; min-width: 0; min-height: 620px; }
+.park-guide #seating { padding-top: 0; }
+.park-answer { margin: 0 0 22px; }
+.park-answer h2 { font: 450 clamp(1.5rem,2.25vw,2rem)/1.2 var(--font-display); letter-spacing: -.025em; max-width: 740px; margin: 0 0 10px; }
+.park-answer p { max-width: 710px; margin: 0; font-size: 1rem; line-height: 1.55; color: var(--color-ink-soft); }
+.sloan-map .map-guide-layout { grid-template-columns: minmax(0, 1.3fr) minmax(230px, 1fr); gap: 22px; }
+.sloan-map .orientation-picture { aspect-ratio: 0.94; overflow: hidden; }
+.park-map-art { position: absolute; inset: 0; overflow: hidden; }
+.park-map-art img { position: absolute; max-width: none; width: 178.571429%; height: 119.047619%; left: -39.285714%; top: -19.047619%; }
+.sloan-map .map-place-facts { display: flex; flex-direction: column; gap: 18px; border: 0; padding: 0; }
+.sloan-map .map-place-fact { padding-left: 10px; }
+.sloan-map .map-place-fact h3 { font-size: 1.25rem; line-height: 1.25; margin-bottom: 7px; }
+.sloan-map .map-place-fact p { font-size: .9375rem; line-height: 1.5; margin-bottom: 0; }
+.sloan-map .map-place-fact a { display: inline-block; margin-top: 8px; }
+.sloan-map .map-label { display: block; font-size: .75rem; padding: 3px 5px; }
+.sloan-map .map-north { top: 9%; right: 3%; font-size: .875rem; }
+.park-road { position: absolute; font-size: .75rem; line-height: 1; color: #4a493d; background: #faf8f0e8; padding: 3px; pointer-events: none; white-space: nowrap; }
+.park-road-clark { left: 14.5%; top: 34%; transform: translate(-50%,-50%) rotate(-90deg); }
+.park-road-sheffield { left: 76.5%; top: 40%; transform: translate(-50%,-50%) rotate(-90deg); }
+.park-road-cubs { left: 45%; top: 4%; transform: translateX(-50%); }
+.park-road-rio { left: 50%; bottom: 1%; transform: translateX(-50%); }
+.sloan-map[data-map-view="layout"] .map-landmark-1 .map-label,
+.sloan-map[data-map-view="rules"] .map-landmark-1 .map-label { top: -20px; }
+.sloan-map[data-map-view="seating"] .map-landmark-1 .map-label { top: -24px; }
+.sloan-map[data-map-view="seating"] .map-landmark-4 .map-label { top: -24px; }
+.sloan-map-wide .orientation-picture { aspect-ratio: 1489 / 1056; }
+.sloan-map-wide .park-map-art img { width: 100%; height: 100%; inset: 0; }
+.sloan-map-wide .park-road-clark { left: 30.3%; top: 64%; }
+.sloan-map-wide .park-road-sheffield { left: 65%; top: 40%; }
+.sloan-map-wide .park-road-cubs { left: 47%; top: 20%; }
+.sloan-map-wide .park-road-rio { bottom: 1%; }
+.sloan-map[data-map-view="layout"] .orientation-picture { aspect-ratio: 1.1415; }
+.sloan-map[data-map-view="layout"] .park-map-art img { width: 147.058824%; left: -14.705882%; }
+.sloan-map[data-map-view="layout"] .park-road-clark { left: 29.85%; }
+.sloan-map[data-map-view="layout"] .park-road-sheffield { left: 80.88%; }
+.park-lot,.park-field,.park-staff { position: absolute; font-size: .75rem; line-height: 1.3; padding: 3px 5px; background: #faf8f0e8; transform: translate(-50%,-50%); pointer-events: none; }
+.park-lot { font-weight: 600; border-bottom: 2px solid; }
+.park-lot-brown { top: 6%; left: 62%; color: #745431; }
+.park-lot-blue { top: 88%; left: 73%; color: #285e88; }
+.park-lot-red { top: 79%; left: 17%; color: #9d3c30; }
+.park-field-one { top: 54%; left: 18%; }
+.park-field-two { top: 23%; left: 17%; }
+.park-staff { top: 71%; left: 15%; max-width: 100px; text-align: center; font-size: .6875rem; }
+.sloan-map > figcaption { font-size: .75rem; line-height: 1.5; padding-top: 10px; color: var(--color-ink-soft); }
+.park-essentials { display: flex; flex-wrap: wrap; gap: 18px 36px; margin: 0 0 20px; padding: 0 0 18px; border-bottom: 1px solid var(--guide-line); }
+.park-essentials dt { font-size: .8125rem; color: var(--color-ink-soft); margin-bottom: 3px; }
+.park-essentials dd { font-size: 1rem; font-weight: 600; }
+.park-essentials small { display: block; font-size: .8125rem; font-weight: 400; }
+.park-support { border-top: 1px solid var(--guide-line); margin-top: 20px; padding-top: 16px; font-size: .9375rem; color: var(--color-ink-soft); }
+.park-support p { margin: 0 0 12px; line-height: 1.6; }
+.park-support strong { color: var(--color-ink); }
+.park-support a,.park-faq a { text-decoration: underline; text-underline-offset: 3px; }
+.park-links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .875rem; }
+.park-packing { list-style: none; padding: 0; margin: 0 0 24px; }
+.park-packing li { position: relative; padding-left: 23px; margin: 0 0 10px; font-size: .9375rem; line-height: 1.5; color: var(--color-ink-soft); }
+.park-packing li::before { content: "✓"; position: absolute; left: 0; color: var(--color-sage-dark); }
+.park-packing strong { color: var(--color-ink); }
+.park-faq { max-width: 740px; margin: 40px 0 0 210px; border-top: 1px solid var(--guide-line); padding-top: 28px; }
+.park-faq h2 { font: 450 1.7rem/1.25 var(--font-display); margin: 0 0 24px; }
+.park-faq article + article { border-top: 1px solid var(--guide-line); padding-top: 20px; }
+.park-faq article { margin-bottom: 22px; }
+.park-faq h3 { font: 500 1.2rem/1.35 var(--font-display); margin: 0 0 8px; }
+.park-faq p { color: var(--color-ink-soft); line-height: 1.6; margin: 0; }
+.park-sources { margin: 24px 0 0 210px; font-size: .8125rem; color: var(--color-ink-soft); }
+.park-sources a { text-decoration: underline; }
+.footer-credit { flex-shrink: 0; text-align: right; }
+.footer-credit p { margin-top: 7px; }
+.footer-credit a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .park-guide .game-day-tabs { grid-template-columns: 150px minmax(0, 1fr); gap: 22px; }
+  .park-guide .game-tab-list button { padding-inline: 11px; }
+  .park-choice-label { font-size: 1.1rem; }
+  .sloan-map .map-guide-layout { grid-template-columns: minmax(0, 1fr); }
+  .sloan-map .orientation-picture { aspect-ratio: .94; }
+  .sloan-map .map-place-facts { gap: 16px; }
+  .park-faq,.park-sources { margin-left: 172px; }
+}
+@media (max-width: 760px) {
+  .park-guide .compact-game-header { display: block; padding-block: 20px; }
+  .park-header-links { margin-top: 10px; gap: 8px 18px; font-size: .8125rem; }
+  .park-guide .game-day-tabs { display: block; padding-top: 18px; }
+  .park-guide .game-tab-list { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 24px; overflow: visible; }
+  .park-guide .game-tab-list button { min-height: 83px; padding: 13px 11px; }
+  .park-choice-label { font-size: 1.125rem; }
+  .park-choice-detail { font-size: .75rem; margin-top: 5px; }
+  .park-guide .game-tab-panel { min-height: 0; }
+  .park-answer h2 { font-size: 1.65rem; }
+  .park-answer p { font-size: 1rem; }
+  .sloan-map .orientation-picture { aspect-ratio: .94; }
+  .sloan-map .map-label { font-size: .6875rem; }
+  .sloan-map .map-place-facts { gap: 20px; }
+  .sloan-map-wide .orientation-picture { aspect-ratio: 1489 / 1056; }
+  .sloan-map-wide .map-label { white-space: normal; width: 80px; }
+  .sloan-map-wide .park-road { font-size: .625rem; }
+  .park-lot,.park-field { font-size: .6875rem; }
+  .park-lot-brown { left: 74%; }
+  .park-lot-blue { left: 35%; top: 85%; }
+  .sloan-map[data-map-view="layout"] .map-landmark-2 .map-label { top: 90%; }
+  .park-essentials { gap: 14px 22px; }
+  .park-essentials dd { font-size: .9375rem; }
+  .park-faq { margin: 32px 0 0; padding-top: 24px; }
+  .park-sources { margin-left: 0; }
+  .footer-credit { text-align: left; }
+}
+@media (max-width: 380px) {
+  .park-choice-detail { display: none; }
+  .park-guide .game-tab-list button { min-height: 64px; }
+  .sloan-map .map-label { font-size: .625rem; }
+  .park-lot-blue { left: 36%; }
+  .sloan-map[data-map-view="layout"] .map-landmark-2 .map-label { margin-left: 10px; }
+}
+@media print {
+  .park-guide .game-day-tabs { display: block; }
+  .park-guide .game-tab-list { display: none; }
+  .park-guide .game-tab-panel { min-height: 0; }
+  .park-faq,.park-sources { margin-left: 0; }
+}

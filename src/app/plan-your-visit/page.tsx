@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
 const decisions = [
   {
     id: "car-free",
-    title: "Do we need a rental car?",
+    title: "Do I need a rental car?",
     answer: "No—stay beside Sloan Park and walk to baseball.",
     href: "/do-you-need-a-car",
   },

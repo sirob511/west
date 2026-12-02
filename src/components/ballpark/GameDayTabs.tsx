@@ -5,6 +5,7 @@ import { useRef, useSyncExternalStore, type KeyboardEvent, type ReactNode } from
 type GameDayTab = {
   id: string;
   label: string;
+  detail: string;
   content: ReactNode;
 };
 
@@ -38,8 +39,8 @@ export function GameDayTabs({ tabs }: { tabs: GameDayTab[] }) {
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number;
     switch (event.key) {
-      case "ArrowRight": next = (index + 1) % tabs.length; break;
-      case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+      case "ArrowRight": case "ArrowDown": next = (index + 1) % tabs.length; break;
+      case "ArrowLeft": case "ArrowUp": next = (index + tabs.length - 1) % tabs.length; break;
       case "Home": next = 0; break;
       case "End": next = tabs.length - 1; break;
       default: return;
@@ -53,11 +54,13 @@ export function GameDayTabs({ tabs }: { tabs: GameDayTab[] }) {
       <noscript>
         <style>{`
           .game-tab-list { display: none !important; }
+          .park-guide .game-day-tabs { display: block !important; }
+          .park-guide .game-tab-panel { margin-bottom: 36px; }
           @layer base { .game-tab-panel[hidden] { display: block !important; } }
           .game-panel-heading { position: static !important; width: auto !important; height: auto !important; padding: 0 !important; margin: 1.5rem 0 1rem !important; overflow: visible !important; clip: auto !important; white-space: normal !important; }
         `}</style>
       </noscript>
-      <div className="game-tab-list" role="tablist" aria-label="Game day">
+      <div className="game-tab-list" role="tablist" aria-label="Explore Sloan Park" aria-orientation="vertical">
         {tabs.map((tab, index) => (
           <button
             key={tab.id}
@@ -71,7 +74,8 @@ export function GameDayTabs({ tabs }: { tabs: GameDayTab[] }) {
             onClick={() => select(index)}
             onKeyDown={(event) => handleKeyDown(event, index)}
           >
-            {tab.label}
+            <span className="park-choice-label">{tab.label}</span>
+            <span className="park-choice-detail">{tab.detail}</span>
           </button>
         ))}
       </div>

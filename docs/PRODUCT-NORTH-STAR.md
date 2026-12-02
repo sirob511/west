@@ -13,7 +13,7 @@ This is one cohesive activity-and-place overview, not a card grid followed by a 
 
 Experience titles lead; artwork supports the choice. No introductory headline competes with them. No full-screen promotional hero, generic slogans, trip-building CTAs, map-directory controls or PDF promotions. Keep the site compact and use ordinary links and static illustrations.
 
-Keep the accepted activity → map → answer flow. The visual finish should feel like a carefully illustrated field guide: legible artwork, balanced typography and one coherent surface for the map and its answer. The six primary labels are short: Cubs games, Watch practice, Autographs, Cubs gear, Stay nearby, Eat & drink. Maps may use restrained building relief over the actual footprints; preserve the street geometry and hotspot positions, and avoid oversized landmarks or a 3D rendering engine.
+Keep the accepted activity → map → answer flow. The visual finish should feel like a carefully illustrated field guide: legible artwork, balanced typography and one coherent surface for the map and its answer. The six primary labels are short: Sloan Park, Watch practice, Autographs, Cubs gear, Stay nearby, Eat & drink. Maps may use restrained building relief over the actual footprints; preserve the street geometry and hotspot positions, and avoid oversized landmarks or a 3D rendering engine.
 
 Write with the confidence of a useful guide. On the overview, explain the place and experience first: Sloan Park is the Cubs’ spring training home, where every spring home game is played. Entry rules belong in the game-day guide. Put season provenance and check-before-you-go reminders in quieter supporting notes, rather than repeating them in every primary answer. Keep essential restrictions beside the advice and keep actual news or schedule uncertainty explicit.
 
@@ -27,7 +27,7 @@ Show all the relevant place answers together; each activity has only a handful o
 
 ## Navigation and dedicated guides
 
-Desktop navigation is **Home**, **Game day** and **2027 dates**. The mobile menu also links directly to all nine visitor guides, using the six overview activity labels and the dog, rental-car, and Beyond baseball links. Home is the shared overview. `/neighborhood` remains an indexable Wrigleyville West map with the same illustration and useful place links, not another primary product or a directory. Rental-car and dog-travel questions remain easy to discover after the core activities and in the footer.
+Desktop navigation is **Home**, **Sloan Park** and **2027 dates**. The mobile menu also links directly to all nine visitor guides, using the six overview activity labels and the dog, rental-car, and Beyond baseball links. Home is the shared overview. `/neighborhood` remains an indexable Wrigleyville West map with the same illustration and useful place links, not another primary product or a directory. Rental-car and dog-travel questions remain easy to discover after the core activities and in the footer.
 
 Keep dedicated URLs for practice, autographs, game day, gear, hotels and dining. Search visitors should land directly on an answer-first guide; they must not return home or make an activity selection to read it. The home selection and explicit full-guide links are complementary. Keep the 2027 schedule and dated status updates directly accessible. Supporting pages, history, sources and legal information stay secondary.
 
@@ -79,3 +79,9 @@ Real photographs establish expectations about actual places, facilities and scen
 Use a light baseball thread in the illustrations: a glove, a baseball, a plain cap, or a ball beside a dog's travel bowl. Keep it understated and free of team insignia. The guide should feel connected to a baseball vacation without turning every object into merchandise.
 
 Documentary photographs may show Cubs signs and marks where they actually appear at the destination. Preserve that context and credit the photographer under a verified license permitting our intended use. Do not extract marks, add fictional signs or use team insignia as our branding. A photo license does not itself grant trademark rights or establish endorsement.
+
+## Sloan Park presentation — December 2, 2026
+
+Use **Sloan Park** consistently as the destination name in navigation, activity choices, guide links and the page heading. Its four choices—Seats & shade, Arriving, What to bring, Before & after—must look like prominent controls, beside the content on desktop and in a visible two-by-two group on phones. Each updates the illustrated park map and useful answer in place. Lead with the recommendation; pair named map locations with concise practical details. Preserve keyboard support, direct section links and readable content without JavaScript.
+
+FAQs belong in a single vertical reading column, with the answer immediately below each question and all questions visible as the reader scrolls. Avoid table-like question grids. Remove redundant warnings from the home overview when useful qualifications already live in the dedicated guide. The footer credits “Designed by Odd Logic Studio,” linking to https://oddlogicstudio.com.

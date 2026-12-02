@@ -62,7 +62,7 @@ export default function SpringUpdatesPage() {
         </aside>
       </div>
       <section className="guide-answers" aria-labelledby="status-questions"><h2 id="status-questions">Questions</h2>{questions.map(f => <article className="guide-answer" key={f.q}><h3>{f.q}</h3><p>{f.a}</p></article>)}</section>
-      <nav className="related-reading" aria-label="Useful guides"><Link href="/where-to-stay">Hotels near Sloan Park</Link><Link href="/do-you-need-a-car">Do you need a rental car?</Link><Link href="/watch-practice">Watching Cubs practice</Link></nav>
+      <nav className="related-reading" aria-label="Useful guides"><Link href="/where-to-stay">Hotels near Sloan Park</Link><Link href="/do-you-need-a-car">Do I need a rental car?</Link><Link href="/watch-practice">Watching Cubs practice</Link></nav>
       <JsonLd data={[
         { "@context": "https://schema.org", "@type": "Article", headline: "Is 2027 spring training happening? MLB lockout updates", description: springStatus.summary, datePublished: springStatus.checked, dateModified: springStatus.checked, author: { "@type": "Organization", name: site.name, url: site.url + "/about" }, publisher: { "@type": "Organization", name: site.name, url: site.url }, mainEntityOfPage: site.url + springStatus.path, image: site.url + "/og/wrigleyville-west.png", citation: Object.values(springStatus.sources) },
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },

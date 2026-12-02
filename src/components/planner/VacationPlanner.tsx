@@ -97,7 +97,7 @@ export function VacationPlanner() {
           </label>
         </fieldset>
         <Link href="/do-you-need-a-car" className="text-link">
-          Do we need a rental car?
+          Do I need a rental car?
         </Link>
         <p className="fine-print">
           Choices save in this browser when storage is available. Share a link

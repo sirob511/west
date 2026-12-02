@@ -18,7 +18,7 @@ const scheduleLink = { href: "/spring-training/2027", label: "2027 dates" };
 
 export const nav = [
   homeLink,
-  { href: "/sloan-park", label: "Game day" },
+  { href: "/sloan-park", label: "Sloan Park" },
   scheduleLink,
 ];
 

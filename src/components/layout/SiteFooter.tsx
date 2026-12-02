@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { site } from "@/data/site";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 
 export function SiteFooter() {
   return (
@@ -14,7 +15,7 @@ export function SiteFooter() {
             <div>
               <h2>Explore</h2>
               <Link href="/">Home</Link>
-              <Link href="/sloan-park">Game day at Sloan Park</Link>
+              <Link href="/sloan-park">Sloan Park</Link>
               <Link href="/watch-practice">Watch practice</Link>
               <Link href="/autographs">Autographs</Link>
               <Link href="/gear">Cubs gear</Link>
@@ -26,7 +27,7 @@ export function SiteFooter() {
               <Link href="/spring-training/2027">2027 game dates</Link>
               <Link href="/spring-training/2027/updates">Spring training status</Link>
               <Link href="/where-to-stay">Hotels near Sloan Park</Link>
-              <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
+              <Link href="/do-you-need-a-car">Do I need a rental car?</Link>
               <Link href="/spring-training-with-a-dog">Visiting with your dog</Link>
             </div>
             <div>
@@ -43,7 +44,10 @@ export function SiteFooter() {
             <p className="mb-2">Before you go, check current hours, access and venue policies.</p>
             <p>{site.disclosure}</p>
           </div>
-          <span>Mesa, Arizona</span>
+          <div className="footer-credit">
+            <span>Mesa, Arizona</span>
+            <p>Designed by <ExternalLink compact href="https://oddlogicstudio.com">Odd Logic Studio</ExternalLink></p>
+          </div>
         </div>
       </div>
     </footer>

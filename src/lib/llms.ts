@@ -26,7 +26,7 @@ export function llmsSummary() {
     ...nav.map((n) => `- [${n.label}](${abs(n.href)})`),
     `- [2027 Spring Training Schedule](${abs("/spring-training/2027")}): all ${games.length} games, Arizona times`,
     `- [2027 spring training status and lockout updates](${abs(springStatus.path)}): checked ${springStatus.checkedLabel}`,
-    `- [Do you need a rental car?](${abs("/do-you-need-a-car")}): airport rides, walkable hotels and parking budget`,
+    `- [Do I need a rental car?](${abs("/do-you-need-a-car")}): airport rides, walkable hotels and parking budget`,
     `- [Spring training with a dog](${abs("/spring-training-with-a-dog")}): hotel policies, Sloan Park restrictions and walks`,
     `- [Sources](${abs("/sources")}): every source with verification dates`,
     `- [About](${abs("/about")}): independence and editorial standards`,

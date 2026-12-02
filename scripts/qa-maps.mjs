@@ -7,7 +7,7 @@ const engine = process.env.QA_BROWSER || "chromium";
 const browser = await ({ chromium, firefox }[engine]).launch();
 const routes = [["/", 1], ["/neighborhood", 5], ["/watch-practice", 3], ["/autographs", 2]];
 const activities = [
-  { id: "game", title: "Cubs games", count: 1, first: "Sloan Park", guide: "/sloan-park" },
+  { id: "game", title: "Sloan Park", count: 1, first: "Sloan Park", guide: "/sloan-park" },
   { id: "practice", title: "Watch practice", count: 2, first: "Fields 3–6", guide: "/watch-practice" },
   { id: "autographs", title: "Autographs", count: 2, first: "Field 1 · Red Lot", guide: "/autographs" },
   { id: "gear", title: "Cubs gear", count: 1, first: "Ballpark store", guide: "/gear" },

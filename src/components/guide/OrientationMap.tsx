@@ -16,6 +16,16 @@ export function MapArtwork({ compact = false }: { compact?: boolean }) {
     <span className="map-road map-road-riverview">Riverview</span>
     <span className="map-road map-road-dobson">Dobson Rd.</span>
     <span className="map-road map-road-loop">Loop 202</span>
+    <span className="map-field-name map-field-one">Field 1</span>
+    <span className="map-field-name map-field-two">Field 2</span>
+    <span className="map-field-name map-field-three">Field 3</span>
+    <span className="map-field-name map-field-four">Field 4</span>
+    <span className="map-field-name map-field-five">Field 5</span>
+    <span className="map-field-name map-field-six">Field 6</span>
+    <span className="map-site-note map-site-staff">Staff only</span>
+    <span className="map-site-note map-site-red">Red Lot</span>
+    <span className="map-site-note map-site-blue">Blue Lot</span>
+    <span className="map-site-note map-site-brown">Brown Lot</span>
     <span className="map-attribution"><ExternalLink compact href="https://www.openstreetmap.org/copyright">© OpenStreetMap</ExternalLink></span>
   </>;
 }

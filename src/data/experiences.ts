@@ -1,8 +1,8 @@
 export const experiences = [
   {
     id: "game",
-    title: "Cubs games",
-    short: "Game day",
+    title: "Sloan Park",
+    short: "Sloan Park",
     href: "/sloan-park",
     object: "practice",
     description: "Seats, shade, tickets, and what to bring to Sloan Park.",

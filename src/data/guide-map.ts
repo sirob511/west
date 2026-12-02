@@ -37,7 +37,7 @@ const gameLandmarks: readonly OrientationLandmark[] = [
     label: "Sloan Park",
     description: "The Cubs’ spring training home. Every spring home game is played here. Choose a seat near the field or watch from the outfield lawn.",
     href: "/sloan-park",
-    linkLabel: "Game-day guide",
+    linkLabel: "Sloan Park",
     ...positions.sloanPark,
   },
 ];
@@ -54,7 +54,7 @@ export const practiceLandmarks: readonly OrientationLandmark[] = [
   {
     number: 2,
     label: "Main practice fields",
-    description: "Across Clark Street from Sloan Park. Watch from the public viewing areas when the fields are open. The performance center building is private.",
+    description: "Across Clark Street from Sloan Park: Fields 1 and 2. Watch from the public viewing areas when open. The performance center is staff only.",
     href: "/watch-practice",
     linkLabel: "Practice guide",
     ...positions.mainFields,
@@ -64,7 +64,7 @@ export const practiceLandmarks: readonly OrientationLandmark[] = [
     label: "Sloan Park",
     description: "The game-day ballpark is east of the practice fields, across Clark Street. Leave time to walk back and enter before first pitch.",
     href: "/sloan-park",
-    linkLabel: "Game-day guide",
+    linkLabel: "Sloan Park",
     ...positions.sloanPark,
   },
 ];
@@ -137,7 +137,6 @@ export const activityLandmarks: Record<GuideActivityId, readonly OrientationLand
 // useful dining information in text rather than inventing a location on the map.
 export const activityMapNotes: Partial<Record<GuideActivityId, string>> = {
   practice: "2027 workout times aren’t posted yet. The lockout may affect public access.",
-  autographs: "Autograph areas follow 2026 visitor guidance. Check access with staff; signatures aren’t guaranteed.",
   gear: "Contact the store before a non-game-day visit. The marker shows the general store area.",
   food: "More restaurants: Mesa Riverview, east of Dobson Road beyond this map. About a 20-minute walk from Sloan Park, depending on the restaurant. Confirm restaurant hours for your visit.",
 };

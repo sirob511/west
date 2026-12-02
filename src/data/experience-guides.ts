@@ -203,7 +203,7 @@ export const guides: Record<string, Guide> = {
     id: "family",
     object: "transport",
     label: "Things to do near Sloan Park",
-    title: "Between games",
+    title: "Beyond baseball",
     description:
       "Things to do near Sloan Park: Riverview Park’s playground and splash pad, lake walks, and other Cactus League ballparks.",
     sections: [
