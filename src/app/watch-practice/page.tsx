@@ -29,7 +29,7 @@ export default function PracticePage() {
             <div><dt>Bring</dt><dd>Water, a hat, sunscreen, and comfortable shoes.</dd></div>
           </dl>
           <ExternalLink href="https://www.mlb.com/cubs/sloan-park/schedule/practice" className="text-link">Check the Cubs’ practice schedule</ExternalLink>
-          <p className="season-note">For spring 2027: workout times are not posted yet. Checked December 2, 2026.</p>
+          <p className="season-note">For spring 2027: workout times are not posted yet, and the lockout may affect access. <Link href="/spring-training/2027/updates" className="text-link">Latest status</Link>. Checked December 2, 2026.</p>
         </aside>
       </div>
       <section className="field-locations" aria-labelledby="field-locations-title">

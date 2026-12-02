@@ -1,3 +1,4 @@
+import { springStatus } from "@/data/spring-status";
 import { experiences } from "@/data/experiences";
 import { site, nav } from "@/data/site";
 import { games, homeGames, keyDates, longDate } from "@/data/schedule";
@@ -24,6 +25,9 @@ export function llmsSummary() {
     ...experiences.map(e => `- [${e.title}](${abs(e.href)}): ${e.description}`),
     ...nav.map((n) => `- [${n.label}](${abs(n.href)})`),
     `- [2027 Spring Training Schedule](${abs("/spring-training/2027")}): all ${games.length} games, Arizona times`,
+    `- [2027 spring training status and lockout updates](${abs(springStatus.path)}): checked ${springStatus.checkedLabel}`,
+    `- [Do you need a rental car?](${abs("/do-you-need-a-car")}): airport rides, walkable hotels and parking budget`,
+    `- [Spring training with a dog](${abs("/spring-training-with-a-dog")}): hotel policies, Sloan Park restrictions and walks`,
     `- [Sources](${abs("/sources")}): every source with verification dates`,
     `- [About](${abs("/about")}): independence and editorial standards`,
     "",
@@ -40,7 +44,7 @@ export function llmsFull() {
   for (const k of keyDates) L.push(`- ${k.label}: ${longDate(k.date)}, 2027. ${k.detail}.`);
   L.push(
     `- ${games.length} games, ${homeGames.length} at Sloan Park. Start times are provisional until confirmed by the club; all times Arizona (MST, UTC-7).`,
-    "- MLB's labor agreement expires Dec. 1, 2026; a work stoppage could change the schedule.",
+    `- Status checked ${springStatus.checkedLabel}: ${springStatus.summary} Updates: ${abs(springStatus.path)}`,
     "",
     "| Date | Opponent | Home/Away | Ballpark | Time (AZ) |",
     "|---|---|---|---|---|",

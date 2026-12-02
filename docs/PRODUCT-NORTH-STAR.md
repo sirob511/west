@@ -42,6 +42,10 @@ This question deserves its own indexable URL, a descriptive title, a clear answe
 
 ## Trust and business model
 
+Time-sensitive answers take priority: show the first scheduled home game in a compact line near the top of home. A restrained red status notice links to our own dated spring-training updates page. Verify labor developments and distinguish a lockout from a strike; never imply a published schedule guarantees that games will happen.
+
+The early Search Console sample supports focusing on 2027 spring-training dates and games. Keep dedicated rental-car and dog-travel pages discoverable as secondary home links, with their own useful answers and search metadata. On the car page, give a simple per-car, per-game-day parking range, with the rate season visible and hotel parking treated separately. Avoid expanding into unrelated team pages from isolated impressions.
+
 Original independent branding only; no Cubs logos or mascots as site identity. Licensed documentary photographs may contain real signs and marks in context. Keep the independence disclosure clear.
 
 Booking links should follow useful advice. Use real providers and real partner URLs, label affiliate links when activated, and never invent rates, availability, reviews or partnerships. Date-sensitive claims need a season or review date. Distinguish official guidance, visitor reports, routing estimates and editorial recommendations.

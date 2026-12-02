@@ -6,9 +6,9 @@ import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 export const metadata = pageMetadata({
-  title: "Cubs Spring Training With a Dog | Wrigleyville West Pet Travel Guide",
+  title: "Cubs Spring Training With a Dog: Hotels & Sloan Park Rules",
   description:
-    "Yes, you can plan a Cubs spring training vacation with your dog. Compare nearby pet policies, arrange care during games, and plan leashed walks around Riverview Park.",
+    "Dogs can join your Mesa trip, but pets cannot enter Sloan Park. Find nearby dog-friendly hotels, current pet fees, game-time care tips and Riverview Park walks.",
   path: "/spring-training-with-a-dog",
 });
 const faqs = [
@@ -38,18 +38,14 @@ export default function DogPage() {
             Spring training with your dog · Mesa, Arizona
           </p>
           <h1>
-            Yes, bring your dog.
-            <br />
-            <em>Plan their day, too.</em>
+            Can you bring your dog to spring training?
           </h1>
           <p>
-            A dog-friendly Cubs vacation starts with three things: a hotel that
-            accepts your dog, care while you’re at baseball, and relaxed walks
-            between games.
+            Yes, on your Mesa vacation. Pets cannot enter Sloan Park, so choose
+            a dog-friendly hotel and arrange care during games.
           </p>
-          <p className="answer-callout">
-            Pets are not admitted to Sloan Park; qualifying service animals are
-            excepted.{" "}
+          <p className="dog-policy-note">
+            Qualifying service animals are excepted.{" "}
             <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">
               Check the club’s access policy ↗
             </ExternalLink>
@@ -77,12 +73,7 @@ export default function DogPage() {
       <section className="guide-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Two close places to start</p>
-            <h2>
-              A short walk from baseball.
-              <br />
-              <em>A proper base for both of you.</em>
-            </h2>
+            <h2>Dog-friendly hotels near Sloan Park</h2>
           </div>
         </div>
         <div className="hotel-pair">
@@ -121,7 +112,7 @@ export default function DogPage() {
           </article>
         </div>
         <p className="fine-print">
-          Official hotel policies checked November 30, 2026. These are published
+          Official hotel policies checked December 2, 2026. These are published
           policies, not a guarantee for your dates. Service-animal arrangements
           are distinct from pet policies; ask the property directly about access
           needs.
@@ -175,12 +166,7 @@ export default function DogPage() {
       <section className="guide-section destination-feature">
         <PlacePhoto place="park" />
         <div>
-          <p className="eyebrow">Together between games</p>
-          <h2>
-            Start with a gentle
-            <br />
-            <em>Riverview Park walk.</em>
-          </h2>
+          <h2>Walking your dog at Riverview Park</h2>
           <p>
             Keep your dog under control on a physical leash no longer than six
             feet. Dogs must stay out of playgrounds; follow posted closures and

@@ -183,7 +183,7 @@ p {
   font: 500 0.75rem var(--font-sans);
 }
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: 12px;
   top: -100px;
   background: #fff;

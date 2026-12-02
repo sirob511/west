@@ -6,9 +6,6 @@ import { HeaderLinks } from "./HeaderLinks";
 export function SiteHeader() {
   return (
     <header role="banner" className="site-header">
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="guide-wrap header-inner">
         <Link href="/">
           <Wordmark />

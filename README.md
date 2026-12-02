@@ -1,6 +1,6 @@
 # WrigleyvilleWest.org
 
-An independent, illustrated spring training experience planner for Cubs fans visiting Wrigleyville West in Mesa, Arizona.
+An independent, illustrated spring training guide for Cubs fans visiting Wrigleyville West in Mesa, Arizona.
 
 **Wikipedia tells you what Sloan Park is. Google Maps tells you where it is. This website tells you how to have an amazing Cubs spring training vacation.** Read [the product north star](docs/PRODUCT-NORTH-STAR.md) before changing the experience.
 
@@ -22,7 +22,7 @@ npm run dev          # http://localhost:3000
 npm run build && npm start
 npm run lint && npm run typecheck
 npm run qa -- http://localhost:3000   # accessibility, headings, links, keyboard map
-npm run qa:guide -- http://localhost:3000   # responsive layouts and trip-planning interactions
+npm run qa:guide -- http://localhost:3000   # responsive layouts, guide interactions and reading without JavaScript
 ```
 
 ## Deploying on Vercel
@@ -30,7 +30,7 @@ npm run qa:guide -- http://localhost:3000   # responsive layouts and trip-planni
 1. Import the repository into Vercel. The Next.js preset needs no extra settings and no environment variables.
 2. In the Vercel project, open **Analytics → Enable** to switch on Web Analytics. The `<Analytics />` component is already in the root layout. It only sends data from Vercel deployments, so local servers show a harmless 404 for `/_vercel/insights/script.js`.
 3. Add the `wrigleyvillewest.org` domain. `site.url` in `src/data/site.ts` is the canonical origin used for metadata, the sitemap and JSON-LD.
-4. `robots.txt` disallows everything unless `VERCEL_ENV === "production"`, so preview deployments are never indexed.
+4. `robots.txt` disallows everything when Vercel identifies a non-production environment. Production and standalone deployments allow crawling.
 
 See [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md) before going live.
 
@@ -38,13 +38,13 @@ See [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md) before going live.
 
 | Path | What |
 |---|---|
-| `src/app/` | Planner `/my-trip`; discovery `/experiences`; answer-first guides `/do-you-need-a-car`, `/where-to-stay`, `/watch-practice`, `/autographs`, `/gear`, `/food-and-drink`, `/beyond-baseball`, `/spring-training-with-a-dog`; existing destination, ballpark, schedule and reference pages; sitemap, robots, llms text and calendar routes |
+| `src/app/` | Retired `/my-trip` redirects home; discovery `/experiences`; answer-first guides `/do-you-need-a-car`, `/where-to-stay`, `/watch-practice`, `/autographs`, `/gear`, `/food-and-drink`, `/beyond-baseball`, `/spring-training-with-a-dog`; existing destination, ballpark, schedule and reference pages; sitemap, robots, llms text and calendar routes |
 | `src/data/` | **All content data**, kept separate from presentation: `places.json`, `schedule-2027.json` (generated), `routes.json` (generated), `booking.ts` (provider URLs and affiliate flags), `sloan-park.ts` (facts, seating, policies), `history.ts`, `sources.ts` (source registry), `site.ts` |
-| `src/components/` | UI: `planner/` (saved trip, sharing, itinerary), `guide/` (experience cards, hotel shortlist, packing), `brand/`, `illustrations/`, `map/`, `schedule/`, `ballpark/`, `history/`, `home/`, `layout/`, `ui/` |
-| `src/lib/` | Trip validation and share URLs, map projection and place helpers, metadata and llms.txt builders |
+| `src/components/` | UI: `planner/` (retired, not mounted), `guide/` (experience cards, hotel shortlist, packing), `brand/`, `illustrations/`, `map/`, `schedule/`, `ballpark/`, `history/`, `home/`, `layout/`, `ui/` |
+| `src/lib/` | Legacy trip helpers, map projection and place helpers, metadata and llms.txt builders |
 | `scripts/` | Data and art pipelines (below) |
 | `public/maps/` | Generated OpenStreetMap SVGs |
-| `public/downloads/` | Two-page A3 destination map PDF, rendered from `/neighborhood/print` |
+| `public/downloads/` | Legacy destination map PDF (not promoted in the guide) |
 | `public/illustrations/`, `public/photos/`, `public/og/` | Original generated illustrations, credited documentary photos and social card |
 | `docs/` | Spec, roadmap, provenance, IP review, research notes, launch checklist |
 
@@ -66,8 +66,8 @@ npm run map:pdf -- http://localhost:3000   # destination map and facilities key 
 1. Add the new season's schedule script output, for example `schedule-2028.json`, and a matching `/spring-training/2028` route. Keep `/spring-training` evergreen.
 2. Re-check the club's A–Z guide and update `src/data/sloan-park.ts` and `POLICY_SEASON`.
 3. Update `checked` dates in `src/data/sources.ts`, and `site.lastReviewed`.
-4. Update the planner's season defaults and validation in `src/lib/trip.ts`, date input bounds and season copy in `VacationPlanner`, and the matching planner checks in `scripts/qa-guide.mjs`.
-5. Rebuild the map PDF and run the production build, accessibility checks and guide interaction checks.
+4. Update the home-opener link, season status, calendar feed, metadata, sitemap and internal year links. The home-opener date comes from the schedule data.
+5. Run the production build, accessibility checks and guide interaction checks.
 
 ## Editorial rules (short version)
 
@@ -83,6 +83,14 @@ The homepage opens directly with illustrated experiences. The main reading paths
 The watercolor orientation map is a static WebP based on the existing OSM geometry, with accessible HTML links and street names. No pan/zoom library, external map runtime, or storage is required to read the guide. The core pages and mobile menu work without JavaScript. See `docs/ASSET-PROVENANCE.md` for the map source and generation prompt.
 
 Run `npm run qa:guide -- http://localhost:3000` for reading paths, responsive layout, schedule/seat controls, old URL redirects, and JavaScript-disabled checks. `QA_BROWSER=firefox` or `QA_BROWSER=webkit` selects another installed Playwright engine. `npm run qa` checks accessibility and internal links.
+
+## Search and current-season updates
+
+The small initial GSC sample points toward 2027 dates and game schedules. Keep the schedule answer-first, connect it to the current-season status page, and retain focused rental-car and dog-travel guides. A few impressions are directional evidence, not proof of a niche’s search volume.
+
+`src/data/spring-status.ts` owns the dated status shown in the global notice and schedule. The internal `/spring-training/2027/updates` page is an editorial roundup, not an automatic news feed. Before changing it, verify official MLB/club announcements and independent reporting, update the visible date and source registry, and keep the Article schema and sitemap dates aligned. Never advance freshness dates merely because a build ran. Check practice access, schedule copy and the calendar feed when the labor status changes.
+
+Each guide has its own title, description, canonical and social metadata. FAQs describe visible answers. The updates page also has Article structured data. Dates, prices and policies carry their applicable season; the parking budget is explicitly 2026 guidance until 2027 rates are verified.
 
 ## Booking and future affiliates
 

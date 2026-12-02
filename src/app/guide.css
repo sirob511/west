@@ -188,3 +188,78 @@
   .map-label { display: block; }
   .map-key { display: none; }
 }
+/* Season information is useful at first glance, without a promotional hero. */
+.season-banner { background: #833c32; color: #fff9ed; }
+.season-banner > a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 9px; font-size: .875rem; line-height: 1.4; }
+.season-banner-link { text-decoration: underline; text-underline-offset: 3px; flex-shrink: 0; }
+.season-banner-date { font-size: .75rem; }
+.season-banner a:focus-visible { outline-color: #fff9ed; outline-offset: -3px; }
+.home-opener { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--guide-line); line-height: 1.3; }
+.opener-label { color: #815034; font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; }
+.home-opener time { font: 500 1.45rem/1.2 var(--font-display); }
+.opener-place { color: var(--color-ink-soft); font-size: .875rem; }
+.home-opener strong { font: 450 1.3rem/1.2 var(--font-display); }
+.opener-link { margin-left: auto; font-size: .8125rem; text-decoration: underline; }
+.home-opener:hover strong { text-decoration: underline; }
+.home-opener + .home-opening { padding-top: 25px; }
+.schedule-status { border-left: 3px solid #995133; padding: 12px 17px; background: #f3ece1; font-size: .875rem; line-height: 1.65; }
+.schedule-status a { text-decoration: underline; }
+.schedule-status > span { color: var(--color-ink-soft); font-size: .8125rem; }
+.schedule-heading { margin-top: 28px; }
+.schedule-heading h2 { font-size: 1.6rem; }
+.schedule-update-link { margin-top: 20px; }
+.update-byline { font-size: .8125rem !important; }
+.status-answer { border-left: 4px solid #833c32; background: #f3ece1; padding: 24px 28px; max-width: 960px; }
+.status-answer h2 { font: 450 1.9rem/1.2 var(--font-display); margin: 10px 0 13px; }
+.status-answer p:not(.eyebrow) { color: var(--color-ink-soft); max-width: 76ch; }
+.status-answer a,.update-source a { text-decoration: underline; }
+.update-columns { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(260px,1fr); gap: 70px; max-width: 1050px; margin-top: 34px; }
+.news-updates > h2,.updates-dates > h2 { font: 450 1.6rem/1.2 var(--font-display); margin-bottom: 24px; }
+.news-updates article { border-top: 1px solid var(--guide-line); padding: 20px 0; }
+.news-updates time { font-size: .8125rem; color: #875338; }
+.news-updates h3 { font: 450 1.4rem/1.3 var(--font-display); margin: 8px 0 12px; }
+.news-updates article > p { color: var(--color-ink-soft); }
+.news-updates .update-source { font-size: .8125rem; margin-top: 12px; }
+.updates-dates { border-top: 2px solid var(--color-ink); padding-top: 19px; }
+.updates-dates dl > div { margin-bottom: 23px; }
+.updates-dates dt { font-size: .8125rem; color: var(--color-ink-soft); margin-bottom: 6px; }
+.updates-dates dd strong { display: block; font: 450 1.3rem var(--font-display); }
+.updates-dates dd span { display: block; font-size: .875rem; margin-top: 7px; }
+.updates-dates > p { font-size: .8125rem; color: var(--color-ink-soft); margin-bottom: 15px; }
+.updates-advice { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--guide-line); }
+.updates-advice h3 { font: 450 1.35rem var(--font-display); margin-bottom: 9px; }
+.updates-advice p { font-size: .9375rem; color: var(--color-ink-soft); }
+.spring-start { max-width: 800px; border-top: 1px solid var(--guide-line); padding-top: 24px; }
+.spring-start h2 { font: 450 1.65rem/1.25 var(--font-display); }
+.spring-start p { margin: 13px 0 17px; color: var(--color-ink-soft); }
+.parking-cost { border-block: 1px solid var(--guide-line); padding-block: 23px; margin-block: 20px 32px; }
+.parking-cost h2 { font: 450 1.5rem/1.25 var(--font-display); margin-bottom: 11px; }
+.parking-cost > p { max-width: 80ch; color: var(--color-ink-soft); margin-top: 10px; }
+.parking-cost strong { color: var(--color-ink); }
+.dog-guide .experience-opening { grid-template-columns: 1fr 180px; gap: 32px; }
+.dog-guide .experience-opening .experience-art { width: 180px; }
+.dog-guide .answer-hero h1 { font-size: clamp(2rem,3vw,2.8rem); }
+.dog-policy-note { font-size: .875rem !important; margin-top: 12px; }
+.dog-policy-note a { text-decoration: underline; }
+@media (max-width: 700px) {
+  .season-banner > a { align-items: start; padding-block: 9px; font-size: .75rem; gap: 14px; }
+  .season-banner-link { white-space: nowrap; }
+  .season-banner-date { display: block; font-size: .6875rem; text-decoration: none; }
+  .home-opener { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; padding-block: 14px; }
+  .opener-label { font-size: .6875rem; }
+  .home-opener time { font-size: 1.2rem; grid-column: 1; grid-row: 2; }
+  .opener-place { font-size: .8125rem; grid-column: 2; grid-row: 1; }
+  .home-opener strong { font-size: 1.2rem; grid-column: 2; grid-row: 2; }
+  .opener-link { display: none; }
+  .home-opener + .home-opening { padding-top: 20px; }
+  .status-answer { padding: 18px 20px; }
+  .status-answer h2 { font-size: 1.65rem; }
+  .update-columns { grid-template-columns: 1fr; gap: 25px; }
+  .updates-dates { order: -1; }
+  .updates-dates dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .updates-dates dd strong { font-size: 1.15rem; }
+  .updates-dates dd span { font-size: .8125rem; }
+  .dog-guide .experience-opening { grid-template-columns: 1fr; }
+  .dog-guide .experience-opening > .experience-art { display: none; }
+}
+@media print { .season-banner { display: none; } }

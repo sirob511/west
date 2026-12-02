@@ -5,12 +5,13 @@ import { chromium } from "playwright";
 import { readFile } from "node:fs/promises";
 
 const base = process.argv[2] || "http://localhost:3000";
-const pages = ["/my-trip", "/experiences", "/do-you-need-a-car", "/where-to-stay", "/watch-practice", "/autographs", "/gear", "/food-and-drink", "/beyond-baseball", "/spring-training-with-a-dog", "/", "/neighborhood", "/sloan-park", "/spring-training", "/spring-training/2027", "/plan-your-visit", "/history", "/about", "/sources", "/legal"];
+const pages = ["/my-trip", "/experiences", "/do-you-need-a-car", "/where-to-stay", "/watch-practice", "/autographs", "/gear", "/food-and-drink", "/beyond-baseball", "/spring-training-with-a-dog", "/", "/neighborhood", "/sloan-park", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/plan-your-visit", "/history", "/about", "/sources", "/legal"];
 const axeSource = await readFile(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
 
 const browser = await chromium.launch();
 let failures = 0;
 const internal = new Set();
+const titles = new Map();
 
 for (const [w, h] of [[1440, 900], [390, 844]]) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
@@ -24,6 +25,20 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     const serious = result.violations.filter((v) => ["serious", "critical"].includes(v.impact));
     const minor = result.violations.filter((v) => !["serious", "critical"].includes(v.impact));
     const h1 = await page.locator("h1").count();
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    const expectedCanonical = "https://wrigleyvillewest.org" + (path === "/" || path === "/my-trip" ? "" : path);
+    const description = await page.locator('meta[name="description"]').getAttribute("content");
+    const title = await page.title();
+    if (canonical?.replace(/\/$/, "") !== expectedCanonical || !description || !title) {
+      console.log(`✗ metadata incomplete or canonical incorrect on ${path}`); failures++;
+    }
+    if (w === 1440 && path !== "/my-trip") {
+      if (titles.has(title)) { console.log(`✗ duplicate title on ${path} and ${titles.get(title)}`); failures++; }
+      titles.set(title, path);
+    }
+    for (const raw of await page.locator('script[type="application/ld+json"]').allTextContents()) {
+      try { JSON.parse(raw); } catch { console.log(`✗ invalid JSON-LD on ${path}`); failures++; }
+    }
     const label = `${path} @${w}px`;
     if (serious.length || h1 !== 1) failures++;
     console.log(`${serious.length || h1 !== 1 ? "✗" : "✓"} ${label}: ${serious.length} serious/critical, ${minor.length} minor axe issues, ${h1} h1`);
@@ -56,6 +71,11 @@ for (const href of internal) {
   if (!ok) { console.log(`✗ internal link ${href} (${res.status()})`); failures++; }
 }
 console.log(`Checked ${internal.size} internal links.`);
+
+const sitemap = await (await page.request.get(base + "/sitemap.xml")).text();
+if (!sitemap.includes("/spring-training/2027/updates") || sitemap.includes("/my-trip")) {
+  console.log("✗ sitemap must include current updates and exclude retired trip builder"); failures++;
+}
 
 // Keyboard: illustrated map links lead to the corresponding guide.
 await page.goto(base + "/neighborhood", { waitUntil: "networkidle" });

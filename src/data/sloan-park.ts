@@ -136,6 +136,6 @@ export const policies: Policy[] = [
   {
     topic: "Parking",
     rule: "Game-day parking is paid, cashless and first come, first served. The lots open four hours before the game. Accessible parking is in the Blue and Yellow Lots, and a free golf-cart shuttle runs from several lots to the gates. Parking is free on days with workouts but no game.",
-    tip: "We don't list a parking price because the club didn't publish one for 2026. Expect to pay by card.",
+    tip: "Budget about $12–$20 per car per game day, based on 2026 visitor guidance. 2027 rates are not confirmed. Expect to pay by card.",
   },
 ];

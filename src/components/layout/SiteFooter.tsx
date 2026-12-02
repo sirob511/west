@@ -25,9 +25,10 @@ export function SiteFooter() {
             <div>
               <h2>Good to know</h2>
               <Link href="/watch-practice">Watch Cubs practice</Link>
-              <Link href="/plan-your-visit">Visitor essentials</Link>
+              <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
               <Link href="/where-to-stay">Places to stay</Link>
               <Link href="/spring-training/2027">2027 game dates</Link>
+              <Link href="/spring-training/2027/updates">Spring training status</Link>
             </div>
             <div>
               <h2>The guide</h2>

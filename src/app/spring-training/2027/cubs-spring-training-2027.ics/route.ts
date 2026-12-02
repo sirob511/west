@@ -48,12 +48,12 @@ export function GET() {
     lines.push(
       "BEGIN:VEVENT",
       `UID:${g.id}-2027@wrigleyvillewest.org`,
-      "DTSTAMP:20261130T000000Z",
+      "DTSTAMP:20261202T000000Z",
       ...(t ? [`DTSTART:${t.start}`, `DTEND:${t.end}`] : [`DTSTART;VALUE=DATE:${day}`]),
       `SUMMARY:${escape(`Cubs vs. ${g.opponent} (Sloan Park)`)}`,
       "LOCATION:Sloan Park\\, 2330 W. Rio Salado Pkwy.\\, Mesa\\, AZ 85201",
       `DESCRIPTION:${escape(
-        "Spring training game. Start time is provisional until confirmed by the Cubs; check mlb.com/cubs before you go. Schedule could change in a work stoppage. From WrigleyvilleWest.org, an independent visitor guide not affiliated with the Cubs or MLB.",
+        "Spring training game. Start time is provisional until confirmed by the Cubs; check mlb.com/cubs before you go. MLB lockout may affect these dates. Status: https://wrigleyvillewest.org/spring-training/2027/updates From WrigleyvilleWest.org, an independent visitor guide not affiliated with the Cubs or MLB.",
       )}`,
       "URL:https://wrigleyvillewest.org/spring-training/2027",
       "END:VEVENT",

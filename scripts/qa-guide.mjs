@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const base = process.argv[2] || "http://localhost:3000";
 const engineName = process.env.QA_BROWSER || "chromium";
 const browser = await ({ chromium, firefox, webkit }[engineName]).launch();
-const routes = ["/", "/watch-practice", "/neighborhood", "/sloan-park", "/autographs", "/where-to-stay", "/food-and-drink", "/experiences", "/plan-your-visit"];
+const routes = ["/", "/watch-practice", "/neighborhood", "/sloan-park", "/autographs", "/where-to-stay", "/food-and-drink", "/experiences", "/plan-your-visit", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/do-you-need-a-car", "/spring-training-with-a-dog"];
 try {
   const page = await browser.newPage();
   const errors = [];
@@ -54,7 +54,7 @@ try {
   assert.equal(await page.locator('tr[data-home="false"]:visible').count(), 0);
   const noJS = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const plain = await noJS.newPage();
-  for (const route of ["/", "/watch-practice", "/neighborhood", "/autographs"]) {
+  for (const route of ["/", "/watch-practice", "/neighborhood", "/autographs", "/spring-training/2027/updates", "/do-you-need-a-car", "/spring-training-with-a-dog"]) {
     await plain.goto(base + route);
     assert.equal(await plain.locator("h1:visible").count(), 1);
     assert(await plain.locator("main").innerText());

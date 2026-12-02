@@ -1,3 +1,5 @@
+import { springStatus } from "./spring-status";
+
 // Source registry. Every factual claim on the site should trace to one or more of these.
 // `checked` is the date we last confirmed the source supports the claim.
 export type Source = {
@@ -17,10 +19,10 @@ export const sources: Source[] = [
     title: "Courtyard Mesa at Wrigleyville West: hotel information",
     publisher: "Marriott",
     url: "https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/overview/",
-    checked: "2026-11-30",
+    checked: "2026-12-02",
     kind: "official",
     supports:
-      "Pets welcome; $50 nonrefundable fee per stay and maximum two pets. No airport shuttle listed.",
+      "Pets welcome; $50 nonrefundable fee per stay and maximum two pets. Complimentary on-site guest parking. No airport shuttle listed.",
     note: "Confirm room eligibility, current fees, weight restrictions and unattended-pet rules directly before booking.",
   },
   {
@@ -28,10 +30,10 @@ export const sources: Source[] = [
     title: "Sheraton Mesa Hotel at Wrigleyville West: hotel information",
     publisher: "Marriott",
     url: "https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/overview/",
-    checked: "2026-11-30",
+    checked: "2026-12-02",
     kind: "official",
     supports:
-      "Dog-friendly rooms; $50 nonrefundable fee per stay, maximum two pets and listed 60 lb limit. No airport shuttle listed.",
+      "Dog-friendly rooms; $50 nonrefundable fee per stay, maximum two pets and listed 60 lb limit. Complimentary on-site guest parking. No airport shuttle listed.",
     note: "Confirm room eligibility, current fees and unattended-pet rules directly before booking.",
   },
   {
@@ -81,10 +83,10 @@ export const sources: Source[] = [
     title: "A visitor’s guide to 2026 Arizona spring training",
     publisher: "Al Yellon, Bleed Cubbie Blue",
     url: "https://www.bleedcubbieblue.com/chicago-cubs-spring-training/201926/2026-arizona-spring-training-visitors-guide",
-    checked: "2026-11-30",
+    checked: "2026-12-02",
     kind: "news",
     supports:
-      "First-hand 2026 account of a kids-only autograph area near Field 1 and occasional player stops near the Home Plate Gate.",
+      "First-hand 2026 account of a kids-only autograph area near Field 1 and occasional player stops near the Home Plate Gate. 2026 game-day parking reported at $12–$20 per car, depending on lot.",
     note: "Visitor report, not official access policy. Locations and age rules must be reconfirmed on the day.",
   },
   {
@@ -225,6 +227,33 @@ export const sources: Source[] = [
     kind: "news",
     supports:
       "The collective bargaining agreement expires Dec. 1, 2026; a work stoppage could affect spring training.",
+  },
+  {
+    id: "mlb-lockout-2026",
+    title: "Without agreement on new CBA, MLB commences lockout",
+    publisher: "MLB.com",
+    url: springStatus.sources.announcement,
+    checked: springStatus.checked,
+    kind: "official",
+    supports: "Owners initiated a lockout on December 2, 2026.",
+  },
+  {
+    id: "mlb-lockout-outlook-2026",
+    title: "MLB lockout questions and answers, 2026–27",
+    publisher: "MLB.com",
+    url: springStatus.sources.outlook,
+    checked: springStatus.checked,
+    kind: "official",
+    supports: "MLB's stated intention to start spring training on time; this is not a guaranteed start date.",
+  },
+  {
+    id: "ap-lockout-2026",
+    title: "MLB locks out its players in salary cap fight that risks 2027 season",
+    publisher: "Associated Press",
+    url: springStatus.sources.reporting,
+    checked: springStatus.checked,
+    kind: "news",
+    supports: "December 2 lockout, expired labor agreement and salary-cap disagreement.",
   },
   // History
   {

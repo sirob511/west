@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./planner.css";
 import "./guide.css";
+import { SeasonNotice } from "@/components/layout/SeasonNotice";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { site } from "@/data/site";
@@ -55,6 +56,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${sans.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
+        <a href="#main" className="skip-link">Skip to content</a>
+        <SeasonNotice />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

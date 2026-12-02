@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
 import { ExperienceCards } from "@/components/guide/ExperienceCards";
+import { HomeOpener } from "@/components/guide/HomeOpener";
 import { OrientationMap } from "@/components/guide/OrientationMap";
 
 export const metadata = pageMetadata({
-  title: "Wrigleyville West | An Illustrated Guide to Cubs Spring Training",
+  title: "An Illustrated Guide to Cubs Spring Training",
   description: "Watch the Cubs, explore the practice fields, try for an autograph and stay near Sloan Park. An independent illustrated guide to spring training in Mesa, Arizona.",
   path: "/",
 });
 export default function Home() {
   return (
     <div className="guide-wrap illustrated-home">
+      <HomeOpener />
       <header className="guide-opening home-opening">
         <p className="eyebrow">The illustrated guide to Cubs spring training · Mesa, Arizona</p>
         <h1>What will you come home <em>talking about?</em></h1>
@@ -32,7 +34,7 @@ export default function Home() {
       <nav className="guide-reading-list" aria-label="More useful guides">
         <Link href="/do-you-need-a-car"><span>Do you need a rental car?</span><strong>Stay close and walk to baseball.</strong></Link>
         <Link href="/beyond-baseball"><span>Between games</span><strong>Lake walks & Riverview Park.</strong></Link>
-        <Link href="/spring-training/2027"><span>Choose your game</span><strong>The 2027 Cubs schedule.</strong></Link>
+        <Link href="/spring-training-with-a-dog"><span>Bringing your dog?</span><strong>Hotels, walks & care during games.</strong></Link>
       </nav>
     </div>
   );
