@@ -1,6 +1,8 @@
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import Image from "next/image";
+import { historyPhotos } from "@/data/history-photos";
 const photos = {
+  ...historyPhotos,
   grandstand: {
     src: "/photos/sloan-park-grandstand-2017.webp",
     alt: "Sloan Park grandstand in February 2017, with Cubs lettering on the scoreboard and team signs on the stadium fascia, photographed from the outfield side.",
@@ -44,7 +46,7 @@ export function PlacePhoto({
 }: {
   className?: string;
   eager?: boolean;
-  place?: "ballpark" | "park" | "grandstand";
+  place?: keyof typeof photos;
 }) {
   const p = photos[place];
   return (
@@ -66,7 +68,7 @@ export function PlacePhoto({
         <ExternalLink compact href={p.license}>
           {p.licenseName}
         </ExternalLink>{" "}
-        · resized / cropped
+        · {"changes" in p ? p.changes : "resized / cropped"}
       </figcaption>
     </figure>
   );

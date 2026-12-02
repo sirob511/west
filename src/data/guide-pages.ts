@@ -144,7 +144,7 @@ export const guidePages: GuidePage[] = [
   {
     path: "/history",
     title: "Cubs Spring Training History: Wrigleyville West in Mesa",
-    description: "From the first spring in Mesa to Sloan Park and its neighborhood: the story behind Wrigleyville West.",
+    description: "Trace Cubs spring training from Catalina Island to Mesa’s Rendezvous Park, Hohokam Stadium and Sloan Park, with historic photos and key dates.",
     lastModified: "2026-12-02",
     changeFrequency: "yearly",
     priority: 0.6,

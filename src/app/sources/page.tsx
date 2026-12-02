@@ -2,6 +2,7 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { pageMetadata } from "@/lib/meta";
 import { Container } from "@/components/ui/Section";
 import { sources, type Source } from "@/data/sources";
+import { historyPhotos } from "@/data/history-photos";
 import { awayBallparkDetails } from "@/data/away-ballparks";
 
 export const metadata = pageMetadata({ path: "/sources" });
@@ -26,6 +27,14 @@ export default function SourcesPage() {
               Photography &amp; illustrations
             </h2>
             <ul className="mt-5 space-y-4">
+              {Object.values(historyPhotos).map((photo) => (
+                <li key={photo.src}>
+                  <strong>{photo.caption}</strong>{" "}
+                  <ExternalLink compact className="link" href={photo.source}>Photograph by {photo.author}</ExternalLink>,{" "}
+                  <ExternalLink compact className="link" href={photo.license}>{photo.licenseName}</ExternalLink>.
+                  {" "}Displayed image: {photo.changes}.
+                </li>
+              ))}
               <li>
                 <strong>Sloan Park, March 2023:</strong>{" "}
                 <ExternalLink compact

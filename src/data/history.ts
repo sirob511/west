@@ -1,6 +1,10 @@
+import type { historyPhotos } from "./history-photos";
+
 export type HistoryEvent = {
   year: string;
   date?: string;
+  photo?: keyof typeof historyPhotos | "grandstand";
+  archivePhoto?: { label: string; url: string };
   title: string;
   body: string;
   sources: string[];
@@ -10,11 +14,23 @@ export type HistoryEvent = {
 // Ordered chronologically. Every entry is written from verified sources; see /sources.
 export const history: HistoryEvent[] = [
   {
-    year: "1922",
-    title: "Island beginnings",
+    year: "1921",
+    title: "Spring training on Catalina Island",
     body:
-      "The Cubs hold spring training on Santa Catalina Island off the California coast. Apart from the war years, they keep going back until 1951.",
-    sources: ["catalina-cubs"],
+      "The Cubs begin training in Avalon, on Santa Catalina Island off Southern California. Except for three wartime springs, it remains their camp through 1951.",
+    archivePhoto: {
+      label: "See the Cubs on Catalina in the late 1920s",
+      url: "https://lacountylibrary.contentdm.oclc.org/digital/collection/p15952coll10/id/30/",
+    },
+    sources: ["cubs-media-guide-spring", "lacounty-catalina-history"],
+    era: "early",
+  },
+  {
+    year: "1943–45",
+    title: "A wartime camp in Indiana",
+    body:
+      "For three springs during World War II, the Cubs train in French Lick, Indiana. They return to Catalina in 1946.",
+    sources: ["cubs-media-guide-spring"],
     era: "early",
   },
   {
@@ -27,25 +43,34 @@ export const history: HistoryEvent[] = [
   },
   {
     year: "1966",
-    title: "A detour",
+    title: "From Mesa to Long Beach and Scottsdale",
     body:
-      "The Cubs leave Mesa and train in Long Beach, California, before settling in Scottsdale. For a few springs, Mesa has no Cubs at all.",
-    sources: ["mesa-hohokam-history", "springtrainingonline-cubs"],
+      "After 14 springs in Mesa, the Cubs train in Long Beach, California, in 1966. Scottsdale becomes their spring home from 1967 through 1978.",
+    sources: ["cubs-media-guide-spring"],
     era: "mesa",
   },
   {
-    year: "1979",
-    title: "Back to Mesa, for good",
+    year: "1977",
+    title: "The first Hohokam ballpark opens",
     body:
-      "The Cubs return to Mesa and play at HoHoKam Park, which opened in 1977 on the site of Rendezvous Park. They have trained in Mesa every spring since.",
+      "The Oakland Athletics move from downtown’s Rendezvous Park to Mesa’s new Hohokam ballpark north of downtown.",
+    sources: ["mesa-hohokam-history", "mesa-city-history"],
+    era: "hohokam",
+  },
+  {
+    year: "1979",
+    title: "The Cubs return to Mesa",
+    body:
+      "The Cubs move back from Scottsdale and take over the first Hohokam ballpark as the Athletics leave for Scottsdale. Mesa has been the Cubs’ spring training home ever since.",
     sources: ["mesa-hohokam-history"],
     era: "hohokam",
   },
   {
     year: "1997",
-    title: "A new HoHoKam",
+    title: "A bigger Hohokam Stadium",
     body:
-      "The old stadium is torn down and a new HoHoKam Stadium opens in February 1997 with about 12,500 seats. Crowds keep growing. In 2009 the Cubs set a Cactus League season attendance record there.",
+      "A larger stadium replaces the original at Hohokam Park in February. In 2009, the Cubs set a Cactus League season attendance record there.",
+    photo: "hohokam",
     sources: ["mesa-hohokam-history", "mlb-attendance-2014"],
     era: "hohokam",
   },
@@ -76,6 +101,16 @@ export const history: HistoryEvent[] = [
     era: "sloan",
   },
   {
+    year: "2013",
+    date: "Mar. 28, 2013",
+    title: "Farewell to Hohokam",
+    body:
+      "Chicago plays its final spring home game at Hohokam Stadium. Alfonso Soriano homers, but Seattle wins 6–4. The Cubs move to their new Mesa ballpark the following spring.",
+    photo: "watkins",
+    sources: ["mlb-hohokam-finale", "mesa-hohokam-history"],
+    era: "hohokam",
+  },
+  {
     year: "2014",
     date: "Feb. 27, 2014",
     title: "Cubs Park opens",
@@ -91,6 +126,16 @@ export const history: HistoryEvent[] = [
     body:
       "The ballpark is renamed Sloan Park under a naming-rights deal with Sloan Valve Co., a Chicago-area manufacturer. That April, the Sheraton Mesa Hotel at Wrigleyville West opens across the street. It is the first building to carry the name.",
     sources: ["mlb-sloan-naming-2015", "hospitality-design-sheraton"],
+    era: "sloan",
+  },
+  {
+    year: "2017",
+    date: "Feb. 24, 2017",
+    title: "Back in Mesa as World Series champions",
+    body:
+      "After winning the 2016 World Series, the Cubs return to Sloan Park as defending champions. Fans line up outside the ballpark for a photo with the trophy the day before the home opener.",
+    photo: "grandstand",
+    sources: ["mlb-cubs-trophy-mesa"],
     era: "sloan",
   },
   {

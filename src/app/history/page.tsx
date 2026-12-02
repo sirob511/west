@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
 import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { SourceRefs } from "@/components/ui/Sources";
 import { history } from "@/data/history";
 export const metadata = pageMetadata({ path: "/history" });
@@ -38,11 +39,22 @@ export default function HistoryPage() {
         <ol className="history-entries">
           {history.map((e, i) => (
             <li key={`${e.year}-${i}`}>
-              <span>{e.year}</span>
-              <div>
-                <h3>{e.title}</h3>
-                <p>{e.body}</p>
-                <SourceRefs ids={e.sources} className="mt-3" />
+              <div className="history-date">
+                <span>{e.year}</span>
+                {e.date && <small>{e.date.replace(/, \d{4}$/, "")}</small>}
+              </div>
+              <div className={e.photo ? "history-entry-with-photo" : undefined}>
+                <div>
+                  <h3>{e.title}</h3>
+                  <p>{e.body}</p>
+                  {e.archivePhoto && (
+                    <p className="mt-3">
+                      <ExternalLink className="text-link" href={e.archivePhoto.url}>{e.archivePhoto.label}</ExternalLink>
+                    </p>
+                  )}
+                  <SourceRefs ids={e.sources} className="mt-3" />
+                </div>
+                {e.photo && <PlacePhoto place={e.photo} className="history-photo" />}
               </div>
             </li>
           ))}

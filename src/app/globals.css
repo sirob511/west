@@ -2274,14 +2274,34 @@ p {
 }
 .history-entries > li {
   display: grid;
-  grid-template-columns: 150px 1fr;
+  grid-template-columns: 150px minmax(0, 1fr);
   gap: 30px;
   padding: 28px 0;
   border-top: 1px solid #c8d2bc;
 }
-.history-entries > li > span {
-  font: 400 2.7rem var(--font-display);
+.history-date {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font: 400 clamp(2rem, 3vw, 2.5rem)/1.08 var(--font-display);
   color: #8a6847;
+}
+.history-date small {
+  font: 600 0.8125rem/1.4 var(--font-sans);
+  color: #626c60;
+}
+.history-entry-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: start;
+}
+.history-photo {
+  border: 1px solid var(--guide-line);
+  background: var(--color-paper);
+}
+.history-photo figcaption {
+  font-size: 0.75rem;
 }
 .history-entries h3 {
   font: 450 1.6rem var(--font-display);
@@ -2332,8 +2352,15 @@ p {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .history-entries > li > span {
+  .history-date {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
     font-size: 2rem;
+  }
+  .history-entry-with-photo {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
   .history-entries h3 {
     font-size: 1.4rem;
