@@ -43,8 +43,19 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     if (serious.length || h1 !== 1) failures++;
     console.log(`${serious.length || h1 !== 1 ? "✗" : "✓"} ${label}: ${serious.length} serious/critical, ${minor.length} minor axe issues, ${h1} h1`);
     for (const v of [...serious, ...minor]) console.log(`    [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length}) e.g. ${v.nodes[0]?.target}`);
-    const badExternal = await page.locator("a[href]").evaluateAll(as => as.filter(a => /^https?:/.test(a.href) && new URL(a.href).origin !== location.origin && (a.target !== "_blank" || !a.relList.contains("noopener") || !a.relList.contains("noreferrer"))).map(a=>a.href));
-    if (badExternal.length) { console.log(`✗ external links missing new-tab protection: ${badExternal.join(", ")}`); failures++; }
+    const details = await page.locator("main details").count();
+    if (details) { console.log(`✗ ${path} hides main content in ${details} disclosure(s)`); failures++; }
+    const badExternal = await page.locator("main a[href]").evaluateAll(anchors => anchors.filter(a => {
+      if (!/^https?:/.test(a.href) || new URL(a.href).origin === location.origin) return false;
+      const cue = a.querySelector(".external-link-cue");
+      const accessibleText = a.getAttribute("aria-label") || a.textContent;
+      const visibleLink = a.getClientRects().length && getComputedStyle(a).visibility !== "hidden";
+      const visibleCue = cue && getComputedStyle(cue).display !== "none" && cue.getBoundingClientRect().width > 0;
+      return a.target !== "_blank" || !a.relList.contains("noopener") || !a.relList.contains("noreferrer") ||
+        !a.title.includes("external site, opens in a new tab") || !accessibleText.includes("external site, opens in a new tab") ||
+        !cue || (visibleLink && !visibleCue);
+    }).map(a => a.href));
+    if (badExternal.length) { console.log(`✗ external links missing protection or a visible/accessible warning: ${badExternal.join(", ")}`); failures++; }
     if (w === 1440) {
       for (const href of await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")))) {
         if (href.startsWith("/") && !/\.(ics|txt|xml|png|svg|pdf)$/.test(href.split("#")[0])) internal.add(href.split("#")[0] || "/");
@@ -77,13 +88,25 @@ if (!sitemap.includes("/spring-training/2027/updates") || sitemap.includes("/my-
   console.log("✗ sitemap must include current updates and exclude retired trip builder"); failures++;
 }
 
-// Keyboard: illustrated map links lead to the corresponding guide.
+// Keyboard: markers reveal a fact in place; only its explicit guide link navigates.
 await page.goto(base + "/neighborhood", { waitUntil: "networkidle" });
-const fieldLink = page.getByRole("link", { name: "1 Fields 3–6", exact: true });
-await fieldLink.focus();
-await page.keyboard.press("Enter");
-await page.waitForURL(base + "/watch-practice#west-fields");
-console.log("✓ keyboard: illustrated map link opens the field guide");
+const mapButtons = page.getByRole("group", { name: "Places on the map", exact: true });
+for (const [number, label] of [[3, "Sloan Park"], [1, "Fields 3–6"]]) {
+  const marker = mapButtons.getByRole("button", { name: `${number} ${label}`, exact: true });
+  await marker.focus();
+  const before = await page.evaluate(() => scrollY);
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(text => [...document.querySelectorAll('.map-place-fact[data-active="true"]')].some(fact => fact.querySelector("h2")?.textContent.includes(text)), label);
+  const fact = page.locator('.map-place-fact[data-active="true"]');
+  const valid = page.url() === base + "/neighborhood" && await fact.isVisible() &&
+    await page.locator(".map-place-fact:visible").count() === 1 &&
+    await marker.getAttribute("aria-pressed") === "true" &&
+    Math.abs(await page.evaluate(() => scrollY) - before) <= 1;
+  if (!valid) { console.log(`✗ map marker ${label} must reveal its fact without navigating or scrolling`); failures++; }
+}
+await page.locator('.map-place-fact[data-active="true"]').getByRole("link", { name: "Practice times & access", exact: true }).click();
+await page.waitForURL(base + "/watch-practice");
+console.log("✓ keyboard: map markers show facts in place; explicit links open the guide");
 
 await browser.close();
 console.log(failures ? `\n${failures} problem(s) found.` : "\nAll checks passed.");

@@ -6,7 +6,25 @@ import assert from "node:assert/strict";
 const base = process.argv[2] || "http://localhost:3000";
 const engineName = process.env.QA_BROWSER || "chromium";
 const browser = await ({ chromium, firefox, webkit }[engineName]).launch();
-const routes = ["/", "/watch-practice", "/neighborhood", "/sloan-park", "/autographs", "/where-to-stay", "/food-and-drink", "/experiences", "/plan-your-visit", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/do-you-need-a-car", "/spring-training-with-a-dog"];
+const routes = ["/", "/watch-practice", "/neighborhood", "/sloan-park", "/autographs", "/where-to-stay", "/food-and-drink", "/gear", "/beyond-baseball", "/experiences", "/plan-your-visit", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/do-you-need-a-car", "/spring-training-with-a-dog", "/history", "/about", "/sources", "/legal"];
+async function assertExternalWarnings(page, context) {
+  const badLinks = await page.locator("main a[href]").evaluateAll(anchors => anchors.filter(a => {
+    if (!/^https?:/.test(a.href) || new URL(a.href).origin === location.origin) return false;
+    const cue = a.querySelector(".external-link-cue");
+    const accessibleText = a.getAttribute("aria-label") || a.textContent;
+    const visibleLink = a.getClientRects().length && getComputedStyle(a).visibility !== "hidden";
+    const visibleCue = cue && getComputedStyle(cue).display !== "none" && cue.getBoundingClientRect().width > 0;
+    return a.target !== "_blank" || !a.relList.contains("noopener") || !a.relList.contains("noreferrer") ||
+      !a.title.includes("external site, opens in a new tab") || !accessibleText.includes("external site, opens in a new tab") ||
+      !cue || (visibleLink && !visibleCue);
+  }).map(a => a.href));
+  assert.deepEqual(badLinks, [], `${context}: external links need visible warnings, accessible new-tab text and secure attributes`);
+}
+async function assertPracticeAnswers(page) {
+  const answer = page.locator(".map-guide-support article").filter({ has: page.getByRole("heading", { name: "Players & autographs", exact: true }) }).locator("p");
+  assert(await answer.isVisible(), "Practice answer is visible without opening a disclosure");
+  assert.match(await answer.innerText(), /isn’t guaranteed/);
+}
 try {
   const page = await browser.newPage();
   const errors = [];
@@ -19,6 +37,8 @@ try {
       assert(bounds.page <= bounds.viewport + 1, `${route} overflows at ${width}px`);
       assert.equal(await page.locator("h1:visible").count(), 1, route);
       assert.equal(await page.locator('a[href^="/my-trip"], .save-experience').count(), 0, `Trip builder CTA on ${route}`);
+      assert.equal(await page.locator("main details").count(), 0, `Main content must be visible on ${route}`);
+      await assertExternalWarnings(page, `${route} at ${width}px`);
       const brokenImages = await page.locator("main img").evaluateAll(imgs => imgs.filter(img => img.complete && img.naturalWidth === 0).map(img => img.src));
       assert.deepEqual(brokenImages, [], `Broken image on ${route}`);
     }
@@ -32,8 +52,14 @@ try {
   for (const street of ["Clark St.", "Rio Salado Parkway", "Cubs Way", "Riverview", "Dobson Rd."]) {
     assert(await page.locator(".map-road:visible").filter({ hasText: street }).isVisible(), `Street label ${street}`);
   }
-  await page.locator(".guide-details:visible summary").first().click();
-  assert(await page.locator(".guide-details:visible details").first().evaluate(el => el.open));
+  await assertPracticeAnswers(page);
+  const practiceMarker = page.getByRole("group", { name: "Places on the map", exact: true }).getByRole("button", { name: "2 Main practice fields", exact: true });
+  const practiceURL = page.url();
+  await practiceMarker.click();
+  assert.equal(page.url(), practiceURL, "A map marker shows information without navigation");
+  assert.equal(await practiceMarker.getAttribute("aria-pressed"), "true");
+  assert.match(await page.locator('.map-place-fact[data-active="true"]:visible').innerText(), /Across Clark Street/);
+  assert.equal(await page.locator(".map-place-fact:visible").count(), 1);
   await page.locator(".mobile-nav summary").click();
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".mobile-nav").getAttribute("open"), null);
@@ -43,7 +69,7 @@ try {
   await page.waitForFunction(() => !document.querySelector(".mobile-nav")?.open);
   await page.goto(base + "/my-trip?trip=1&arrival=2027-02-20");
   assert.equal(new URL(page.url()).pathname, "/");
-  console.log("✓ Guide discovery, street labels, disclosures, mobile navigation and retired URL");
+  console.log("✓ Guide discovery, street labels, in-place map facts, visible answers, mobile navigation and retired URL");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base + "/sloan-park");
   const gameTabIds = ["seating", "rules", "layout", "beyond-game", "faq"];
@@ -122,10 +148,16 @@ try {
   assert.equal(await page.locator('tr[data-home="false"]:visible').count(), 0);
   const noJS = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const plain = await noJS.newPage();
-  for (const route of ["/", "/watch-practice", "/neighborhood", "/autographs", "/spring-training/2027/updates", "/do-you-need-a-car", "/spring-training-with-a-dog"]) {
+  for (const route of routes) {
     await plain.goto(base + route);
     assert.equal(await plain.locator("h1:visible").count(), 1);
     assert(await plain.locator("main").innerText());
+    assert.equal(await plain.locator("main details").count(), 0, `No hidden disclosures without JavaScript: ${route}`);
+    await assertExternalWarnings(plain, `${route} without JavaScript`);
+    for (const map of await plain.locator(".orientation-map").all()) {
+      assert.equal(await map.locator(".map-place-fact:visible").count(), await map.locator(".map-place-fact").count(), `All map facts readable without JavaScript: ${route}`);
+      assert.equal(await map.locator(".map-hotspot:visible, .map-place-buttons:visible").count(), 0, `Hide inactive map controls without JavaScript: ${route}`);
+    }
   }
   await plain.goto(base + "/sloan-park");
   assert(await plain.locator(".game-tab-list").isHidden(), "Hide game-day tab controls without JavaScript");
@@ -135,8 +167,7 @@ try {
     assert((await plain.locator(`#${id}`).innerText()).trim().length > 40, `Readable section content without JavaScript: ${id}`);
   }
   await plain.goto(base + "/watch-practice");
-  await plain.locator(".guide-details summary").first().click();
-  assert(await plain.locator("details").filter({ has: plain.locator("summary", { hasText: "Will I see a particular player?" }) }).evaluate(el => el.open));
+  await assertPracticeAnswers(plain);
   await plain.locator(".mobile-nav summary").click();
   assert(await plain.locator(".mobile-menu").isVisible());
   await noJS.close();

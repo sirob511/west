@@ -15,6 +15,7 @@
     "art": "node scripts/build-art.mjs",
     "qa": "node scripts/qa.mjs",
     "qa:guide": "node scripts/qa-guide.mjs",
+    "qa:maps": "node scripts/qa-maps.mjs",
     "map:pdf": "node scripts/build-guide-map.mjs"
   },
   "dependencies": {
