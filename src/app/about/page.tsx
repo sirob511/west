@@ -24,7 +24,7 @@ export default function AboutPage() {
         </section>
         <section id="standards" className="mt-8">
           <h2 className="display text-2xl font-semibold">Sources &amp; corrections</h2>
-          <p className="mt-3">We link sources beside factual claims and identify the season for policies and prices. Estimates and editorial recommendations are labeled. We do not guarantee shade, player appearances or access.</p>
+          <p className="mt-3">We link sources beside factual claims, identify the season for policies and prices, and label estimates and editorial recommendations.</p>
           <p><Link href="/sources" className="link">Source list</Link></p>
           <span id="corrections" />
           {site.contactEmail && <p>Send corrections and supporting sources to <a className="link" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}

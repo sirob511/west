@@ -119,27 +119,27 @@ export const guides: Record<string, Guide> = {
     label: "Cubs gear at Sloan Park",
     title: "Cubs gear at Sloan Park",
     description:
-      "Find the Cubs store inside Sloan Park’s Right Field Gate, with store hours and non-game-day access to check before visiting.",
+      "Find the Cubs store inside Sloan Park’s Right Field Gate, with game-day shopping advice and tips for bringing an autograph item.",
     answer: "The ballpark store is inside Right Field Gate.",
     sections: [
       {
-        title: "Hours & entry",
-        body: "2027 store hours and non-game-day access are not confirmed. Check directly before visiting without a game ticket.",
+        title: "Shopping during a game",
+        body: "Head to Right Field Gate for the ballpark store. Ask the store about a particular jersey, size or collectible.",
+        link: { href: "/sloan-park#layout", label: "Ballpark gates" },
+      },
+      {
+        title: "Visiting without a game ticket",
+        body: "Contact the store for non-game-day hours and entry arrangements before making a separate trip.",
         link: {
           href: "https://www.mlb.com/cubs/sloan-park/guide",
           label: "Official visitor guide",
         },
       },
-      {
-        title: "Shopping during a game",
-        body: "Find Right Field Gate on arrival. If you want a particular jersey, size or collectible, ask the store about availability.",
-        link: { href: "/sloan-park#layout", label: "Ballpark gates" },
-      },
     ],
     faqs: [
       {
         q: "Should I buy something for an autograph?",
-        a: "You can bring an item from home. If you plan to buy one at the park, check store access first; stock and signatures are not guaranteed.",
+        a: "Bring an item and a pen from home if you want to try for an autograph before entering the ballpark. You won’t need to fit a store stop into the morning.",
       },
     ],
     sources: [
@@ -159,7 +159,7 @@ export const guides: Record<string, Guide> = {
     sections: [
       {
         title: "Breakfast · Courtyard Bistro",
-        body: "Coffee and breakfast next to Sloan Park. Check serving hours and whether breakfast is included in your room rate.",
+        body: "Coffee and breakfast next to Sloan Park, inside Courtyard Mesa at Wrigleyville West.",
         link: {
           href: "https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/dining/",
           label: "Bistro menu & hours",
@@ -167,7 +167,7 @@ export const guides: Record<string, Guide> = {
       },
       {
         title: "Dinner · Sheraton’s Stats Sports Grill",
-        body: "Currently opens at 5 p.m., so an afternoon game may finish before service starts. Confirm hours for your visit.",
+        body: "Opens at 5 p.m. Plan on an evening meal; an afternoon game can finish before dinner service starts.",
         link: {
           href: "https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/dining/",
           label: "Stats menu & hours",
@@ -185,7 +185,7 @@ export const guides: Record<string, Guide> = {
     faqs: [
       {
         q: "Can our dog join us on a patio?",
-        a: "Ask the restaurant. A hotel’s pet policy does not establish access to its restaurant or pool area.",
+        a: "Ask the restaurant about patio seating with a dog. A pet-friendly hotel does not automatically allow pets in dining or pool areas.",
       },
     ],
     sources: [
@@ -209,7 +209,7 @@ export const guides: Record<string, Guide> = {
     sections: [
       {
         title: "Riverview Park",
-        body: "Next to Sloan Park: lake paths, a shaded playground, climbing structures and a seasonal splash pad. Check splash-pad hours and maintenance closures.",
+        body: "Lake paths, a shaded playground, climbing structures and a seasonal splash pad, next to Sloan Park.",
         link: {
           href: "https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Riverview-Park",
           label: "Park hours & facilities",
@@ -217,12 +217,12 @@ export const guides: Record<string, Guide> = {
       },
       {
         title: "Rio Salado Pathway",
-        body: "For a longer walk, the pathway leads toward Tempe Town Lake. Check the distance and return route, and bring water.",
+        body: "Walk toward Tempe Town Lake for a longer outing. Bring water and allow time for the return walk.",
         link: { href: "/neighborhood", label: "Around Sloan Park" },
       },
       {
         title: "Other Cactus League ballparks",
-        body: "Allow for a drive to other venues. Check each club’s schedule and tickets before heading out.",
+        body: "For away games, buy tickets from the home club and allow extra time for game-day traffic.",
         link: {
           href: "/spring-training#cactus-league",
           label: "Ballparks & driving estimates",

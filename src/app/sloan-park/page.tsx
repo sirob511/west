@@ -117,7 +117,7 @@ export default function SloanParkPage() {
                 <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
                 <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">Accessibility</ExternalLink>
               </nav>
-              <p className="fine-print">{POLICY_SEASON} gate, parking and shuttle guidance · Confirm current services before traveling.</p>
+              <p className="fine-print">Gate, parking and shuttle guidance: {POLICY_SEASON} season.</p>
               <SourceRefs ids={["cubs-guide-2026", "cubs-transportation-2026", "bcb-2026-visitor"]} />
             </>,
           },
@@ -131,7 +131,7 @@ export default function SloanParkPage() {
               <p className="related-reading"><Link href="/beyond-baseball">Riverview Park</Link></p>
               <article className="guide-answer">
                 <h3>Where is the replica marquee?</h3>
-                <p>Inside First Base Gate, when access allows. <ExternalLink href="https://www.abc15.com/news/news-photo-gallery/take-a-tour-of-sloan-park-the-spring-training-home-of-the-chicago-cubs">Ballpark photo tour</ExternalLink></p>
+                <p>Inside First Base Gate. Stop for a photo after entering the ballpark. <ExternalLink href="https://www.abc15.com/news/news-photo-gallery/take-a-tour-of-sloan-park-the-spring-training-home-of-the-chicago-cubs">Ballpark photo tour</ExternalLink></p>
               </article>
             </>,
           },
@@ -141,9 +141,9 @@ export default function SloanParkPage() {
             content: <div className="guide-answers">
               {[
                 ["Is the lawn a good choice for families?", "Bring a blanket and arrive early for a spot. Expect full sun; chairs are not permitted."],
-                ["Can I leave and come back?", "The 2026 guide does not allow re-entry. Bring what you need before entering."],
+                ["Can I leave and come back?", "No re-entry. Bring what you need before entering."],
                 ["What about accessibility?", "Contact the club before booking for specific seating or mobility needs. Fan Services is just inside First Base Gate."],
-                ["Can I visit the practice fields?", "Public access and workouts vary. Check the club’s current practice schedule before going."],
+                ["Can I visit the practice fields?", "Yes. The public practice fields are west of Sloan Park. Use the club’s daily workout schedule to time your visit."],
               ].map(([question, answer]) => (
                 <article className="guide-answer" key={question}><h3>{question}</h3><p>{answer}</p></article>
               ))}

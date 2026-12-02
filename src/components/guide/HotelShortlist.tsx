@@ -41,8 +41,7 @@ export function HotelShortlist() {
         </article>
       </div>
       <p className="fine-print">
-        Walking times are estimates from Sloan Park and don’t assess accessibility.
-        Confirm room type, total price and cancellation terms with the hotel.
+        Approximate walking times from Sloan Park.
       </p>
       <BookingDisclosure ids={["courtyard", "sheraton"]} />
     </>

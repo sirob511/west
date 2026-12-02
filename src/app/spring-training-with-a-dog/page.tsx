@@ -56,9 +56,8 @@ export default function DogPage() {
           </article>
         </div>
         <p className="fine-print">
-          Confirm your dog’s eligibility,
-          pet-room availability and total fees before booking. Service-animal
-          access is separate from pet policies.
+          Reserve a pet-friendly room and give the hotel your dog’s size and breed.
+          Service-animal access is separate from pet policies.
         </p>
       </section>
       <section className="dog-care">
@@ -111,8 +110,8 @@ export default function DogPage() {
             transfer; not every rideshare takes dogs.
           </p>
           <p>
-            A rental car may help with care drop-offs. Choose the care location
-            before deciding on transport.
+            Choose the care location before deciding on transport. A rental car
+            helps with drop-offs farther from the hotel.
           </p>
           <Link href="/do-you-need-a-car" className="text-link">
             Rental cars & airport transfers →

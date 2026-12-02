@@ -1,14 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { OrientationLandmark } from "./OrientationMap";
 
-const subscribe = () => () => {};
-const clientSnapshot = () => true;
-const serverSnapshot = () => false;
-
-/** One static image and local selection state; no navigation, scrolling or map engine. */
+/** Every answer stays visible; pins only highlight the corresponding place. */
 export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
   landmarks: readonly OrientationLandmark[];
   children: ReactNode;
@@ -16,7 +12,6 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const [selected, setSelected] = useState(0);
-  const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const id = useId();
   const markers = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -35,11 +30,9 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
   }
 
   return (
-    <div className="map-guide-layout">
+    <div className="map-guide-layout" data-place-count={landmarks.length}>
       <noscript><style>{`
-        .map-hotspot, .map-place-buttons { display: none !important; }
-        .map-place-facts { display: block !important; }
-        .map-place-fact { visibility: visible !important; pointer-events: auto !important; margin-bottom: 1.25rem; }
+        .map-hotspot { display: none !important; }
       `}</style></noscript>
       <div className="map-picture-column">
         <div className="orientation-picture">
@@ -63,28 +56,20 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
             ))}
           </div>
         </div>
-        {landmarks.length > 1 && <div className="map-place-buttons" role="group" aria-label="Choose a place">
-          {landmarks.map((place, index) => (
-            <button key={place.number} type="button" aria-pressed={selected === index} aria-controls={`${id}-fact-${place.number}`} onClick={() => setSelected(index)}>
-              <span>{place.number}</span>{place.label}
-            </button>
-          ))}
-        </div>}
       </div>
-      <div className="map-place-facts" aria-live="polite" aria-atomic="true">
+      <div className="map-place-facts" data-place-count={landmarks.length}>
         {landmarks.map((place, index) => (
           <section
             key={place.number}
             id={`${id}-fact-${place.number}`}
             className="map-place-fact"
             data-active={selected === index}
-            aria-hidden={hydrated && selected !== index ? true : undefined}
-            inert={hydrated && selected !== index}
             aria-labelledby={`${id}-heading-${place.number}`}
           >
             <Heading id={`${id}-heading-${place.number}`}><span className="map-fact-number" aria-hidden="true">{place.number}</span>{place.label}</Heading>
+            {place.highlights && <ul className="map-place-highlights">{place.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}
             <p>{place.description}</p>
-            {place.href && place.linkLabel && <Link href={place.href} className="text-link">{place.linkLabel}</Link>}
+            {place.href && place.linkLabel && <Link href={place.href} className="text-link">{place.linkLabel}<span aria-hidden="true"> →</span></Link>}
           </section>
         ))}
       </div>

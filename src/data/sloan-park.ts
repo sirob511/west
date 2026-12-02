@@ -51,8 +51,8 @@ export const seatingAreas: SeatingArea[] = [
   {
     name: "Infield Reserved",
     where: "Reserved seating around the infield.",
-    feel: "A good all-around view of the game, and the steadiest relief from the sun.",
-    shade: "The club says most of these seats are shaded for the whole game.",
+    feel: "Start here for shade and a view across the infield.",
+    shade: "Most seats are shaded for the whole game, according to the club.",
   },
   {
     name: "Infield Box",
@@ -69,14 +69,14 @@ export const seatingAreas: SeatingArea[] = [
   {
     name: "Lawn (berm)",
     where: "The grass hill that wraps the outfield. It's general admission.",
-    feel: "Bring a blanket and spread out. It's the classic spring training experience, and a favorite with families.",
+    feel: "General admission on the grass beyond the outfield. Bring a blanket and arrive early for a spot.",
     shade: "Plan to be in full sun. Blankets and towels are allowed; chairs are not.",
   },
   {
     name: "Budweiser Rooftop",
     where: "A raised deck over the outfield with high-tops and some fixed seats.",
     feel: "A social space with stools and TVs. Seats are first come, first served.",
-    shade: "The club says there's some shade, but it's mostly sunny.",
+    shade: "Mostly sunny, with some shade.",
   },
   {
     name: "Party decks",
@@ -90,7 +90,7 @@ export const gates = [
   { name: "Home Plate Gate", side: "Southwest", note: "Has the reverse ATM, where you can turn cash into a payment card." },
   { name: "First Base Gate", side: "South", note: "Fan Services is just inside. The free game-day shuttles stop here." },
   { name: "Right Field Gate", side: "Southeast", note: "Closest to the rideshare zone across Sheffield Ave. The smoking area is nearby." },
-  { name: "Center Field Gate", side: "North", note: "North-side entrance near the outfield. Follow current signage for accessible shuttle stops." },
+  { name: "Center Field Gate", side: "North", note: "North-side entrance near the outfield. Accessible shuttle stops are signposted." },
 ];
 
 export type Policy = { topic: string; rule: string; tip?: string };
@@ -136,6 +136,6 @@ export const policies: Policy[] = [
   {
     topic: "Parking",
     rule: "Game-day parking is paid, cashless and first come, first served. The lots open four hours before the game. Accessible parking is in the Blue and Yellow Lots, and a free golf-cart shuttle runs from several lots to the gates. Parking is free on days with workouts but no game.",
-    tip: "Budget about $12–$20 per car per game day, based on 2026 visitor guidance. 2027 rates are not confirmed. Expect to pay by card.",
+    tip: "Budget $12–$20 per car per game day. Pay by card or mobile wallet.",
   },
 ];

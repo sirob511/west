@@ -6,7 +6,7 @@ export const metadata = pageMetadata({
   title:
     "Where to Stay for Cubs Spring Training: Two Walkable Sloan Park Hotels",
   description:
-    "Start with Courtyard or Sheraton at Wrigleyville West for a walkable Cubs spring training trip. Compare priorities, meals, park access and booking checks.",
+    "Walk to Cubs spring training from Courtyard or Sheraton at Wrigleyville West. Compare pools, meals, pet policies and nearby park access.",
   path: "/where-to-stay",
 });
 export default function StayPage() {
@@ -24,13 +24,12 @@ export default function StayPage() {
           <h2>Before booking</h2>
           <ul className="advice-list">
             <li>
-              <strong>With kids:</strong> check the bed setup, pool hours and
-              whether breakfast is included in your specific rate.
+              <strong>With kids:</strong> choose your bed setup and a room rate
+              that includes breakfast if you want it covered.
             </li>
             <li>
-              <strong>With a dog:</strong> both hotels currently list pet
-              acceptance, but confirm restrictions and whether your dog may stay
-              alone.{" "}
+              <strong>With a dog:</strong> both hotels accept pets. Arrange care
+              during games and ask about the unattended-pet policy.{" "}
               <Link href="/spring-training-with-a-dog">
                 Pet fees & rules →
               </Link>

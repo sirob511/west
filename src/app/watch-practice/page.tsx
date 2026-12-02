@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
 import { OrientationMap } from "@/components/guide/OrientationMap";
-import { practiceLandmarks } from "@/data/guide-map";
+import { activityMapNotes, practiceLandmarks } from "@/data/guide-map";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 
 export const metadata = pageMetadata({
@@ -22,9 +22,9 @@ export default function PracticePage() {
       <div className="map-guide-support">
         <section aria-labelledby="practice-when">
           <h2 id="practice-when">When</h2>
-          <p>2027 workout times aren’t posted yet. Check the <ExternalLink href="https://www.mlb.com/cubs/sloan-park/schedule/practice">daily workout schedule</ExternalLink> before going.</p>
-          <p className="season-note">The lockout may affect access. <Link href="/spring-training/2027/updates">Latest spring training status</Link>.</p>
-          <article><h3>Before a game</h3><p>Public access must be open that day. A game ticket does not confirm practice-field access.</p></article>
+          <p>Check the <ExternalLink href="https://www.mlb.com/cubs/sloan-park/schedule/practice">daily workout schedule</ExternalLink> for your visit. Times and field assignments vary by day.</p>
+          <p className="season-note">{activityMapNotes.practice} <Link href="/spring-training/2027/updates">Spring training status</Link>.</p>
+          <article><h3>Before a game</h3><p>Leave time to walk back to Sloan Park before first pitch. A game ticket doesn’t guarantee the practice fields will be open.</p></article>
         </section>
         <section aria-labelledby="practice-notes">
           <h2 id="practice-notes">Worth knowing</h2>

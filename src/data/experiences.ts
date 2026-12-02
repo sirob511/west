@@ -1,7 +1,7 @@
 export const experiences = [
   {
     id: "game",
-    title: "Catch a Cubs game",
+    title: "Cubs games",
     short: "Game day",
     href: "/sloan-park",
     object: "practice",
@@ -18,7 +18,7 @@ export const experiences = [
   },
   {
     id: "autographs",
-    title: "Try for an autograph",
+    title: "Autographs",
     short: "Autographs",
     href: "/autographs",
     object: "autographs",
@@ -26,7 +26,7 @@ export const experiences = [
   },
   {
     id: "gear",
-    title: "Bring home Cubs gear",
+    title: "Cubs gear",
     short: "Gear",
     href: "/gear",
     object: "gear",
@@ -34,7 +34,7 @@ export const experiences = [
   },
   {
     id: "stay",
-    title: "Stay a short walk away",
+    title: "Stay nearby",
     short: "Hotel",
     href: "/where-to-stay",
     object: "stay",
@@ -42,7 +42,7 @@ export const experiences = [
   },
   {
     id: "food",
-    title: "Eat around the ballpark",
+    title: "Eat & drink",
     short: "Food & drink",
     href: "/food-and-drink",
     object: "food",

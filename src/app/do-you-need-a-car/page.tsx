@@ -53,8 +53,8 @@ export default function CarPage() {
       </section>
       <section className="guide-wrap parking-cost" aria-labelledby="parking-budget">
         <h2 id="parking-budget">Parking: $12–$20 per car, per game day.</h2>
-        <p>Sloan Park’s <ExternalLink href="https://www.bleedcubbieblue.com/chicago-cubs-spring-training/201926/2026-arizona-spring-training-visitors-guide" className="text-link">2026 rates</ExternalLink>; 2027 prices are not confirmed.</p>
-        <p><strong>Hotel parking:</strong> <ExternalLink href="https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/overview/" className="text-link">Courtyard</ExternalLink> and <ExternalLink href="https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/overview/" className="text-link">Sheraton</ExternalLink> list free on-site guest parking. Walk from your hotel to avoid the ballpark charge; confirm terms for your dates.</p>
+        <p>Budget based on Sloan Park’s <ExternalLink href="https://www.bleedcubbieblue.com/chicago-cubs-spring-training/201926/2026-arizona-spring-training-visitors-guide" className="text-link">2026 rates</ExternalLink>.</p>
+        <p><strong>Hotel parking:</strong> <ExternalLink href="https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/overview/" className="text-link">Courtyard</ExternalLink> and <ExternalLink href="https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/overview/" className="text-link">Sheraton</ExternalLink> offer free on-site guest parking. Walk from your hotel to avoid the ballpark charge.</p>
       </section>
       <section className="guide-wrap guide-section answer-details">
         <div>
@@ -114,7 +114,7 @@ export default function CarPage() {
               name: "How much does parking cost at Sloan Park?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Budget $12–$20 per car per game day based on 2026 visitor guidance. 2027 prices are not confirmed. Courtyard and Sheraton at Wrigleyville West currently list free on-site guest parking, so hotel guests can walk to avoid ballpark parking charges.",
+                text: "Budget $12–$20 per car per game day based on Sloan Park’s 2026 rates. Courtyard and Sheraton at Wrigleyville West offer free on-site guest parking, so hotel guests can walk to avoid ballpark parking charges.",
               },
             },
             {

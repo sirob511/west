@@ -12,23 +12,23 @@ const nudges: Record<string, [number, number]> = {
 };
 const notes: Record<string, string> = {
   "sloan-park":
-    "Cubs games · four entry gates · concessions, team store and accessible seating. Game tickets and current entry policies apply.",
+    "Cubs games · four entry gates · concessions, team store and accessible seating. Game ticket required.",
   "practice-main":
-    "Main fields across Clark Street. Check current public access; workouts and autograph opportunities vary.",
+    "Main practice fields across Clark Street from Sloan Park.",
   "practice-west":
-    "Public practice fields 3–6. Follow current signs and staff instructions. 2027 workout times are not yet confirmed.",
+    "Public practice fields 3–6, farther west of Sloan Park. Follow signs and staff directions to the public entrance.",
   "performance-center":
     "Private clubhouse and training facility. Shown only as a navigation landmark; no public access.",
   courtyard:
-    "Hotel · Bistro breakfast and coffee · pool for guests. Check rooms, dining hours and pet restrictions with the hotel.",
+    "Hotel · Bistro breakfast and coffee · pool for guests.",
   sheraton:
-    "Hotel · Stats Sports Grill · pools for guests. Check restaurant hours, rooms and pet restrictions with the hotel.",
+    "Hotel · Stats Sports Grill · pools for guests.",
   "riverview-park":
-    "Lake · shaded playground · seasonal splash pad · picnic areas · restrooms · walking paths. Check closures and park rules.",
+    "Lake · shaded playground · seasonal splash pad · picnic areas · restrooms · walking paths.",
   "mesa-riverview":
-    "Restaurants · groceries · shops · cinema. Check the individual business before heading over. Any shuttle requires a current-season check.",
+    "Restaurants · groceries · shops · cinema.",
   "bass-pro":
-    "Outdoor-sports retailer and navigation landmark. Check store hours directly.",
+    "Outdoor-sports retailer and navigation landmark.",
   "hyatt-place":
     "Another hotel option, farther from the ballpark. Factor the longer walk or a ride into your stay.",
 };
@@ -161,8 +161,7 @@ export default function PrintableMap() {
           <div>
             <h2>Places & addresses</h2>
             <p>
-              Confirm current access and opening
-              hours before you go.
+              Walking estimates start at Sloan Park.
             </p>
           </div>
         </header>
@@ -199,9 +198,8 @@ export default function PrintableMap() {
           <div>
             <h3>Access & facilities</h3>
             <p>
-              Bring water and sun protection. Stay on public routes, follow
-              signs and check the club’s current game and practice information.
-              Park facilities may close for maintenance; hotel pools are for
+              Bring water and sun protection. Use the club’s daily workout
+              schedule for practice times and public access. Hotel pools are for
               guests.
             </p>
           </div>

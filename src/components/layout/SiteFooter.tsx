@@ -39,7 +39,10 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <p>{site.disclosure}</p>
+          <div>
+            <p className="mb-2">Before you go, check current hours, access and venue policies.</p>
+            <p>{site.disclosure}</p>
+          </div>
           <span>Mesa, Arizona</span>
         </div>
       </div>

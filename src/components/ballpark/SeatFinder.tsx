@@ -81,8 +81,8 @@ export function SeatFinder() {
         </div>
       </div>
       <p className="fine-print">
-        The club does not guarantee shade in any seat. Date, weather and start
-        time matter. Guidance: 2026 season.
+        Shade varies with date and start time; no seat has guaranteed shade.
+        Club guidance: 2026 season.
       </p>
     </div>
   );

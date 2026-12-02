@@ -2,6 +2,7 @@ export type OrientationLandmark = {
   number: number;
   label: string;
   description: string;
+  highlights?: readonly string[];
   href?: string;
   linkLabel?: string;
   x: number;
@@ -34,7 +35,7 @@ const gameLandmarks: readonly OrientationLandmark[] = [
   {
     number: 1,
     label: "Sloan Park",
-    description: "2330 W. Rio Salado Parkway. Gates open 90 minutes before first pitch under the 2026 rules. Mobile tickets; cashless payment.",
+    description: "The Cubs’ spring training home. Every spring home game is played here. Choose a seat near the field or watch from the outfield lawn.",
     href: "/sloan-park",
     linkLabel: "Game-day guide",
     ...positions.sloanPark,
@@ -45,7 +46,7 @@ export const practiceLandmarks: readonly OrientationLandmark[] = [
   {
     number: 1,
     label: "Fields 3–6",
-    description: "Public workout fields at the west end of the complex. 2027 workout times aren’t posted yet; check the daily schedule and follow posted access signs.",
+    description: "Watch Cubs workouts on the public fields at the west end of the complex. Use the marked viewing areas and follow staff directions.",
     href: "/watch-practice",
     linkLabel: "Practice times & access",
     ...positions.westFields,
@@ -53,7 +54,7 @@ export const practiceLandmarks: readonly OrientationLandmark[] = [
   {
     number: 2,
     label: "Main practice fields",
-    description: "Across Clark Street from Sloan Park. Watch from public viewing areas when access is open. The performance center building is private.",
+    description: "Across Clark Street from Sloan Park. Watch from the public viewing areas when the fields are open. The performance center building is private.",
     href: "/watch-practice",
     linkLabel: "Practice guide",
     ...positions.mainFields,
@@ -74,7 +75,7 @@ export const autographLandmarks: readonly OrientationLandmark[] = [
   {
     number: 1,
     label: "Field 1 · Red Lot",
-    description: "Try before home games. A children’s autograph area for ages 12 and under was reported here in 2026. Ask staff whether it’s operating; 2027 arrangements are not confirmed.",
+    description: "Children 12 and under: ask staff for the autograph area beside Field 1 and the Red Lot before a home game. Bring an item and a pen.",
     href: "/autographs",
     linkLabel: "Autograph guide",
     ...positions.fieldOne,
@@ -82,7 +83,7 @@ export const autographLandmarks: readonly OrientationLandmark[] = [
   {
     number: 2,
     label: "Home Plate Gate",
-    description: "The player walkway outside the stadium’s southwest side. Before home games, players sometimes stop on their way from practice, generally for children. Signatures aren’t guaranteed.",
+    description: "Wait in the public area by the player walkway outside the stadium’s southwest side. Players sometimes stop on their way from practice before home games, usually for children. Keep the walkway clear.",
     href: "/autographs",
     linkLabel: "Autograph timing & access",
     ...positions.homePlateGate,
@@ -93,7 +94,7 @@ const gearLandmarks: readonly OrientationLandmark[] = [
   {
     number: 1,
     label: "Ballpark store",
-    description: "Inside Right Field Gate, on Sloan Park’s southeast side. The marker shows the general area. Check 2027 hours and non-game-day access before a separate shopping trip.",
+    description: "The ballpark store is inside Right Field Gate, on Sloan Park’s southeast side. Look here for Cubs gear once you’re inside the park.",
     href: "/gear",
     linkLabel: "Ballpark shopping guide",
     ...positions.rightFieldArea,
@@ -103,8 +104,9 @@ const gearLandmarks: readonly OrientationLandmark[] = [
 const stayLandmarks: readonly OrientationLandmark[] = [
   {
     number: 1,
-    label: "Nearby hotels",
-    description: "Courtyard Mesa and Sheraton Mesa are just east of Sloan Park. Both are about a 5-minute walk from the ballpark’s south side, depending on your gate and route.",
+    label: "Wrigleyville West hotels",
+    highlights: ["Courtyard Mesa", "Sheraton Mesa"],
+    description: "Both are just east of Sloan Park, about a 5-minute walk from the ballpark’s south side.",
     href: "/where-to-stay",
     linkLabel: "Compare the nearby hotels",
     ...positions.nearbyHotels,
@@ -115,7 +117,7 @@ const foodLandmarks: readonly OrientationLandmark[] = [
   {
     number: 1,
     label: "Hotel restaurants",
-    description: "The Courtyard Bistro serves breakfast and coffee. Stats Sports Grill at the Sheraton serves dinner from 5 p.m. Both are just east of Sloan Park; confirm hours for your visit.",
+    description: "Breakfast and coffee at the Courtyard Bistro; dinner from 5 p.m. at the Sheraton’s Stats Sports Grill. Both are just east of Sloan Park.",
     href: "/food-and-drink",
     linkLabel: "Menus, hours & nearby food",
     ...positions.nearbyHotels,
@@ -134,21 +136,17 @@ export const activityLandmarks: Record<GuideActivityId, readonly OrientationLand
 // Mesa Riverview projects to x=115.887%, outside the watercolor crop. Keep its
 // useful dining information in text rather than inventing a location on the map.
 export const activityMapNotes: Partial<Record<GuideActivityId, string>> = {
-  food: "More restaurants: Mesa Riverview, east of Dobson Road beyond this map. About a 20-minute walk from Sloan Park, depending on the restaurant.",
+  practice: "2027 workout times aren’t posted yet. The lockout may affect public access.",
+  autographs: "Autograph areas follow 2026 visitor guidance. Check access with staff; signatures aren’t guaranteed.",
+  gear: "Contact the store before a non-game-day visit. The marker shows the general store area.",
+  food: "More restaurants: Mesa Riverview, east of Dobson Road beyond this map. About a 20-minute walk from Sloan Park, depending on the restaurant. Confirm restaurant hours for your visit.",
 };
 
 export const defaultLandmarks: readonly OrientationLandmark[] = [
   practiceLandmarks[0],
   { ...practiceLandmarks[1], href: "/autographs", linkLabel: "Autograph locations" },
   { ...gameLandmarks[0], number: 3 },
-  {
-    number: 4,
-    label: "Nearby hotels",
-    description: "Courtyard Mesa and Sheraton Mesa are next to the ballpark, with a short walk to games and practice.",
-    href: "/where-to-stay",
-    linkLabel: "Compare the two hotels",
-    ...positions.nearbyHotels,
-  },
+  { ...stayLandmarks[0], number: 4 },
   {
     number: 5,
     label: "Riverview Park",
