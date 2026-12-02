@@ -38,16 +38,9 @@ export default function PrintableMap() {
       <section className="map-sheet">
         <header>
           <div>
-            <p className="eyebrow">
-              Mesa, Arizona · An independent destination guide
-            </p>
             <h1>
               Wrigleyville <em>West.</em>
             </h1>
-            <p>
-              The ballpark. The backfields. Your home base. Everything around
-              them.
-            </p>
           </div>
           <Wordmark />
         </header>
@@ -166,10 +159,9 @@ export default function PrintableMap() {
       <section className="map-sheet map-key-sheet">
         <header>
           <div>
-            <p className="eyebrow">Keep this with your trip</p>
-            <h2>Your Wrigleyville West field guide.</h2>
+            <h2>Places & addresses</h2>
             <p>
-              Match these numbers to the map. Confirm current access and opening
+              Confirm current access and opening
               hours before you go.
             </p>
           </div>
@@ -205,7 +197,7 @@ export default function PrintableMap() {
             </p>
           </div>
           <div>
-            <h3>Before the day gets going</h3>
+            <h3>Access & facilities</h3>
             <p>
               Bring water and sun protection. Stay on public routes, follow
               signs and check the club’s current game and practice information.

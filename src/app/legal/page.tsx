@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/meta";
-import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Section";
-import { site, formatChecked } from "@/data/site";
+import { site } from "@/data/site";
 
 export const metadata = pageMetadata({
   title: "Privacy, Terms & Attribution",
@@ -13,13 +12,11 @@ export const metadata = pageMetadata({
 export default function LegalPage() {
   return (
     <>
-      <PageHero
-        eyebrow="The fine print"
-        title="Privacy, terms & attribution"
-        crumbs={[{ href: "/legal", label: "Privacy & legal" }]}
-        lede={`Plain-language notices for WrigleyvilleWest.org. Last updated ${formatChecked(site.lastReviewed)}.`}
-      />
-      <section className="py-16 sm:py-20">
+      <header className="guide-wrap guide-opening">
+        <h1>Privacy, terms & attribution</h1>
+        <p className="fine-print">Updated December 2, 2026</p>
+      </header>
+      <section className="pb-12">
         <Container className="max-w-3xl">
           <div className="prose-guide text-lg leading-relaxed">
             <h2 id="privacy" className="display text-3xl font-semibold">
@@ -29,14 +26,6 @@ export default function LegalPage() {
               This site has no accounts, sign-ups, comments or sign-up forms. We
               don&rsquo;t set cookies, and we don&rsquo;t sell or share personal
               information.
-            </p>
-            <p>
-              The trip planner stores your dates, travel preferences and selected
-              experiences in this browser’s local storage. It does not create an
-              account or a booking. Clearing this site’s browser data removes the
-              saved plan. Shared trip links contain those choices in the URL;
-              anyone you send the link to can read them. The server and hosting
-              provider receive the URL when a shared link is opened.
             </p>
             <p>
               The site is hosted on <strong>Vercel</strong>, and we use{" "}

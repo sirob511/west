@@ -6,8 +6,7 @@ type Guide = {
   label: string;
   title: string;
   description: string;
-  answer: string;
-  fit: string;
+  answer?: string;
   sections: {
     title: string;
     body: string;
@@ -21,43 +20,42 @@ export const guides: Record<string, Guide> = {
     id: "practice",
     object: "practice",
     label: "Watch Cubs practice",
-    title: "Yes, you can watch Cubs practice.",
+    title: "Watch Cubs practice",
     description:
-      "Where to watch Cubs spring training practice, what to check before going, and how to fit a flexible backfields visit around your Sloan Park game.",
+      "Where to watch Cubs spring training practice, public field access, and the latest workout information for Sloan Park.",
     answer:
-      "Head to the public practice fields west of Sloan Park after checking the club’s current access information. It’s a chance to enjoy the everyday rhythm of spring training, with no promise of a particular player or workout.",
-    fit: "Save practice as a flexible morning option. If access is closed or little is happening, switch to breakfast or a park walk.",
+      "Public practice fields are west of Sloan Park. Check the club’s current workout schedule and access before going.",
     sections: [
       {
-        title: "Know which fields you’re heading for",
-        body: "The main fields are just west of Sloan Park; public fields 3–6 are farther west. Use the neighborhood map to orient yourself, then follow current signs and staff directions. The performance center itself is a private facility.",
+        title: "The practice fields",
+        body: "The main fields are just west of Sloan Park; public fields 3–6 are farther west. Follow signs and staff directions. The performance center is private.",
         link: {
           href: "/neighborhood#place-practice-west",
-          label: "Find the practice fields",
+          label: "Practice field map",
         },
       },
       {
-        title: "Check access before setting an alarm",
-        body: "2027 workout times and access have not been announced. Previous-season practice guidance is background, not a confirmed appointment for your trip.",
+        title: "2027 access",
+        body: "2027 workout times and public access have not been announced. Previous-season guidance does not confirm access for your visit.",
         link: {
           href: "https://www.mlb.com/cubs/sloan-park/schedule/practice",
-          label: "Check the official practice information",
+          label: "Official practice information",
         },
       },
       {
-        title: "Make it a morning, not a mission",
-        body: "Bring water and sun protection, choose a manageable walking route, and leave time to get ready for your game. With children, agree on a stopping time before you arrive.",
-        link: { href: "/autographs", label: "Plan an autograph opportunity" },
+        title: "Bring water and sun protection",
+        body: "Allow time for the walk back before your game. Player appearances and workout times vary.",
+        link: { href: "/autographs", label: "Autographs" },
       },
     ],
     faqs: [
       {
         q: "Can we watch practice every day?",
-        a: "Daily public access is not confirmed for 2027. Check the club’s current information before going; the game schedule alone does not tell you whether workouts are accessible.",
+        a: "Daily public access is not confirmed for 2027. The game schedule alone does not tell you whether workouts are accessible.",
       },
       {
         q: "Will we see a particular player?",
-        a: "There is no guarantee. Player assignments and activity change. Treat seeing a favorite player as a bonus.",
+        a: "There is no guarantee. Player assignments and activity change.",
       },
     ],
     sources: [
@@ -71,93 +69,77 @@ export const guides: Record<string, Guide> = {
     id: "autographs",
     object: "autographs",
     label: "Cubs spring training autographs",
-    title: "Where can you get a Cubs autograph?",
+    title: "Cubs autographs",
     description:
-      "Where fans have found Cubs autograph opportunities near Sloan Park, what children should bring, and how to plan without a promise of signatures.",
+      "Cubs autograph opportunities near Sloan Park: the Field 1 children’s area, Home Plate Gate, what to bring, and access to confirm for 2027.",
     answer:
-      "Try around the practice visit or your ballpark arrival, with one item and a pen ready. Start with the fan-reported spots below, follow current staff directions, and keep the day enjoyable whether anyone signs or not.",
-    fit: "Bring one item and a pen. Set a waiting limit with your family. Player appearances and signatures are never guaranteed.",
+      "Fans report opportunities near Field 1 and Home Plate Gate. Signatures are never guaranteed.",
     sections: [
       {
-        title: "With children: check the Field 1 arrangements",
-        body: "A 2026 visitor report describes an autograph area for children 12 and under near Field 1 and the Red Lot. This is not a confirmed 2027 offer. Ask staff whether the area is operating before waiting there.",
+        title: "Field 1 · Children 12 and under",
+        body: "A 2026 visitor report describes a children’s autograph area near Field 1 and the Red Lot. The 2027 arrangements are not confirmed; ask staff before waiting.",
         link: {
           href: "/neighborhood#place-practice-main",
-          label: "Orient yourself around Field 1",
+          label: "Field 1 location",
         },
       },
       {
-        title: "Another reported opportunity: Home Plate Gate",
-        body: "Fans have reported occasional signatures by the player walkway near Home Plate Gate. It is not a scheduled signing. Stay in public areas, keep the walkway clear, and respect anyone who keeps moving.",
+        title: "Home Plate Gate",
+        body: "Fans have reported occasional signatures by the player walkway. Stay in public areas, keep the walkway clear, and follow staff directions.",
         link: {
           href: "/sloan-park#layout",
-          label: "Find your way around the gates",
+          label: "Ballpark gates",
         },
       },
       {
-        title: "Keep the moment simple",
-        body: "Bring one chosen item and a suitable pen, with both easy to reach. Don’t block other visitors, call players away from work, or enter a restricted area. A quick thank-you is enough if the opportunity comes.",
+        title: "Bring an item and a pen",
+        body: "Have them ready. Don’t call players away from work or enter restricted areas.",
       },
     ],
     faqs: [
       {
-        q: "Is the children’s autograph area confirmed for 2027?",
-        a: "No. The Field 1 information is a 2026 visitor report. Confirm current arrangements and age rules before making it part of your day.",
-      },
-      {
-        q: "Are autographs guaranteed if we arrive early?",
-        a: "No. There is no arrival time that guarantees a signature. Players may sign briefly, take a different route, or not stop.",
+        q: "Does arriving early guarantee an autograph?",
+        a: "No. Players may sign briefly, take a different route, or not stop. There is no scheduled signing at these locations.",
       },
     ],
     sources: [
       {
         href: "https://www.bleedcubbieblue.com/chicago-cubs-spring-training/201926/2026-arizona-spring-training-visitors-guide",
-        label: "2026 first-hand visitor report",
+        label: "2026 visitor report",
       },
       {
         href: "https://www.springtrainingconnection.com/autographs/cubs.html",
-        label: "Autograph location background (undated)",
+        label: "Autograph locations (undated)",
       },
     ],
   },
   gear: {
     id: "gear",
     object: "gear",
-    label: "Bring home Cubs gear",
-    title: "You can buy Cubs gear at Sloan Park.",
+    label: "Cubs gear at Sloan Park",
+    title: "Cubs gear at Sloan Park",
     description:
-      "Plan a Cubs souvenir stop at Sloan Park: where the ballpark store is, access to check, and how to shop without a wasted trip.",
-    answer:
-      "Start with the ballpark store inside Right Field Gate. Fit shopping into your Sloan Park visit; check current hours and entry arrangements before making a separate trip.",
-    fit: "Check store access before making a separate visit. Non-game-day entry and hours may differ from game days.",
+      "Find the Cubs store inside Sloan Park’s Right Field Gate, with store hours and non-game-day access to check before visiting.",
+    answer: "The ballpark store is inside Right Field Gate.",
     sections: [
       {
-        title: "Find the store before you start wandering",
-        body: "The store is inside Right Field Gate. Check the gate plan before arriving, especially if your seats or group meeting point are elsewhere.",
-        link: { href: "/sloan-park#layout", label: "See the ballpark layout" },
-      },
-      {
-        title: "Check access if you don’t have a game ticket",
-        body: "We don’t have confirmed 2027 store hours or non-game-day entry arrangements. Check directly before traveling just to shop. A store being inside the complex does not mean it is always accessible.",
+        title: "Hours & entry",
+        body: "2027 store hours and non-game-day access are not confirmed. Check directly before visiting without a game ticket.",
         link: {
           href: "https://www.mlb.com/cubs/sloan-park/guide",
-          label: "Open the official visitor guide",
+          label: "Official visitor guide",
         },
       },
       {
-        title: "Choose the memory before the merchandise",
-        body: "Set a budget with children before browsing. If you hope for an autograph, bring an item from home or check the store first; no particular jersey, size or collectible is guaranteed to be in stock.",
-        link: { href: "/autographs", label: "What to bring for autographs" },
+        title: "Shopping during a game",
+        body: "Find Right Field Gate on arrival. If you want a particular jersey, size or collectible, ask the store about availability.",
+        link: { href: "/sloan-park#layout", label: "Ballpark gates" },
       },
     ],
     faqs: [
       {
-        q: "Can we shop without attending a game?",
-        a: "Check current store hours and entry arrangements directly. We have not confirmed 2027 non-game-day access.",
-      },
-      {
-        q: "Does the store have exclusive items or a specific size?",
-        a: "We haven’t verified inventory. Ask the store before making a special trip for a particular item.",
+        q: "Should I buy something for an autograph?",
+        a: "You can bring an item from home. If you plan to buy one at the park, check store access first; stock and signatures are not guaranteed.",
       },
     ],
     sources: [
@@ -170,103 +152,84 @@ export const guides: Record<string, Guide> = {
   "food-and-drink": {
     id: "food",
     object: "food",
-    label: "Where to eat & drink",
-    title: "Where to eat around Sloan Park.",
+    label: "Where to eat near Sloan Park",
+    title: "Eat around the ballpark",
     description:
-      "Plan meals around Cubs spring training: Courtyard Bistro for breakfast, Sheraton Stats for dinner, and more choice at Mesa Riverview.",
-    answer:
-      "Keep game-day meals close. Start with the Courtyard Bistro for breakfast and coffee, consider Sheraton’s Stats for dinner, and use Mesa Riverview when you want more choice.",
-    fit: "Choose a breakfast and a dinner around your game. Leave a snack option for the gap between the final out and restaurant opening time.",
+      "Where to eat near Sloan Park: Courtyard Bistro for breakfast, Sheraton Stats for dinner, and restaurants at Mesa Riverview.",
     sections: [
       {
-        title: "Before practice: Courtyard Bistro",
-        body: "The Bistro is a nearby starting point for breakfast and coffee. Check its serving hours against your morning plans and whether your room rate includes breakfast.",
+        title: "Breakfast · Courtyard Bistro",
+        body: "Coffee and breakfast next to Sloan Park. Check serving hours and whether breakfast is included in your room rate.",
         link: {
           href: "https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/dining/",
           label: "Bistro menu & hours",
         },
       },
       {
-        title: "For dinner: Sheraton’s Stats Sports Grill",
-        body: "The hotel’s current dining page lists Stats opening at 5 p.m. Treat it as a dinner option and confirm hours for your visit; an afternoon game may finish before the restaurant opens.",
+        title: "Dinner · Sheraton’s Stats Sports Grill",
+        body: "Currently opens at 5 p.m., so an afternoon game may finish before service starts. Confirm hours for your visit.",
         link: {
           href: "https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/dining/",
-          label: "Stats dining details",
+          label: "Stats menu & hours",
         },
       },
       {
-        title: "More choice: Mesa Riverview",
-        body: "The shopping district is about a 20-minute walk east of Sloan Park, depending on your restaurant. Choose a destination before setting out, especially with children after a sunny afternoon.",
+        title: "More restaurants · Mesa Riverview",
+        body: "About a 20-minute walk east of Sloan Park, depending on the restaurant.",
         link: {
           href: "/neighborhood#place-mesa-riverview",
-          label: "Where Mesa Riverview is",
+          label: "Mesa Riverview location",
         },
       },
     ],
     faqs: [
       {
-        q: "Can we walk somewhere to eat?",
-        a: "The two nearby hotels have dining options; Mesa Riverview gives you a wider choice roughly 20 minutes on foot from Sloan Park. Check the actual restaurant, hours and route.",
-      },
-      {
         q: "Can our dog join us on a patio?",
-        a: "Ask the individual restaurant before making plans. A hotel accepting pets does not mean its restaurant or pool area accepts dogs.",
+        a: "Ask the restaurant. A hotel’s pet policy does not establish access to its restaurant or pool area.",
       },
     ],
     sources: [
       {
         href: "https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/dining/",
-        label: "Courtyard official dining",
+        label: "Courtyard dining",
       },
       {
         href: "https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/dining/",
-        label: "Sheraton official dining",
+        label: "Sheraton dining",
       },
     ],
   },
   "beyond-baseball": {
     id: "family",
     object: "transport",
-    label: "Between games in Wrigleyville West",
-    title: "Take a break at Riverview Park.",
+    label: "Things to do near Sloan Park",
+    title: "Between games",
     description:
-      "Things to do around Sloan Park between Cubs games: Riverview Park, lake walks, family breaks and another Cactus League ballpark.",
-    answer:
-      "Start with neighboring Riverview Park. Its lake paths, shaded playground and seasonal splash pad give everyone a change of pace without making a second big journey.",
-    fit: "The splash pad has seasonal hours and may close for maintenance. Check before promising the kids a water break.",
+      "Things to do near Sloan Park: Riverview Park’s playground and splash pad, lake walks, and other Cactus League ballparks.",
     sections: [
       {
-        title: "With children: start at Riverview Park",
-        body: "The shaded playground and climbing structures offer a different kind of play. Check the city’s current splash-pad hours and closures before promising water time; availability changes seasonally.",
+        title: "Riverview Park",
+        body: "Next to Sloan Park: lake paths, a shaded playground, climbing structures and a seasonal splash pad. Check splash-pad hours and maintenance closures.",
         link: {
           href: "https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Riverview-Park",
           label: "Park hours & facilities",
         },
       },
       {
-        title: "For a walk: follow the lake paths",
-        body: "Choose a short loop that suits your people. For a longer outing, the Rio Salado Pathway connects the area toward Tempe Town Lake. Plan the distance, water and return journey before committing to the whole route.",
-        link: { href: "/neighborhood", label: "Explore the neighborhood" },
+        title: "Rio Salado Pathway",
+        body: "For a longer walk, the pathway leads toward Tempe Town Lake. Check the distance and return route, and bring water.",
+        link: { href: "/neighborhood", label: "Around Sloan Park" },
       },
       {
-        title: "For more baseball: choose one other park",
-        body: "A second Cactus League venue can make a great outing, but it changes the transport plan. Check its schedule and tickets directly, then allow for the trip there and back.",
+        title: "Other Cactus League ballparks",
+        body: "Allow for a drive to other venues. Check each club’s schedule and tickets before heading out.",
         link: {
           href: "/spring-training#cactus-league",
-          label: "Compare other ballparks & driving estimates",
+          label: "Ballparks & driving estimates",
         },
       },
     ],
-    faqs: [
-      {
-        q: "Is Riverview Park an easy addition to a Cubs trip?",
-        a: "Yes. It sits beside the Sloan Park area and works well as a separate morning or afternoon outing. Check the exact walk from your hotel and the facilities you want to use.",
-      },
-      {
-        q: "Should we book an activity for every free hour?",
-        a: "Our recommendation is to leave gaps. Travel, sunshine, game finishes and your group’s energy all affect what feels enjoyable on the day.",
-      },
-    ],
+    faqs: [],
     sources: [
       {
         href: "https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Riverview-Park",

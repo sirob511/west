@@ -4,249 +4,149 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
 import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
 import { BookingLink } from "@/components/ui/BookingLink";
-import { JsonLd } from "@/components/ui/JsonLd";
 export const metadata = pageMetadata({
   title: "Cubs Spring Training With a Dog: Hotels & Sloan Park Rules",
   description:
     "Dogs can join your Mesa trip, but pets cannot enter Sloan Park. Find nearby dog-friendly hotels, current pet fees, game-time care tips and Riverview Park walks.",
   path: "/spring-training-with-a-dog",
 });
-const faqs = [
-  {
-    q: "Can I bring my dog to Sloan Park?",
-    a: "Pets are not admitted; qualifying service animals are excepted. Check the club’s current access policy.",
-  },
-  {
-    q: "Which hotels near Sloan Park accept dogs?",
-    a: "Courtyard Mesa at Wrigleyville West and Sheraton Mesa Hotel at Wrigleyville West currently list pet acceptance. Confirm your dog’s eligibility, fees, room availability and unattended-pet rules directly before booking.",
-  },
-  {
-    q: "Can I leave my dog alone in the hotel during a game?",
-    a: "Do not assume so. Ask the hotel for its unattended-pet rule and arrange a suitable sitter or day care if needed. Confirm hours and any assessment or vaccination requirements with the care provider.",
-  },
-  {
-    q: "Can I walk my dog at Riverview Park?",
-    a: "Mesa permits controlled dogs on a physical leash no longer than six feet in its parks. Keep dogs out of playgrounds, obey posted closures and pick up waste.",
-  },
-];
 export default function DogPage() {
   return (
     <div className="guide-wrap dog-guide">
       <header className="answer-hero experience-opening">
         <div>
-          <p className="eyebrow">
-            Spring training with your dog · Mesa, Arizona
-          </p>
-          <h1>
-            Can you bring your dog to spring training?
-          </h1>
+          <h1>Spring training with your dog</h1>
           <p>
-            Yes, on your Mesa vacation. Pets cannot enter Sloan Park, so choose
-            a dog-friendly hotel and arrange care during games.
+            Pets can stay at these nearby hotels, but cannot enter Sloan Park.
+            Arrange care during games.
           </p>
           <p className="dog-policy-note">
             Qualifying service animals are excepted.{" "}
             <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">
-              Check the club’s access policy ↗
+              Sloan Park access policy ↗
             </ExternalLink>
           </p>
         </div>
         <ExperienceArt object="dog" eager />
       </header>
-      <section className="dog-priorities">
-        <p className="eyebrow">Book in this order</p>
-        <ol>
-          <li>
-            <strong>Confirm the dog’s room</strong>
-            <span>Acceptance, total fees & alone-in-room rules.</span>
-          </li>
-          <li>
-            <strong>Arrange game-time care</strong>
-            <span>Cover your travel, the game and pickup.</span>
-          </li>
-          <li>
-            <strong>Then book your baseball</strong>
-            <span>Make the day work for everyone.</span>
-          </li>
-        </ol>
-      </section>
       <section className="guide-section">
         <div className="section-heading">
-          <div>
-            <h2>Dog-friendly hotels near Sloan Park</h2>
-          </div>
+          <h2>Dog-friendly hotels near Sloan Park</h2>
         </div>
         <div className="hotel-pair">
           <article className="hotel-choice">
-            <p className="eyebrow">Courtyard Mesa at Wrigleyville West</p>
-            <h3>Pets currently welcome.</h3>
+            <h3>Courtyard Mesa at Wrigleyville West</h3>
             <p>
-              The hotel currently lists a{" "}
-              <strong>$50 non-refundable fee per stay</strong> and a maximum of{" "}
-              <strong>two pets per room</strong>.
-            </p>
-            <p>
-              Ask about any size or breed restrictions, pet-room availability,
-              and whether your dog may be left unattended.
+              <strong>$50 non-refundable fee per stay.</strong> Maximum of two
+              pets per room.
             </p>
             <BookingLink id="courtyard" className="btn btn-primary">
-              Check the hotel & pet policy ↗
+              Rooms & pet policy ↗
             </BookingLink>
           </article>
           <article className="hotel-choice">
-            <p className="eyebrow">Sheraton Mesa Hotel at Wrigleyville West</p>
-            <h3>Dog-friendly rooms listed.</h3>
+            <h3>Sheraton Mesa Hotel at Wrigleyville West</h3>
             <p>
-              The hotel currently lists a{" "}
-              <strong>$50 non-refundable fee per stay</strong>, a{" "}
-              <strong>60 lb maximum pet weight</strong>, and up to{" "}
-              <strong>two pets per room</strong>.
-            </p>
-            <p>
-              Confirm that your dog and chosen room qualify, and ask for the
-              unattended-pet policy before paying.
+              <strong>$50 non-refundable fee per stay.</strong> Maximum of two
+              pets per room, up to 60 lb each.
             </p>
             <BookingLink id="sheraton" className="btn btn-primary">
-              Check the hotel & pet policy ↗
+              Rooms & pet policy ↗
             </BookingLink>
           </article>
         </div>
         <p className="fine-print">
-          Official hotel policies checked December 2, 2026. These are published
-          policies, not a guarantee for your dates. Service-animal arrangements
-          are distinct from pet policies; ask the property directly about access
-          needs.
+          Hotel policies checked December 2, 2026. Confirm your dog’s eligibility,
+          pet-room availability and total fees before booking. Service-animal
+          access is separate from pet policies.
         </p>
       </section>
-      <section className="answer-details">
-        <div>
-          <p className="eyebrow">The part to settle before tickets</p>
-          <h2>Who’s with the dog while you’re at the game?</h2>
+      <section className="dog-care">
+          <h2>Care during the game</h2>
           <p>
-            A hotel accepting dogs doesn’t automatically mean dogs can be left
-            alone. Get the rule in writing, then choose a plan that suits your
-            dog.
+            Ask for the hotel’s unattended-pet policy before leaving your dog alone.
+            If needed, arrange:
           </p>
           <ul className="advice-list">
             <li>
-              <strong>A sitter:</strong> confirm that the hotel allows the
-              arrangement and that the sitter can access the room.
+              <strong>A sitter:</strong> confirm the hotel allows room access.
             </li>
             <li>
               <strong>Day care or boarding:</strong> check intake requirements,
-              trial visits, opening hours and the latest pickup time before
-              paying.
+              trial visits and pickup hours.
             </li>
             <li>
-              <strong>Split the outing:</strong> one adult can enjoy park time
-              with the dog while others attend baseball. Plan this before buying
-              everyone a ticket.
+              <strong>Split the outing:</strong> one adult stays with the dog.
             </li>
           </ul>
           <p>
-            Leave time on both sides of the game for handover and transport.
-            Never use a parked car as the dog’s waiting place.
+            Allow time for handover and transport. Never leave your dog waiting
+            in a parked car.
           </p>
-        </div>
-        <aside className="decision-note">
-          <h2>Ask these five questions.</h2>
-          <ol className="advice-list">
-            <li>Is my dog accepted in this room for these dates?</li>
-            <li>What is the total pet fee, including any deposit?</li>
-            <li>Can my dog be left alone, and under what conditions?</li>
-            <li>Where are the permitted walking and relief areas?</li>
-            <li>What happens if my dog barks or becomes distressed?</li>
-          </ol>
-          <p className="fine-print">
-            We have not vetted a local care provider, so this guide doesn’t
-            label one as recommended or available.
-          </p>
-        </aside>
       </section>
       <section className="guide-section destination-feature">
         <PlacePhoto place="park" />
         <div>
-          <h2>Walking your dog at Riverview Park</h2>
+          <h2>Walks at Riverview Park</h2>
           <p>
-            Keep your dog under control on a physical leash no longer than six
-            feet. Dogs must stay out of playgrounds; follow posted closures and
-            clean up waste.
+            Use a physical leash no longer than six feet. Keep dogs out of
+            playgrounds, follow posted closures and pick up waste.
           </p>
           <p>
-            Choose cooler times, bring water and a bowl, and keep the walk short
-            enough for your dog. Check conditions before setting out.
+            Walk during cooler hours and bring water and a bowl.
           </p>
           <ExternalLink
             href="https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Park-Rules"
             className="text-link"
           >
-            City of Mesa park rules ↗
+            Mesa park rules ↗
           </ExternalLink>
         </div>
       </section>
-      <section className="answer-details">
-        <div>
-          <h2>Getting here & eating out.</h2>
+      <section className="guide-section guide-faq">
+        <details>
+          <summary>Flying & airport rides</summary>
           <p>
-            If you’re flying, confirm the airline’s pet requirements before
-            booking. Arrange a pet-accepting airport transfer; don’t assume
-            every rideshare can take your dog.
+            Check your airline’s pet requirements and book a pet-accepting airport
+            transfer; not every rideshare takes dogs.
           </p>
           <p>
-            A rental car can make care drop-offs easier. For a stay close to
-            Sloan Park, decide transport after choosing the care location.
+            A rental car may help with care drop-offs. Choose the care location
+            before deciding on transport.
           </p>
           <Link href="/do-you-need-a-car" className="text-link">
-            Work out your transport →
+            Rental cars & airport transfers →
           </Link>
-        </div>
-        <div>
-          <h2>Bring the familiar things.</h2>
+        </details>
+        <details>
+          <summary>What to pack</summary>
           <p>
-            Pack your usual food, medication, leash, waste bags, water bowl,
-            bedding and the records your airline, hotel or care provider
-            requires. Keep a local veterinary contact handy.
+            Usual food, medication, leash, waste bags, water bowl, bedding and
+            records required by your airline, hotel or care provider. Keep a
+            local veterinary contact handy.
           </p>
+        </details>
+        <details>
+          <summary>Restaurant patios & hotel common areas</summary>
           <p>
-            Call restaurants about patio pet rules. A pet-friendly hotel’s
+            Ask restaurants about patio pet rules. A pet-friendly hotel’s
             restaurant and pool areas may have separate restrictions.
           </p>
           <Link href="/food-and-drink" className="text-link">
-            Start planning meals →
+            Places to eat →
           </Link>
-        </div>
-      </section>
-      <section className="guide-section guide-faq">
-        <h2>Before you go.</h2>
-        {faqs.map((f) => (
-          <details key={f.q}>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
+        </details>
       </section>
       <p className="guide-sources">
-        Reviewed November 30, 2026 ·{" "}
+        Park policies reviewed November 30, 2026 ·{" "}
         <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">
-          Sloan Park accessibility policy ↗
+          Sloan Park access ↗
         </ExternalLink>{" "}
         ·{" "}
         <ExternalLink href="https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Park-Rules">
           Mesa park rules ↗
-        </ExternalLink>{" "}
-        · Hotel policy sources are linked above.
+        </ExternalLink>
       </p>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }}
-      />
     </div>
   );
 }

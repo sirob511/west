@@ -1,7 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const landmarks = [
+export type OrientationLandmark = {
+  number: number;
+  label: string;
+  href: string;
+  x: number;
+  y: number;
+};
+
+const defaultLandmarks: OrientationLandmark[] = [
   { number: 1, label: "Fields 3–6", href: "/watch-practice#west-fields", x: 15.5, y: 57 },
   { number: 2, label: "Main practice fields", href: "/watch-practice#main-fields", x: 34.5, y: 44 },
   { number: 3, label: "Sloan Park", href: "/sloan-park", x: 47, y: 55 },
@@ -11,7 +19,18 @@ const landmarks = [
 
 /** A static orientation illustration. Positions follow the OSM reference crop,
  * not an invented route. The numbered text key also works on small screens. */
-export function OrientationMap({ compact = false, practice = false }: { compact?: boolean; practice?: boolean }) {
+export function OrientationMap({
+  compact = false,
+  practice = false,
+  landmarks = defaultLandmarks,
+  caption = "Orientation map · Follow posted public access",
+}: {
+  compact?: boolean;
+  practice?: boolean;
+  landmarks?: readonly OrientationLandmark[];
+  caption?: string;
+}) {
+  const visibleLandmarks = practice ? landmarks.filter((place) => place.number <= 3) : landmarks;
   return (
     <figure className={`orientation-map ${compact ? "orientation-compact" : ""} ${practice ? "orientation-practice" : ""}`}>
       <div className="orientation-picture">
@@ -23,16 +42,16 @@ export function OrientationMap({ compact = false, practice = false }: { compact?
         <span className="map-road map-road-riverview">Riverview</span>
         <span className="map-road map-road-dobson">Dobson Rd.</span>
         <span className="map-road map-road-loop">Loop 202</span>
-        {landmarks.map((p) => (
+        {visibleLandmarks.map((p) => (
           <Link key={p.number} className={`map-landmark map-landmark-${p.number}`} href={p.href} style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-label={`${p.number} ${p.label}`}>
             <span className="map-marker">{p.number}</span>{" "}<span className="map-label">{p.label}</span>
           </Link>
         ))}
       </div>
       <ol className="map-key" aria-label="Places on the map">
-        {landmarks.map((p) => <li key={p.number}><Link href={p.href}><span>{p.number}</span>{p.label}</Link></li>)}
+        {visibleLandmarks.map((p) => <li key={p.number}><Link href={p.href}><span>{p.number}</span>{p.label}</Link></li>)}
       </ol>
-      <figcaption>Illustrated orientation, not a walking route. Follow posted public access. Geography: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>.</figcaption>
+      <figcaption>{caption} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></figcaption>
     </figure>
   );
 }

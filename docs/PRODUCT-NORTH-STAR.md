@@ -7,9 +7,13 @@ Owner direction, December 2, 2026. This supersedes the November 30 experience-pl
 
 ## Keep it compact and useful
 
-The homepage opens with “What will you come home talking about?” and the illustrated choices themselves. No full-screen promotional hero, generic slogans, or trip-building CTAs. Start with a small set of good pages. Use ordinary links, static illustrations, and native disclosures. Avoid map-directory interfaces and PDF promotions.
+The homepage opens directly with the illustrated experiences: catch a Cubs game, watch practice, try for an autograph. No introductory headline competes with those choices. No full-screen promotional hero, generic slogans, or trip-building CTAs. Start with a small set of good pages. Use ordinary links, static illustrations, and native disclosures. Avoid map-directory interfaces and PDF promotions.
+
+Assume readers understand an image and a clear title. Discovery cards need no description beneath them. Remove decorative eyebrows, repeated introductions, self-description (“an illustrated guide”), slogans, and instructions that merely explain a link. Body text earns its place by adding a location, date, cost, restriction, or useful answer.
 
 A practice page starts with “Yes, you can watch Cubs practice,” followed by a street-labeled watercolor orientation map and the essentials. Secondary details have less visual weight. On game day, seats, shade, and arrival information belong on the first screen.
+
+Use the autograph page as a structural model: where (a map and specific places), when (a short useful answer), then worth knowing (secondary advice). A tab-looking control must switch content in place, with keyboard support and readable content when JavaScript is unavailable. Do not style a scrolling table of contents as tabs.
 
 ## Every page should lead with a useful answer
 

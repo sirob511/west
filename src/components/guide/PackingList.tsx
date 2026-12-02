@@ -39,8 +39,7 @@ export function PackingList() {
         ))}
       </div>
       <p className="fine-print">
-        Use this checklist while you plan. Your selections reset when you leave
-        this page.
+        Selections reset when you leave this page.
       </p>
     </div>
   );

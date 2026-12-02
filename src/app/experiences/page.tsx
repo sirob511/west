@@ -9,9 +9,7 @@ export default function Experiences() {
   return (
     <div className="guide-wrap illustrated-home">
       <header className="guide-opening">
-        <p className="eyebrow">Wrigleyville West · Mesa, Arizona</p>
-        <h1>Explore the guide.</h1>
-        <p>What to do, where to go, and the useful details to know before you get there.</p>
+        <h1>Things to do</h1>
       </header>
       <ExperienceCards all headingLevel={2} eager />
     </div>

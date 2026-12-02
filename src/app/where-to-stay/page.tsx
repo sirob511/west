@@ -13,22 +13,15 @@ export default function StayPage() {
   return (
     <div className="guide-wrap">
       <header className="answer-hero">
-        <p className="eyebrow">Where to stay</p>
         <h1>
-          Two hotels. A short walk to Sloan Park.
+          Stay a short walk from Sloan Park.
         </h1>
-        <p>
-          Start with Courtyard or Sheraton at Wrigleyville West. Both are about
-          a five-minute walk from Sloan Park: an easy base for games, practice
-          and a room break when you need one.
-        </p>
       </header>
       <h2 className="sr-only">Two walkable hotels near Sloan Park</h2>
       <HotelShortlist />
       <section className="guide-section answer-details">
         <div>
-          <p className="eyebrow">Choose for your people</p>
-          <h2>The room matters as much as the address.</h2>
+          <h2>Before booking</h2>
           <ul className="advice-list">
             <li>
               <strong>With kids:</strong> check the bed setup, pool hours and
@@ -39,32 +32,22 @@ export default function StayPage() {
               acceptance, but confirm restrictions and whether your dog may stay
               alone.{" "}
               <Link href="/spring-training-with-a-dog">
-                Read the dog-trip guide →
+                Pet fees & rules →
               </Link>
             </li>
             <li>
-              <strong>Without a car:</strong> these are the two places to check
-              first.{" "}
-              <Link href="/do-you-need-a-car">Plan your airport ride →</Link>
-            </li>
-            <li>
-              <strong>Before paying:</strong> compare the full stay total,
-              cancellation deadline and game dates. Rates and availability vary.
+              <strong>Without a car:</strong>{" "}
+              <Link href="/do-you-need-a-car">Airport rides & walking distances →</Link>
             </li>
           </ul>
         </div>
         <aside className="decision-note">
-          <h2>If the nearby rooms don’t work.</h2>
+          <h2>Another option</h2>
           <p>
-            Hyatt Place Phoenix/Mesa is another option near Mesa Riverview. It
-            is roughly 30 minutes on foot from Sloan Park, so factor in the
-            longer walk or rides.
+            Hyatt Place Phoenix/Mesa is near Mesa Riverview, roughly a 30-minute
+            walk from Sloan Park.
           </p>
           <BookingLink id="hyatt">Check Hyatt rooms & dates ↗</BookingLink>
-          <p className="fine-print">
-            A wider hotel search can save money on the room but add transport
-            cost. Compare the whole trip.
-          </p>
         </aside>
       </section>
     </div>

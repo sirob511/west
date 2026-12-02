@@ -21,18 +21,16 @@ export default function SpringUpdatesPage() {
   return (
     <article className="guide-wrap field-guide updates-page">
       <header className="guide-opening">
-        <p className="eyebrow">2027 spring training · Latest verified update</p>
         <h1>Is spring training happening in 2027?</h1>
-        <p className="update-byline">By Wrigleyville West · Checked <time dateTime={springStatus.checked}>{springStatus.checkedLabel}</time></p>
+        <p className="update-byline">Checked <time dateTime={springStatus.checked}>{springStatus.checkedLabel}</time></p>
       </header>
       <section className="status-answer" aria-labelledby="current-status">
-        <p className="eyebrow">The current answer</p>
         <h2 id="current-status">{springStatus.headline}</h2>
         <p>{springStatus.summary} <ExternalLink href={springStatus.sources.outlook}>MLB’s current outlook</ExternalLink>.</p>
       </section>
       <div className="update-columns">
         <section className="news-updates" aria-labelledby="latest-news">
-          <h2 id="latest-news">What has changed?</h2>
+          <h2 id="latest-news">Updates</h2>
           <article>
             <time dateTime="2026-12-02">December 2, 2026</time>
             <h3>The owners’ lockout has begun.</h3>
@@ -53,19 +51,18 @@ export default function SpringUpdatesPage() {
           </article>
         </section>
         <aside className="updates-dates">
-          <h2>The dates to know</h2>
+          <h2>2027 Cubs dates</h2>
           <dl>
             <div><dt>First scheduled Cubs game</dt><dd><strong>Friday, February 19</strong><span>Cubs at Athletics · Hohokam Stadium</span></dd></div>
             <div><dt>First scheduled home game</dt><dd><strong>Saturday, February 20</strong><span>Cubs vs. Reds · Sloan Park</span></dd></div>
           </dl>
           <p>2027 dates are subject to change.</p>
-          <Link href="/spring-training/2027" className="text-link">See the full Cubs schedule</Link>
+          <Link href="/spring-training/2027" className="text-link">Full Cubs schedule</Link>
           <div className="updates-advice"><h3>Before you book</h3><p>Check cancellation terms for rooms, flights, and tickets separately. Prefer options you can change while the start date is uncertain.</p></div>
         </aside>
       </div>
-      <section className="guide-details" aria-labelledby="status-questions"><h2 id="status-questions">What this means for your visit</h2>{questions.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+      <section className="guide-details" aria-labelledby="status-questions"><h2 id="status-questions">Questions</h2>{questions.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
       <nav className="related-reading" aria-label="Useful guides"><Link href="/where-to-stay">Hotels near Sloan Park</Link><Link href="/do-you-need-a-car">Do you need a rental car?</Link><Link href="/watch-practice">Watching Cubs practice</Link></nav>
-      <p className="guide-sources">This is a dated editorial update, checked against the sources linked above. The date changes when the reporting is reviewed. Game dates, tickets, and public access remain subject to the club’s announcements.</p>
       <JsonLd data={[
         { "@context": "https://schema.org", "@type": "Article", headline: "Is 2027 spring training happening? MLB lockout updates", description: springStatus.summary, datePublished: springStatus.checked, dateModified: springStatus.checked, author: { "@type": "Organization", name: site.name, url: site.url + "/about" }, publisher: { "@type": "Organization", name: site.name, url: site.url }, mainEntityOfPage: site.url + springStatus.path, image: site.url + "/og/wrigleyville-west.png", citation: Object.values(springStatus.sources) },
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },

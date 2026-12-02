@@ -1,321 +1,149 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
-import { PlacePhoto } from "@/components/illustrations/PlacePhoto";
+import { GameDayTabs } from "@/components/ballpark/GameDayTabs";
 import { SeatFinder } from "@/components/ballpark/SeatFinder";
+import { HomeOpener } from "@/components/guide/HomeOpener";
+import { ExperienceCards } from "@/components/guide/ExperienceCards";
 import { PackingList } from "@/components/guide/PackingList";
 import { BookingLink } from "@/components/ui/BookingLink";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { SourceRefs } from "@/components/ui/Sources";
 import { JsonLd } from "@/components/ui/JsonLd";
-import {
-  gates,
-  policies,
-  POLICY_SEASON,
-  seatingAreas,
-} from "@/data/sloan-park";
+import { gates, policies, POLICY_SEASON, seatingAreas } from "@/data/sloan-park";
 
 export const metadata = pageMetadata({
-  title: "Sloan Park — Seating, Shade & a Better Game Day",
+  title: "Sloan Park: Seats, Shade, Gates & Bag Rules",
   description:
-    "An independent illustrated guide to a day at Sloan Park in Mesa: choose your seats, pack your bag, find your gate, and enjoy the neighborhood.",
+    "Sloan Park seating and shade, gate locations, bag rules, and what to bring to a Cubs spring training game in Mesa.",
   path: "/sloan-park",
 });
+
 export default function SloanParkPage() {
   return (
     <div className="game-guide">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "StadiumOrArena",
-          name: "Sloan Park",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "2330 W. Rio Salado Pkwy.",
-            addressLocality: "Mesa",
-            addressRegion: "AZ",
-            postalCode: "85201",
-            addressCountry: "US",
-          },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: 33.43139,
-            longitude: -111.88164,
-          },
-        }}
-      />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "StadiumOrArena",
+        name: "Sloan Park",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "2330 W. Rio Salado Pkwy.",
+          addressLocality: "Mesa",
+          addressRegion: "AZ",
+          postalCode: "85201",
+          addressCountry: "US",
+        },
+        geo: { "@type": "GeoCoordinates", latitude: 33.43139, longitude: -111.88164 },
+      }} />
       <header className="guide-wrap guide-opening compact-game-header">
-        <div><p className="eyebrow">Cubs spring training · Mesa, Arizona</p><h1>Your guide to Sloan Park.</h1><p>Start with your seat. Then check what to bring and where to enter.</p></div>
-        <div className="intro-actions"><Link href="/spring-training/2027" className="text-link">2027 game dates</Link><BookingLink id="tickets" className="text-link">Official tickets</BookingLink></div>
+        <h1>Game day at Sloan Park</h1>
+        <BookingLink id="tickets" className="text-link">Official tickets</BookingLink>
       </header>
-      <div className="guide-wrap ballpark-nav">
-        <nav className="guide-jumps" aria-label="On this page">
-          <a href="#seating">Seats & shade</a>
-          <a href="#rules">What to bring</a>
-          <a href="#layout">Arriving & gates</a>
-          <a href="#beyond-game">Before & after</a>
-          <a href="#faq">Quick answers</a>
-        </nav>
-        <dl id="at-a-glance" className="essential-strip">
-          <div>
-            <dt>Find it</dt>
-            <dd>2330 W. Rio Salado Pkwy.</dd>
-          </div>
-          <div>
-            <dt>Arrive early</dt>
-            <dd>Gates open 90 minutes before play</dd>
-          </div>
-          <div>
-            <dt>Come prepared</dt>
-            <dd>Mobile tickets · Cashless</dd>
-          </div>
-          <div>
-            <dt>Make a day of it</dt>
-            <dd>Practice fields & a park next door</dd>
-          </div>
-        </dl>
-        <p className="fine-print">
-          Visitor policies below follow the {POLICY_SEASON} guide. Check the
-          official guide for your travel dates.
-        </p>
-      </div>
-      <section
-        id="seating"
-        className="guide-wrap guide-section"
-        aria-labelledby="seating-h"
-      >
-        <div className="section-heading">
-          <div>
-            <h2 id="seating-h">
-              Where should you sit?
-            </h2>
-          </div>
-          <p>
-            For more shade, start with the covered infield reserve.
-          </p>
-        </div>
-        <SeatFinder />
-        <details className="rule-details mt-6">
-          <summary>
-            More ways to watch: outfield seats, rooftop & groups
-          </summary>
-          <div className="more-seats">
-            {[2, 4, 5].map((i) => (
-              <div key={seatingAreas[i].name}>
-                <h3>{seatingAreas[i].name}</h3>
-                <p>{seatingAreas[i].feel}</p>
-                <p>{seatingAreas[i].shade}</p>
-              </div>
-            ))}
-          </div>
-        </details>
-        <div className="gate-actions">
-          <BookingLink id="tickets" className="btn btn-primary">
-            Check official tickets
-          </BookingLink>
-          <Link href="/spring-training/2027" className="text-link">
-            See the Cubs schedule
-          </Link>
-        </div>
-      </section>
-      <section id="rules" className="pale-section" aria-labelledby="rules-h">
-        <div className="guide-wrap">
-          <div className="section-heading">
-            <div>
-              <h2 id="rules-h">
-                What to bring
-              </h2>
-            </div>
-            <a
-              rel="noopener noreferrer"
-              target="_blank"
-              className="text-link"
-              href="https://www.mlb.com/cubs/sloan-park/guide"
-            >
-              Official A–Z guide
-            </a>
-          </div>
-          <div className="two-column">
-            <div>
-              <PackingList />
-              <p className="fine-print">
-                Leave chairs, hard coolers, glass, cans and aerosols at home. A
-                small bag makes the gate easier.
-              </p>
-            </div>
-            <div>
-              {policies
-                .filter((p) => !["Parking", "Gates"].includes(p.topic))
-                .map((p) => (
-                  <details className="rule-details" key={p.topic}>
-                    <summary>{p.topic}</summary>
-                    <div>
-                      <p>{p.rule}</p>
-                      {p.tip && <p className="mt-3">{p.tip}</p>}
+      <div className="guide-wrap">
+        <HomeOpener />
+        <GameDayTabs tabs={[
+          {
+            id: "seating",
+            label: "Seats & shade",
+            content: <>
+              <SeatFinder />
+              <details className="rule-details">
+                <summary>Outfield seats, rooftop & groups</summary>
+                <div className="more-seats">
+                  {[2, 4, 5].map((index) => (
+                    <div key={seatingAreas[index].name}>
+                      <h3>{seatingAreas[index].name}</h3>
+                      <p>{seatingAreas[index].feel}</p>
+                      <p>{seatingAreas[index].shade}</p>
                     </div>
-                  </details>
+                  ))}
+                </div>
+              </details>
+            </>,
+          },
+          {
+            id: "rules",
+            label: "What to bring",
+            content: <>
+              <div className="game-panel-grid">
+                <div>
+                  <PackingList />
+                  <p className="fine-print">No chairs, hard coolers, glass, cans or aerosols.</p>
+                </div>
+                <div>
+                  {policies.filter((policy) => !["Parking", "Gates"].includes(policy.topic)).map((policy) => (
+                    <details className="rule-details" key={policy.topic}>
+                      <summary>{policy.topic}</summary>
+                      <div><p>{policy.rule}</p>{policy.tip && <p>{policy.tip}</p>}</div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+              <p className="fine-print">{POLICY_SEASON} policies · <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide">Current official rules</ExternalLink></p>
+            </>,
+          },
+          {
+            id: "layout",
+            label: "Arriving",
+            content: <>
+              <dl className="game-arrival-facts" id="at-a-glance">
+                <div><dt>Address</dt><dd>2330 W. Rio Salado Pkwy.</dd></div>
+                <div><dt>Gates</dt><dd>Open 90 minutes before first pitch</dd></div>
+                <div><dt>Entry & payment</dt><dd>Mobile tickets · Cashless</dd></div>
+              </dl>
+              <div className="gate-grid">
+                {gates.map((gate) => (
+                  <article className="gate-card" key={gate.name}>
+                    <span>{gate.side} side</span>
+                    <h3>{gate.name}</h3>
+                    <p>{gate.note}</p>
+                  </article>
                 ))}
-            </div>
-          </div>
-          <SourceRefs ids={["cubs-guide-2026"]} className="mt-6" />
-        </div>
-      </section>
-      <section
-        id="layout"
-        className="guide-wrap guide-section"
-        aria-labelledby="layout-h"
-      >
-        <div className="section-heading">
-          <div>
-            <h2 id="layout-h">
-              Where to enter
-            </h2>
-          </div>
-          <p>
-            All four gates open 90 minutes before first pitch. Choose the one
-            that fits your arrival.
-          </p>
-        </div>
-        <div className="gate-grid">
-          {gates.map((g) => (
-            <article className="gate-card" key={g.name}>
-              <span>{g.side} side</span>
-              <h3>{g.name}</h3>
-              <p>{g.note}</p>
-            </article>
-          ))}
-        </div>
-        <div className="gate-actions">
-          <a
-            rel="noopener noreferrer"
-            target="_blank"
-            href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona"
-            className="btn btn-secondary"
-          >
-            Get directions
-          </a>
-          <Link href="/plan-your-visit#getting-here" className="text-link">
-            Parking & getting here
-          </Link>
-          <a
-            rel="noopener noreferrer"
-            target="_blank"
-            href="https://www.mlb.com/cubs/sloan-park/guide/accessibility"
-            className="text-link"
-          >
-            Official accessibility information
-          </a>
-        </div>
-        <p className="fine-print">
-          Gate and shuttle details: 2026 guidance. Confirm seasonal services
-          before traveling.
-        </p>
-        <SourceRefs ids={["cubs-guide-2026", "cubs-transportation-2026"]} />
-      </section>
-      <section className="guide-wrap guide-section destination-feature">
-        <PlacePhoto place="grandstand" />
-        <div>
-          <p className="eyebrow">A familiar feeling, a different ballpark</p>
-          <h2>
-            Chicago’s team.
-            <br />
-            <em>Your Mesa afternoon.</em>
-          </h2>
-          <p>
-            The grandstand, Cubs signs and scoreboard are part of the actual
-            place. This dated photograph shows them in context, so you can
-            picture a real ballpark visit.
-          </p>
-          <p>
-            For a family photo, look for the replica marquee inside First Base
-            Gate when access allows. Leave time for it as part of your game-day
-            visit.
-          </p>
-          <a
-            href="https://www.abc15.com/news/news-photo-gallery/take-a-tour-of-sloan-park-the-spring-training-home-of-the-chicago-cubs"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-link"
-          >
-            See the ballpark photo tour ↗
-          </a>
-        </div>
-      </section>
-      <section id="beyond-game" className="pale-section">
-        <div className="guide-wrap two-column">
-          <div>
-            <p className="eyebrow">There’s a whole day around first pitch</p>
-            <h2 className="editorial-heading">
-              A ballgame.
-              <br />
-              <em>And a little more.</em>
-            </h2>
-            <div className="editorial-copy">
-              <h3>Before: a morning at practice</h3>
-              <p>
-                The backfields sit west of the stadium. Check that day’s workout
-                schedule and public access before making an early start.
-              </p>
-              <Link href="/watch-practice" className="text-link">
-                Practice fields & autograph opportunities
-              </Link>
-              <h3>After: let the kids set the pace</h3>
-              <p>
-                Head to Riverview Park for a lake walk or playground time, or
-                keep dinner close and wander back to your hotel.
-              </p>
-              <Link href="/beyond-baseball" className="text-link">
-                Plan the rest of your day
-              </Link>
-            </div>
-          </div>
-          <PlacePhoto />
-        </div>
-      </section>
-      <section id="faq" className="guide-wrap guide-section">
-        <div className="section-heading">
-          <h2>
-            A few things <em>worth knowing.</em>
-          </h2>
-        </div>
-        {[
-          [
-            "Is the lawn a good choice for families?",
-            "It can be a relaxed way to watch. Bring a blanket, arrive early for a spot, and plan for full sun. Chairs are not permitted.",
-          ],
-          [
-            "Can I leave and come back?",
-            "The 2026 guide does not allow re-entry. Bring what you need before entering.",
-          ],
-          [
-            "What about accessibility?",
-            "Contact the club before booking for specific seating or mobility needs. Fan Services is just inside the First Base Gate.",
-          ],
-          [
-            "Can I visit the practice fields?",
-            "Public access and workouts vary. Check the daily schedule, then see our spring-training guide for where to watch.",
-          ],
-        ].map(([q, a]) => (
-          <details className="rule-details" key={q}>
-            <summary>{q}</summary>
-            <div>{a}</div>
-          </details>
-        ))}
-        <SourceRefs
-          ids={["cubs-guide-2026", "cubs-dedication-2014"]}
-          className="mt-5"
-        />
-        <div className="related-band">
-          <div>
-            <h2>The game is only part of the trip.</h2>
-            <p>
-              Find a walkable hotel, a meal, and a plan for the time between
-              innings.
-            </p>
-          </div>
-          <Link href="/plan-your-visit" className="btn btn-primary">
-            Plan the rest of your stay
-          </Link>
-        </div>
-      </section>
+              </div>
+              <details className="rule-details">
+                <summary>Parking</summary>
+                <div>{policies.filter((policy) => policy.topic === "Parking").map((policy) => <div key={policy.topic}><p>{policy.rule}</p><p>{policy.tip}</p></div>)}</div>
+              </details>
+              <nav className="related-reading" aria-label="Arrival information">
+                <ExternalLink href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona">Directions</ExternalLink>
+                <Link href="/do-you-need-a-car">Do you need a rental car?</Link>
+                <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">Accessibility</ExternalLink>
+              </nav>
+              <p className="fine-print">{POLICY_SEASON} gate, parking and shuttle guidance · Confirm current services before traveling.</p>
+              <SourceRefs ids={["cubs-guide-2026", "cubs-transportation-2026", "bcb-2026-visitor"]} />
+            </>,
+          },
+          {
+            id: "beyond-game",
+            label: "Before & after",
+            content: <>
+              <div className="game-before-after">
+                <ExperienceCards ids={["practice", "autographs", "food"]} />
+              </div>
+              <p className="related-reading"><Link href="/beyond-baseball">Riverview Park</Link></p>
+              <details className="rule-details">
+                <summary>Where is the replica marquee?</summary>
+                <div>Inside First Base Gate, when access allows. <ExternalLink href="https://www.abc15.com/news/news-photo-gallery/take-a-tour-of-sloan-park-the-spring-training-home-of-the-chicago-cubs">Ballpark photo tour</ExternalLink></div>
+              </details>
+            </>,
+          },
+          {
+            id: "faq",
+            label: "Quick answers",
+            content: <>
+              {[
+                ["Is the lawn a good choice for families?", "Bring a blanket and arrive early for a spot. Expect full sun; chairs are not permitted."],
+                ["Can I leave and come back?", "The 2026 guide does not allow re-entry. Bring what you need before entering."],
+                ["What about accessibility?", "Contact the club before booking for specific seating or mobility needs. Fan Services is just inside First Base Gate."],
+                ["Can I visit the practice fields?", "Public access and workouts vary. Check the club’s current practice schedule before going."],
+              ].map(([question, answer]) => (
+                <details className="rule-details" key={question}><summary>{question}</summary><div>{answer}</div></details>
+              ))}
+              <SourceRefs ids={["cubs-guide-2026"]} />
+            </>,
+          },
+        ]} />
+      </div>
     </div>
   );
 }

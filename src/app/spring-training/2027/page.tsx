@@ -6,7 +6,6 @@ import { SourceRefs } from "@/components/ui/Sources";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { games, homeGames } from "@/data/schedule";
-import { springStatus } from "@/data/spring-status";
 
 export const metadata = pageMetadata({
   title: "2027 Cubs Spring Training Schedule & Dates",
@@ -22,8 +21,7 @@ export default function Schedule2027Page() {
   return (
     <div className="guide-wrap field-guide schedule-guide">
       <header className="guide-opening">
-        <p className="eyebrow">Game dates · Arizona time</p>
-        <h1>2027 Cubs spring training schedule.</h1>
+        <h1>2027 Cubs spring training schedule</h1>
         <p>The Cubs open <strong>Friday, February 19</strong> at the Athletics. The first home game is <strong>Saturday, February 20 vs. the Reds</strong> at Sloan Park.</p>
       </header>
       <LaborNotice />
@@ -36,7 +34,7 @@ export default function Schedule2027Page() {
         <details className="rule-details"><summary>About start times & Arizona’s time zone</summary><div><TimesNotice /></div></details>
         <div className="gate-actions"><BookingLink id="tickets" className="text-link">Official Cubs tickets</BookingLink><Link href="/sloan-park#seating" className="text-link">Seats & shade</Link><Link href="/where-to-stay" className="text-link">Hotels near Sloan Park</Link></div>
       </section>
-      <section className="guide-details" aria-label="2027 spring training questions">{faqs.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}<p className="schedule-update-link">Is spring training happening? <Link className="text-link" href={springStatus.path}>Read the latest lockout update</Link>.</p></section>
+      <section className="guide-details" aria-label="2027 spring training questions">{faqs.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
       <SourceRefs ids={["statsapi-2027", "mlb-2027-spring-release", "cubs-tickets"]} className="mt-6" />
       <p className="guide-sources">{games.length} published Cubs games. Confirm dates and start times with the club before traveling.</p>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />

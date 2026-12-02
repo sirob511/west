@@ -9,10 +9,6 @@ export function SiteFooter() {
         <div className="footer-top">
           <div>
             <Wordmark tone="paper" size="lg" />
-            <p className="footer-tagline">
-              An illustrated guide to
-              <br />Cubs spring training.
-            </p>
           </div>
           <nav aria-label="Footer">
             <div>
@@ -20,7 +16,7 @@ export function SiteFooter() {
               <Link href="/neighborhood">Around the neighborhood</Link>
               <Link href="/sloan-park">Sloan Park</Link>
               <Link href="/spring-training-with-a-dog">With a dog</Link>
-              <Link href="/history">The story of the place</Link>
+              <Link href="/history">History</Link>
             </div>
             <div>
               <h2>Good to know</h2>

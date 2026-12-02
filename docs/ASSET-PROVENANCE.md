@@ -13,7 +13,7 @@ Updated 2026-11-30 for the experience-planner redesign. Active illustrated objec
 | `public/fonts/dm-sans.woff2` | DM Sans, copied from the local Osaka reference project | SIL Open Font License 1.1; full notice in `public/fonts/dmsans-OFL.txt` | Locally hosted via `next/font/local`. |
 | Fraunces | Google Fonts via `next/font/google` | SIL Open Font License 1.1 | Self-hosted build output. |
 | `public/maps/wrigleyville-west-base.svg`, `public/maps/sloan-park-plan.svg` | `scripts/build-map.mjs` from OpenStreetMap data, fetched November 30, 2026 | [© OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright) | Produced Works. Attribution beside maps and on the legal page. Raw data extracts are gitignored. |
-| Seat comparison diagram, category icons | Original code-drawn SVG | Original | Seating diagram is schematic, not an official chart or shade simulation. |
+| Category icons | Original code-drawn SVG | Original | Original interface artwork. |
 | `src/data/routes.json` | OSM walking graph; OSRM one-time driving calculations | OSM attribution; [OSRM](https://project-osrm.org/) | Estimates, not live traffic or timed walks. |
 | `src/data/schedule-2027.json` | Existing MLB Stats API pipeline | Factual dates, opponents and venues; source linked | Existing pipeline retained. No official graphics or logos copied. |
 
@@ -44,3 +44,7 @@ An entrance/marquee photograph with a verified reusable license was not located 
 `public/illustrations/sloan-neighborhood-watercolor.webp` is an AI-assisted watercolor treatment of the repository's OpenStreetMap-derived `wrigleyville-west-base.svg`, cropped to viewBox `180 310 840 310`. Generated with the built-in image-generation tool; converted to WebP with Sharp. Field groups, streets, ballpark, hotel area and lake retain their source positions. It is an illustrated orientation map, not a route or gate-access plan. Street names and numbered guide links are rendered as HTML, not baked into the painting. The page carries OpenStreetMap contributor attribution.
 
 Prompt: Apply refined watercolor washes and fine pencil lines to the supplied top-down map. Preserve the exact framing, field positions, street positions, lake outline, and building footprints. North up; panoramic 2.71:1. Warm ivory paper, sage grass, green fields, clay infields, pale roads, muted turquoise lake. Remove existing text; do not add routes, infrastructure, buildings, scenery, or labels. Keep all geographic positions unchanged.
+
+## Seating illustration — December 2, 2026
+
+`public/illustrations/baseball-seating-watercolor.webp`: built-in OpenAI image generation, style-transfer/edit mode, using the site's original code-drawn seating schematic as the reference. Saved at 1200 × 800 WebP. The watercolor retains a simple diamond, lawn and two seating bands; it does not depict actual sections, facilities or measured shade. Text labels remain HTML and respond to the seat preference. Visible caption: “Schematic · not a section or shade map.” Full prompt: `docs/art-prompts/baseball-seating-watercolor.txt`.

@@ -1,0 +1,49 @@
+.car-answer + .no-car-hotels {
+  padding-bottom: 24px;
+}
+.car-airport-transfer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-block: 20px;
+  border-top: 1px solid var(--guide-line);
+}
+.car-airport-transfer h2 {
+  font: 450 1.4rem/1.25 var(--font-display);
+  margin-bottom: 8px;
+}
+.car-airport-transfer p {
+  max-width: 75ch;
+  color: var(--color-ink-soft);
+  font-size: .9375rem;
+}
+.car-airport-transfer strong {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.car-airport-transfer > a {
+  flex-shrink: 0;
+  font-size: .875rem;
+}
+.car-airport-transfer + .parking-cost {
+  margin-top: 0;
+}
+.dog-care {
+  max-width: 78ch;
+}
+.dog-care h2 {
+  font: 450 1.6rem/1.25 var(--font-display);
+  margin-bottom: 14px;
+}
+.dog-care p {
+  color: var(--color-ink-soft);
+  margin-block: 14px;
+}
+@media (max-width: 700px) {
+  .car-airport-transfer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

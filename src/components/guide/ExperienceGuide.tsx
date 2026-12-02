@@ -11,9 +11,8 @@ export function ExperienceGuide({ slug }: { slug: string }) {
   return (
     <div className="guide-wrap field-guide">
       <header className="guide-opening">
-        <p className="eyebrow">{g.label}</p>
         <h1>{g.title}</h1>
-        <p>{g.answer}</p>
+        {g.answer && <p>{g.answer}</p>}
       </header>
       <div className="reading-layout">
         <section className="reading-advice" aria-label="What to know">
@@ -26,18 +25,17 @@ export function ExperienceGuide({ slug }: { slug: string }) {
         </section>
         <aside className="reading-aside">
           <ExperienceArt object={g.object} eager />
-          <div><h2>Worth knowing</h2><p>{g.fit}</p></div>
         </aside>
       </div>
-      <section className="guide-details" aria-label="More useful answers">
+      {g.faqs.length > 0 && <section className="guide-details" aria-label="Questions">
         {g.faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
-      </section>
-      <nav className="related-reading" aria-label="Continue exploring">
-        <Link href={g.id === "autographs" ? "/watch-practice" : "/sloan-park"}>{g.id === "autographs" ? "Where to watch practice" : "The Sloan Park guide"}</Link>
-        <Link href="/neighborhood">Around the neighborhood</Link>
+      </section>}
+      <nav className="related-reading" aria-label="Related guides">
+        <Link href={g.id === "autographs" ? "/watch-practice" : "/sloan-park"}>{g.id === "autographs" ? "Watch practice" : "Sloan Park"}</Link>
+        <Link href="/neighborhood">Around Sloan Park</Link>
       </nav>
       <p className="guide-sources">Reviewed November 30, 2026 · {g.sources.map((s, i) => <span key={s.href}>{i > 0 && " · "}<ExternalLink href={s.href}>{s.label}</ExternalLink></span>)}</p>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
+      {g.faqs.length > 0 && <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />}
     </div>
   );
 }

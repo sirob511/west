@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./planner.css";
 import "./guide.css";
+import "./visitor-guide.css";
 import { SeasonNotice } from "@/components/layout/SeasonNotice";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";

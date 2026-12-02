@@ -15,19 +15,11 @@ export default function CarPage() {
   return (
     <>
       <header className="guide-wrap answer-hero car-answer">
-        <Link href="/plan-your-visit" className="breadcrumbs">
-          Plan your visit / Getting around
-        </Link>
-        <p className="eyebrow">
-          Do we need a rental car for Cubs spring training?
-        </p>
         <h1>
           No rental car needed for a Sloan Park trip.
         </h1>
         <p>
-          For a trip centered on Sloan Park, skip the rental car. Stay at one of
-          these two Wrigleyville West hotels and walk to the game, practice
-          fields and nearby park.
+          Stay beside the ballpark and walk to games and practice.
         </p>
       </header>
       <section
@@ -36,7 +28,7 @@ export default function CarPage() {
       >
         <div className="section-heading">
           <div>
-            <h2 id="no-car-stay">Two hotels within walking distance.</h2>
+            <h2 id="no-car-stay">Hotels beside Sloan Park</h2>
           </div>
           <Link href="/where-to-stay" className="text-link">
             Compare the two →
@@ -44,72 +36,48 @@ export default function CarPage() {
         </div>
         <HotelShortlist />
       </section>
-      <section className="guide-wrap parking-cost" aria-labelledby="parking-budget">
-        <h2 id="parking-budget">Renting a car? Budget $12–$20 for game-day parking.</h2>
-        <p><strong>Per car, per game day at Sloan Park.</strong> Based on 2026 rates; 2027 prices are not confirmed. Add it to your rental and fuel costs. <ExternalLink href="https://www.bleedcubbieblue.com/chicago-cubs-spring-training/201926/2026-arizona-spring-training-visitors-guide" className="text-link">2026 parking source</ExternalLink>.</p>
-        <p><strong>Hotel parking:</strong> both <ExternalLink href="https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/overview/" className="text-link">Courtyard</ExternalLink> and <ExternalLink href="https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/overview/" className="text-link">Sheraton</ExternalLink> currently list free on-site parking for registered hotel guests. Stay there and walk to avoid the ballpark parking charge. Confirm the terms for your room and dates.</p>
-        <p className="fine-print">Parking information checked December 2, 2026.</p>
-      </section>
-      <section className="airport-band">
-        <div className="guide-wrap airport-inner">
-          <div className="airport-number">
-            ≈ 15 <span>minutes</span>
-          </div>
-          <div>
-            <p className="eyebrow">Fly into Phoenix Sky Harbor · PHX</p>
-            <h2>Take a rideshare from the airport.</h2>
-            <p>
-              About 15 minutes by Uber, Lyft or taxi from PHX to the Sloan Park
-              area <strong>without traffic</strong>. Allow extra time for
-              baggage, pickup and game-day congestion.
-            </p>
-            <ExternalLink
-              href="https://www.skyharbor.com/ground-transportation/ride-share/"
-              className="text-link"
-            >
-              Airport rideshare pickup instructions ↗
-            </ExternalLink>
-          </div>
+      <section className="guide-wrap car-airport-transfer" aria-labelledby="airport-transfer-title">
+        <div>
+          <h2 id="airport-transfer-title">Phoenix Sky Harbor → Sloan Park</h2>
+          <p>
+            <strong>About 15 minutes by rideshare or taxi from PHX, without traffic.</strong>{" "}
+            Allow extra time for baggage, pickup and game-day congestion.
+          </p>
         </div>
+        <ExternalLink
+          href="https://www.skyharbor.com/ground-transportation/ride-share/"
+          className="text-link"
+        >
+          PHX rideshare pickup ↗
+        </ExternalLink>
+      </section>
+      <section className="guide-wrap parking-cost" aria-labelledby="parking-budget">
+        <h2 id="parking-budget">Parking: $12–$20 per car, per game day.</h2>
+        <p>Sloan Park’s <ExternalLink href="https://www.bleedcubbieblue.com/chicago-cubs-spring-training/201926/2026-arizona-spring-training-visitors-guide" className="text-link">2026 rates</ExternalLink>; 2027 prices are not confirmed.</p>
+        <p><strong>Hotel parking:</strong> <ExternalLink href="https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/overview/" className="text-link">Courtyard</ExternalLink> and <ExternalLink href="https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/overview/" className="text-link">Sheraton</ExternalLink> list free on-site guest parking. Walk from your hotel to avoid the ballpark charge; confirm terms for your dates.</p>
+        <p className="fine-print">Parking checked December 2, 2026.</p>
       </section>
       <section className="guide-wrap guide-section answer-details">
         <div>
-          <h2>How to visit without a car</h2>
-          <ol className="practical-steps">
-            <li>
-              <strong>Book your base and game.</strong>
-              <p>
-                Match hotel dates to the published schedule. Check the room’s
-                cancellation terms before paying.
-              </p>
-            </li>
-            <li>
-              <strong>Arrange the airport ride.</strong>
-              <p>
-                Use your hotel’s address for drop-off. Request pickup after
-                collecting your bags. Arrange suitable child seats in advance if
-                needed.
-              </p>
-            </li>
-            <li>
-              <strong>Walk locally; ride for longer outings.</strong>
-              <p>
-                Practice fields sit west of Sloan Park; Riverview Park is east.
-                Mesa Riverview gives you more dining options, about a 20-minute
-                walk from the ballpark.
-              </p>
-            </li>
-          </ol>
+          <h2>Walking locally</h2>
+          <p>
+            Practice fields are west of Sloan Park; Riverview Park is east.
+            Mesa Riverview’s restaurants are about a 20-minute walk from the ballpark.
+          </p>
           <Link href="/neighborhood" className="text-link">
-            See the neighborhood map →
+            Neighborhood map →
           </Link>
+          <h3>Child seats & mobility</h3>
+          <p>
+            Arrange child seats and any vehicle assistance before your airport ride.
+            Walking estimates don’t account for heat or individual walking comfort.
+          </p>
         </div>
         <aside className="decision-note">
           <h2>When a rental car helps</h2>
           <p>
-            If you’re visiting several Cactus League parks, taking day trips, or
-            need door-to-door flexibility, compare a rental against repeated
-            rides.
+            Consider one for several Cactus League parks, day trips or door-to-door
+            access. Compare the rental and parking cost with repeated rides.
           </p>
           <Link href="/spring-training#cactus-league" className="text-link">
             Other ballparks & drive times →
@@ -117,14 +85,7 @@ export default function CarPage() {
           <h3>Flying to Gateway?</h3>
           <p>
             Phoenix–Mesa Gateway (AZA) is a different airport: roughly 35
-            minutes driving without traffic. Factor the longer transfer into the
-            fare you choose.
-          </p>
-          <h3>Dogs, strollers & mobility needs</h3>
-          <p>
-            Confirm the ride vehicle and assistance you need. Our walking
-            estimates don’t assess curb cuts, heat or individual walking
-            comfort.
+            minutes driving without traffic.
           </p>
           <Link href="/spring-training-with-a-dog" className="text-link">
             Traveling with your dog →

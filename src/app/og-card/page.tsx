@@ -29,7 +29,6 @@ export default function OgCard() {
         }}
       >
         <div>
-          <p className="eyebrow">Your Wrigleyville West vacation</p>
           <p
             style={{
               fontFamily: "var(--font-display)",
@@ -41,16 +40,13 @@ export default function OgCard() {
           >
             Cubs spring training.
             <br />
-            <em style={{ color: "#95603e" }}>An illustrated guide.</em>
-          </p>
-          <p style={{ marginTop: 30, fontSize: 21 }}>
-            Games. Backfields. A place to call home.
+            <em style={{ color: "#95603e" }}>Mesa, Arizona.</em>
           </p>
         </div>
         <ExperienceArt object="practice" />
       </div>
       <p style={{ position: "absolute", bottom: 40, fontSize: 16 }}>
-        wrigleyvillewest.org · An illustrated guide to Cubs spring training
+        wrigleyvillewest.org
       </p>
     </div>
   );

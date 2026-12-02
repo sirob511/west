@@ -4,18 +4,16 @@ import { formatChecked } from "@/data/site";
 import { scheduleRetrieved } from "@/data/schedule";
 
 export function LaborNotice({ className = "" }: { className?: string }) {
-  return <aside className={`schedule-status ${className}`} aria-label="Schedule status"><strong>Published schedule · subject to change.</strong> MLB’s lockout is underway. <Link href={springStatus.path}>Read the latest spring training update</Link>. <span>Checked {springStatus.checkedLabel}.</span></aside>;
+  return <aside className={`schedule-status ${className}`} aria-label="Schedule status"><strong>Dates may change during MLB’s lockout.</strong> <Link href={springStatus.path}>Updates</Link> · <span>{springStatus.checkedLabel}</span></aside>;
 }
 
 export function TimesNotice({ className = "" }: { className?: string }) {
   return (
     <p className={`text-sm leading-relaxed text-ink-soft ${className}`}>
-      <strong className="text-ink">About times:</strong> All times are Arizona
-      time (MST). Arizona doesn&rsquo;t change its clocks. Until Chicago springs
-      forward on March 14, 2027, Arizona is one hour behind Chicago, and after
-      that it&rsquo;s two hours behind. The start times come from MLB&rsquo;s
-      schedule data, but the Cubs haven&rsquo;t confirmed them yet, so treat
-      them as provisional. &ldquo;TBA&rdquo; means no time has been listed.
+      All times are Arizona time (MST): one hour behind Chicago before
+      March 14, 2027, and two hours behind afterward. Start times are from
+      MLB’s data and remain provisional until confirmed by the Cubs.
+      “TBA” means no time is listed.
       Schedule data retrieved {formatChecked(scheduleRetrieved)}.
     </p>
   );

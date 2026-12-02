@@ -14,7 +14,7 @@ export const experiences = [
     href: "/watch-practice",
     object: "practice",
     description:
-      "Yes, you can. Here’s where to go and what to know.",
+      "Public practice fields west of Sloan Park.",
   },
   {
     id: "autographs",
@@ -22,7 +22,7 @@ export const experiences = [
     short: "Autographs",
     href: "/autographs",
     object: "autographs",
-    description: "Where to look, what to bring, and what to expect.",
+    description: "Field 1 and Home Plate Gate autograph locations.",
   },
   {
     id: "gear",
@@ -30,7 +30,7 @@ export const experiences = [
     short: "Gear",
     href: "/gear",
     object: "gear",
-    description: "Find the ballpark store and check when you can visit.",
+    description: "The ballpark store inside Right Field Gate.",
   },
   {
     id: "stay",
@@ -38,7 +38,7 @@ export const experiences = [
     short: "Hotel",
     href: "/where-to-stay",
     object: "stay",
-    description: "Two hotels next to Sloan Park. Walk to baseball.",
+    description: "Courtyard and Sheraton next to Sloan Park.",
   },
   {
     id: "food",
@@ -46,7 +46,7 @@ export const experiences = [
     short: "Food & drink",
     href: "/food-and-drink",
     object: "food",
-    description: "Breakfast, a postgame meal, and nearby places to eat.",
+    description: "Courtyard Bistro, Sheraton Stats Sports Grill and Mesa Riverview.",
   },
   {
     id: "family",
@@ -54,7 +54,7 @@ export const experiences = [
     short: "Between games",
     href: "/beyond-baseball",
     object: "transport",
-    description: "Park time for little legs, lake walks and a change of pace.",
+    description: "Riverview Park, lake paths and other Cactus League ballparks.",
   },
   {
     id: "transport",
@@ -62,7 +62,7 @@ export const experiences = [
     short: "Getting around",
     href: "/do-you-need-a-car",
     object: "transport",
-    description: "Stay by Sloan Park and walk to your Cubs weekend.",
+    description: "Airport rides, walkable hotels and parking costs.",
   },
   {
     id: "dog",
@@ -71,7 +71,7 @@ export const experiences = [
     href: "/spring-training-with-a-dog",
     object: "dog",
     description:
-      "A hotel that welcomes dogs, care during games, and time outside.",
+      "Pet fees, game-time care and Mesa park rules.",
   },
 ] as const;
 export type ExperienceId = (typeof experiences)[number]["id"];

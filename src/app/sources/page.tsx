@@ -1,5 +1,4 @@
 import { pageMetadata } from "@/lib/meta";
-import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Section";
 import { sources, type Source } from "@/data/sources";
 import { formatChecked } from "@/data/site";
@@ -23,28 +22,13 @@ const groups: { kind: Source["kind"]; title: string }[] = [
 export default function SourcesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Sources"
-        title={
-          <>
-            Where our facts <span className="italic text-brick">come from</span>
-          </>
-        }
-        crumbs={[{ href: "/sources", label: "Sources" }]}
-        lede="Every fact on this site comes from one of the sources below. Links next to facts on other pages jump here. Each entry says what we used it for and when we last checked it."
-      />
-      <section className="py-16 sm:py-20">
+      <header className="guide-wrap guide-opening"><h1>Sources & credits</h1></header>
+      <section className="pb-12">
         <Container className="max-w-5xl">
           <section id="image-credits" className="mb-14">
             <h2 className="display text-3xl font-semibold">
               Photography &amp; illustrations
             </h2>
-            <p className="mt-4">
-              Real photographs are dated and credited, including actual stadium signage
-              in context. The painted baseball objects, travel objects and dog illustration are original
-              AI-generated illustrations. We do not use fabricated scenery to
-              represent the ballpark, hotels or neighborhood.
-            </p>
             <ul className="mt-5 space-y-4">
               <li>
                 <strong>Sloan Park, March 2023:</strong>{" "}
@@ -93,11 +77,8 @@ export default function SourcesPage() {
                 . No photographer endorsement is implied.
               </li>
               <li>
-                <strong>Painted travel illustrations:</strong> created with
-                OpenAI’s image generation tool for this guide. Earlier invented
-                destination panoramas have been retired. The maps use
-                OpenStreetMap geography; the seating illustration is a
-                simplified orientation diagram.
+                <strong>Painted travel illustrations:</strong> created with OpenAI’s image generation tool. The watercolor map uses
+                OpenStreetMap geography; the seating diagram is schematic.
               </li>
               <li>
                 <strong>Typography:</strong> Fraunces and DM Sans, under the SIL
