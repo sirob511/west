@@ -5,7 +5,6 @@ import { chromium } from "playwright";
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
 const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
-const supportingPages = new Set(["/about", "/sources", "/legal"]);
 const normalize = (value = "") => value.replace(/\s+/g, " ").trim();
 const canonicalUrl = (value) => new URL(value).href.replace(/\/$/, "");
 const localUrl = (value) => {
@@ -45,6 +44,7 @@ const browser = await chromium.launch();
 const context = await browser.newContext({ javaScriptEnabled: false });
 const page = await context.newPage();
 const titles = new Set();
+const titlesByUrl = new Map();
 const descriptions = new Set();
 const images = new Set();
 let visitorFaqs = [];
@@ -85,10 +85,8 @@ try {
     check(Boolean(data.title.trim()) && !titles.has(data.title), `${path}: missing or duplicate title`);
     check(Boolean(data.description.trim()) && !descriptions.has(data.description), `${path}: missing or duplicate description`);
     check(!data.title.includes("\u2014"), `${path}: title contains an em dash`);
-    if (!supportingPages.has(path)) {
-      check(/Cubs Spring Training/i.test(data.title), `${path}: title must identify Cubs Spring Training`);
-    }
     titles.add(data.title);
+    titlesByUrl.set(canonicalUrl(url), data.title);
     descriptions.add(data.description);
     check(data.canonical && canonicalUrl(data.canonical) === canonicalUrl(url), `${path}: canonical does not match sitemap`);
     check(data.og.url && canonicalUrl(data.og.url) === canonicalUrl(url), `${path}: OG URL does not match canonical`);
@@ -110,6 +108,18 @@ try {
     const publisher = nodes.filter((node) => node["@type"] === "Organization" && node["@id"] === publisherId);
     check(website.length === 1 && website[0]["@id"] === websiteId && website[0].publisher?.["@id"] === publisherId && canonicalUrl(website[0].url) === origin, `${path}: missing or inconsistent WebSite identity`);
     check(publisher.length === 1 && Boolean(publisher[0].name) && Boolean(publisher[0].description) && canonicalUrl(publisher[0].url) === origin, `${path}: missing or inconsistent publisher identity`);
+
+    const collections = nodes.filter((node) => node["@type"] === "CollectionPage");
+    for (const collection of collections) {
+      check(collection.url && canonicalUrl(collection.url) === canonicalUrl(url) && collection.name === data.title, `${path}: CollectionPage title or URL differs from the document`);
+    }
+    if (["/spring-training", "/where-to-stay"].includes(path)) {
+      check(collections.length === 1, `${path}: expected one CollectionPage`);
+    }
+    if (path === "/spring-training/2027/updates") {
+      const articles = nodes.filter((node) => node["@type"] === "Article");
+      check(articles.length === 1 && articles[0].headline === data.title && articles[0].mainEntityOfPage && canonicalUrl(articles[0].mainEntityOfPage) === canonicalUrl(url), `${path}: Article headline or page identity differs from the document`);
+    }
 
     const faqPages = nodes.filter((node) => node["@type"] === "FAQPage");
     const questions = faqPages.flatMap((faq) => faq.mainEntity || []);
@@ -153,10 +163,19 @@ try {
 
 const [summaryResponse, fullResponse, robotsResponse] = await Promise.all([get("/llms.txt"), get("/llms-full.txt"), get("/robots.txt")]);
 const [summary, full, robots] = await Promise.all([summaryResponse.text(), fullResponse.text(), robotsResponse.text()]);
-const guideList = summary.match(/## Guide pages\s*\n([\s\S]*?)(?=\n## |$)/)?.[1] || "";
-const guideUrls = [...guideList.matchAll(/\[[^\]]+\]\((https?:\/\/[^)]+)\)/g)].map((match) => canonicalUrl(match[1]));
-check(guideUrls.length === urls.length, "llms.txt: guide list does not cover the sitemap exactly");
-for (const url of urls) check(guideUrls.filter((guideUrl) => guideUrl === canonicalUrl(url)).length === 1, `llms.txt: ${url} must appear once in the guide list`);
+for (const [filename, content] of [["llms.txt", summary], ["llms-full.txt", full]]) {
+  const guideList = content.match(/## Guide pages\s*\n([\s\S]*?)(?=\n## |$)/)?.[1] || "";
+  const guides = [...guideList.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g)].map((match) => ({
+    title: match[1],
+    url: canonicalUrl(match[2]),
+  }));
+  check(guides.length === urls.length, `${filename}: guide list does not cover the sitemap exactly`);
+  for (const [url, title] of titlesByUrl) {
+    const matches = guides.filter((guide) => guide.url === url);
+    check(matches.length === 1, `${filename}: ${url} must appear once in the guide list`);
+    check(matches.length === 1 && matches[0].title === title, `${filename}: guide title differs from the document for ${url}`);
+  }
+}
 for (const park of awayParks) check(full.includes(park.name), `llms-full.txt: missing ${park.name}`);
 for (const faq of visitorFaqs) check(normalize(full).includes(faq.question) && normalize(full).includes(faq.answer), `llms-full.txt: missing visitor answer for ${faq.question}`);
 check(/User-agent:\s*\*/i.test(robots) && /Allow:\s*\//i.test(robots) && !/Disallow:\s*\//i.test(robots), "Production robots.txt must allow crawling");

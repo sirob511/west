@@ -8,7 +8,7 @@ export default function AboutPage() {
   return (
     <div className="guide-wrap field-guide">
       <header className="guide-opening">
-        <h1>About this guide</h1>
+        <h1>How we research this guide</h1>
         <p>Independent advice for visiting Sloan Park and the surrounding neighborhood.</p>
       </header>
       <div className="prose-guide max-w-3xl leading-relaxed">

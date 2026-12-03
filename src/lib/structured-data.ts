@@ -1,4 +1,5 @@
 import { awayBallparkDetails } from "@/data/away-ballparks";
+import { getGuidePage } from "@/data/guide-pages";
 import { hotels, hotelWalkDestination, hotelWalkingMethod } from "@/data/hotels";
 import { site } from "@/data/site";
 import { cactusParks, driving } from "@/lib/places";
@@ -32,7 +33,8 @@ export function websiteStructuredData(): Record<string, unknown>[] {
 
 /** Describe the same destinations, order and qualified drive estimates as the guide. */
 export function awayBallparksStructuredData(): Record<string, unknown> {
-  const pageUrl = `${site.url}/spring-training`;
+  const page = getGuidePage("/spring-training");
+  const pageUrl = `${site.url}${page.path}`;
   const parks = cactusParks
     .filter((park) => park.id !== "venue-4629")
     .sort((a, b) => driving[a.id].minutes - driving[b.id].minutes);
@@ -42,7 +44,7 @@ export function awayBallparksStructuredData(): Record<string, unknown> {
     "@type": "CollectionPage",
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
-    name: "Away games from Sloan Park",
+    name: page.title,
     description:
       "Nine other Cactus League ballparks, their teams and locations, with approximate driving times from Sloan Park in Mesa, shortest drive first. Allow extra time for rush hour, game-day traffic, parking and the walk to your gate.",
     inLanguage: "en-US",
@@ -83,14 +85,15 @@ export function awayBallparksStructuredData(): Record<string, unknown> {
 
 /** Keep the hotel list and walking estimates aligned with the visible guide. */
 export function hotelsStructuredData(): Record<string, unknown> {
-  const pageUrl = `${site.url}/where-to-stay`;
+  const page = getGuidePage("/where-to-stay");
+  const pageUrl = `${site.url}${page.path}`;
 
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
-    name: "Hotels within walking distance of Sloan Park",
+    name: page.title,
     description: `Seven hotels about 5–30 minutes on foot from Sloan Park, with an illustrated map, walking directions and practical hotel facts. ${hotelWalkingMethod}`,
     inLanguage: "en-US",
     isPartOf: { "@id": websiteId },

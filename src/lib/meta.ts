@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { guidePages } from "@/data/guide-pages";
+import { getGuidePage } from "@/data/guide-pages";
 
 export const isProductionDeployment = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
 
@@ -15,8 +15,7 @@ export const OG_IMAGE = {
  * `openGraph` must repeat the shared fields (images, siteName) or lose them.
  */
 export function pageMetadata({ path }: { path: string }): Metadata {
-  const page = guidePages.find((page) => page.path === path);
-  if (!page) throw new Error(`Missing guide metadata for ${path}`);
+  const page = getGuidePage(path);
   const { title, description } = page;
   const image = page.image ?? OG_IMAGE;
   return {
