@@ -45,6 +45,10 @@ Courtyard, Sheraton and Hyatt use the existing OpenStreetMap hotel locations fro
 
 The west-side walks follow Rio Salado Parkway through the Loop 101 interchange. Hyatt's east-side route uses Mesa Riverview, Riverview Park and Paseo Lago Vista. Off-map arrows preserve those directions without stretching or inventing geography in the established neighborhood watercolor. They indicate continuation beyond the illustrated crop, not a precise traced walking route. Numbered markers and hotel cards highlight each other while keeping all hotel answers visible.
 
+The map's selected-hotel note provides immediate feedback beside the artwork, independent of the full listing's scroll position. It reserves space for the largest note and stays within the map area; the short-screen version keeps the name, walk and actions while the full cards retain all facts. Painted SVG arrows communicate the off-map continuation visually.
+
+`src/data/hotel-map-paths.ts` contains simplified native Valhalla pedestrian shapes projected onto the existing watercolor crop. A schematic connector joins the visual Sloan Park marker to the south-entrance routing point; short final connectors reach the two hotel building anchors. The west/east routes end at the artwork boundary rather than inventing hotel positions. These orientation lines do not replace the linked walking directions. Their dashed stroke is revealed once over 800 ms and remains static; reduced motion skips the animation.
+
 ## Scope and exclusions
 
 These seven properties meet the guide's approximate 30-minute walking scope under the stated method. Fairfield and TownePlace are included as a shared location, not duplicated map destinations. Downtown Mesa and other more distant hotels are outside this compact walking guide.

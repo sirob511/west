@@ -17,7 +17,24 @@ export default function StayPage() {
         <h1>Stay a short walk from Sloan Park.</h1>
         <p>Courtyard and Sheraton are about 5 minutes away. Five more hotels are within about 30 minutes on foot.</p>
       </header>
-      <HotelMapGuide locations={hotelLocations} cards={hotels.map((hotel) => ({
+      <HotelMapGuide locations={hotelLocations} notes={hotelLocations.map((place) => {
+        const matching = hotels.filter((hotel) => hotel.locationId === place.id);
+        return { locationId: place.id, content: <>
+          <div className="hotel-note-heading">
+            <h2><span className="hotel-map-number" aria-hidden="true">{place.number}</span>{matching.length === 1
+              ? <BookingLink id={matching[0].bookingId} className="hotel-note-title">{place.label}</BookingLink>
+              : <span><BookingLink id="fairfield" className="hotel-note-title">Fairfield</BookingLink> &amp; <BookingLink id="towneplace" className="hotel-note-title">TownePlace</BookingLink></span>}</h2>
+            <p><strong>~{place.minutes} min walk</strong> to Sloan Park</p>
+          </div>
+          <p className="hotel-note-fact">{matching.length === 2
+            ? "One address, two hotels. Both include breakfast; TownePlace adds a kitchen."
+            : matching[0].summary}</p>
+          <div className="hotel-note-links">
+            {matching.map((hotel) => <BookingLink key={hotel.id} id={hotel.bookingId}>{matching.length === 1 ? "Rooms & dates" : hotel.id === "fairfield" ? "Fairfield rooms" : "TownePlace rooms"}</BookingLink>)}
+            <ExternalLink href={hotelWalkingDirections(matching[0])} className="text-link">Walking directions</ExternalLink>
+          </div>
+        </> };
+      })} cards={hotels.map((hotel) => ({
         id: hotel.id, locationId: hotel.locationId, name: hotel.name,
         content: <>
           <h2 id={`hotel-heading-${hotel.id}`}>
