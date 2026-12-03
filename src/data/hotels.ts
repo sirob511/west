@@ -45,14 +45,14 @@ const hotelDetails: {
     name: "Fairfield Inn & Suites Tempe",
     address: "1929 E. Rio Salado Pkwy., Tempe, AZ 85288",
     summary: "Included hot breakfast and an outdoor pool, by Tempe Marketplace.",
-    walkNote: "Shares a building with TownePlace Suites (marker 5). Walk east along Rio Salado Parkway.",
+    walkNote: "Shares a building with TownePlace Suites. Walk east along Rio Salado Parkway.",
   },
   {
     id: "towneplace", bookingId: "towneplace", locationId: "marketplace-hotels",
     name: "TownePlace Suites Tempe",
     address: "1929 E. Rio Salado Pkwy., Tempe, AZ 85288",
     summary: "Full kitchens and included hot breakfast, with shared pool and common spaces.",
-    walkNote: "Same address as Fairfield (marker 5), with the same walk east along Rio Salado Parkway.",
+    walkNote: "Same address as Fairfield, with the same walk east along Rio Salado Parkway.",
   },
   {
     id: "hyatt-place", bookingId: "hyatt", locationId: "hyatt-place",
@@ -81,8 +81,8 @@ export type HotelMapLocation = {
 };
 
 // These two anchors use the same OSM projection as guide-map.ts. Numbered
-// callouts are offset vertically with leader lines to keep both touch targets
-// separate on phones. Off-map arrows indicate direction, not a false location.
+// callouts are offset vertically with leader lines so both remain legible on
+// the static mobile map. Desktop edge arrows indicate direction, not a false location.
 export const hotelLocations: HotelMapLocation[] = [
   { id: "courtyard", number: 1, label: "Courtyard Mesa", minutes: walking.routes.courtyard.minutes, anchor: { x: 59.61, y: 57.717 }, marker: { x: 59.61, y: 80 } },
   { id: "sheraton", number: 2, label: "Sheraton Mesa", minutes: walking.routes.sheraton.minutes, anchor: { x: 64.921, y: 51.91 }, marker: { x: 64.921, y: 22 } },

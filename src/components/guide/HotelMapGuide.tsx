@@ -1,9 +1,9 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { HotelMapLocation } from "@/data/hotels";
-import { hotelMapPaths } from "@/data/hotel-map-paths";
 import { HotelDirectionArrow } from "./HotelDirectionArrow";
+import { HotelMapRoute } from "./HotelMapRoute";
 
 type HotelCard = { id: string; locationId: string; name: string; content: ReactNode };
 
@@ -16,10 +16,12 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
 }) {
   const [selected, setSelected] = useState(locations[0].id);
   const [drawing, setDrawing] = useState(0);
-  const routeMask = `hotel-route-${useId()}`;
   const controls = useRef<(HTMLButtonElement | null)[]>([]);
 
   function select(locationId: string, replay = false) {
+    // Narrow layouts are a static map and ordinary hotel listings. Keep focus
+    // on their links from changing a hidden desktop selection or animation.
+    if (!window.matchMedia("(min-width: 1101px)").matches) return;
     setSelected(locationId);
     if (replay) setDrawing((previous) => previous + 1);
   }
@@ -76,15 +78,7 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
         <div className="hotel-map-artwork map-picture-column">
           <div className="hotel-map-picture orientation-picture">
             {children}
-            <svg key={`${selected}-${drawing}`} className="hotel-map-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-animate={drawing > 0}>
-              <defs><mask id={routeMask} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-                <path className="hotel-route-reveal" d={hotelMapPaths[selected]} pathLength="1" fill="none" stroke="white" strokeWidth="8" vectorEffect="non-scaling-stroke" />
-              </mask></defs>
-              <g mask={`url(#${routeMask})`}>
-                <path className="hotel-route-paper" d={hotelMapPaths[selected]} fill="none" vectorEffect="non-scaling-stroke" />
-                <path className="hotel-route-dashes" d={hotelMapPaths[selected]} fill="none" vectorEffect="non-scaling-stroke" />
-              </g>
-            </svg>
+            <HotelMapRoute locationId={selected} replay={drawing} />
             <svg className="hotel-map-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               {locations.filter((place) => place.anchor && place.marker).map((place) => <line
                 key={place.id} x1={place.anchor!.x} y1={place.anchor!.y} x2={place.marker!.x} y2={place.marker!.y}
@@ -94,6 +88,10 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
             {locations.filter((place) => place.anchor).map((place) => <span key={place.id} className="hotel-map-anchor" data-active={selected === place.id} style={{ left: `${place.anchor!.x}%`, top: `${place.anchor!.y}%` }} aria-hidden="true" />)}
             <span className="hotel-map-ballpark" aria-label="Sloan Park">S</span>
             {locations.filter((place) => !place.edge).map(control)}
+            {locations.filter((place) => place.marker).map((place) => <span
+              key={place.id} className="hotel-map-pin hotel-map-static-pin" aria-hidden="true"
+              style={{ left: `${place.marker!.x}%`, top: `${place.marker!.y}%` }}
+            ><span className="hotel-map-number">{place.number}</span></span>)}
           </div>
           <div className="hotel-map-mapKey">
             <span><b>S</b> Sloan Park</span>
@@ -119,7 +117,7 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
         </div>
       </div>
     </figure>
-    <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+    <p className="sr-only hotel-map-status" role="status" aria-live="polite" aria-atomic="true">
       {locations.find((place) => place.id === selected)?.label}. About {locations.find((place) => place.id === selected)?.minutes} minutes walking to Sloan Park.
     </p>
     <div className="hotel-map-cards">
