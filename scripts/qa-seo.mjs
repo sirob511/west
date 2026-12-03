@@ -60,11 +60,6 @@ try {
     const data = await page.evaluate(() => {
       const text = (element) => (element?.textContent || "").replace(/\s+/g, " ").trim();
       const meta = (name) => document.querySelector(`meta[name="${name}"], meta[property="${name}"]`)?.content || "";
-      const linkText = (element) => {
-        const copy = element?.cloneNode(true);
-        copy?.querySelectorAll(".sr-only, .external-link-cue").forEach((node) => node.remove());
-        return text(copy);
-      };
       return {
         title: document.title,
         description: meta("description"),
@@ -79,11 +74,10 @@ try {
         })),
         parks: [...document.querySelectorAll(".away-park")].map((article) => ({
           id: article.id,
-          name: linkText(article.querySelector("h2 a")),
+          name: text(article.querySelector(".away-park-name")),
           minutes: Number(text(article.querySelector(".away-drive strong")).match(/[\d.]+/)?.[0]),
           miles: Number(text(article.querySelector(".away-location")).match(/([\d.]+)\s+miles/)?.[1]),
           address: text(article.querySelector(".away-address")),
-          officialUrl: article.querySelector("h2 a")?.href,
         })),
       };
     });
@@ -145,7 +139,7 @@ try {
         const stadium = entry?.item;
         check(/^ballpark-venue-\d+$/.test(park.id) && entry?.url === `${url}#${park.id}`, `Away ballparks: missing stable anchor for ${park.name}`);
         check(entry?.["@type"] === "ListItem" && entry.position === index + 1 && stadium?.["@type"] === "StadiumOrArena" && stadium.name === park.name, `Away ballparks: structured order or name differs at ${index + 1}`);
-        check(stadium?.address === park.address && stadium?.url === park.officialUrl, `Away ballparks: address or official URL differs for ${park.name}`);
+        check(stadium?.address === park.address, `Away ballparks: address differs for ${park.name}`);
         check(Number.isFinite(stadium?.geo?.latitude) && Number.isFinite(stadium?.geo?.longitude), `Away ballparks: missing coordinates for ${park.name}`);
         check(Number.isFinite(park.minutes) && Number.isFinite(park.miles) && new RegExp(`\\b${park.minutes}\\s*(?:minutes|min)\\b`).test(stadium?.description || "") && new RegExp(`\\b${park.miles}\\s*miles\\b`).test(stadium?.description || ""), `Away ballparks: drive estimate differs for ${park.name}`);
         check(index === 0 || park.minutes >= awayParks[index - 1].minutes, "Away ballparks: visible destinations are not ordered by drive time");

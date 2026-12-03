@@ -2,6 +2,12 @@
 
 Active illustrations include original generated still lifes and credited watercolor adaptations described below. Documentary photographs are separately licensed and credited. Real venue signage within an image is not used as site branding. No photographer or venue endorsement is implied.
 
+## Team logos in the away-game guide — December 2, 2026
+
+The owner confirmed “I have permission to use official logos” and requested logos in place of numbered map hotspots and ballpark cards. This records the owner's representation; no licensing document was supplied or independently reviewed. The marks identify teams at their spring ballparks in `/spring-training`, including the Cubs at Sloan Park, and are not used as this site's identity.
+
+The 15 unchanged SVGs in `public/team-logos/` were downloaded from MLB's official static asset service, `https://www.mlbstatic.com/team-logos/{teamId}.svg`. The IDs and team names match the stored MLB Stats API 2027 team response. `src/data/team-logos.ts` maps names to assets: Angels 108, Diamondbacks 109, Cubs 112, Reds 113, Guardians 114, Rockies 115, Royals 118, Dodgers 119, Athletics 133, Padres 135, Mariners 136, Giants 137, Rangers 140, White Sox 145 and Brewers 158. Artwork is scaled proportionally without recoloring or cropping. MLB and club marks remain their owners' property; downloading these files does not itself grant reuse rights.
+
 | Asset | Origin | License / credits | Treatment |
 |---|---|---|---|
 | Retired: `public/illustrations/mesa-field-guide.webp` | OpenAI image generation, created for this guide | AI-generated illustration; not a documentary photograph | Converted to WebP, 1942 × 809. Visible label: illustrated impression, not to scale. No team marks in artwork. |

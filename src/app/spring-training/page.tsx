@@ -20,7 +20,6 @@ export default function SpringTrainingPage() {
         city: park.city,
         teams: park.teams,
         address: details.address,
-        officialUrl: details.officialUrl,
         quickFact: details.quickFact,
         minutes: driving[park.id].minutes,
         miles: driving[park.id].miles,

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { ExternalLink } from "@/components/ui/ExternalLink";
+import { teamLogoIds } from "@/data/team-logos";
 import map from "@/data/away-map.json";
 
 type AwayPark = {
@@ -12,7 +13,6 @@ type AwayPark = {
   city: string;
   teams: string[];
   address: string;
-  officialUrl: string;
   quickFact: string;
   minutes: number;
   miles: number;
@@ -20,6 +20,14 @@ type AwayPark = {
 
 const positions = map.places as Record<string, { x: number; y: number }>;
 const origin = positions["venue-4629"];
+
+function TeamLogo({ team }: { team: string }) {
+  return <Image className="away-team-logo" src={`/team-logos/${teamLogoIds[team]}.svg`} alt="" width={32} height={32} unoptimized loading="eager" />;
+}
+
+function TeamLogos({ teams }: { teams: string[] }) {
+  return <span className="away-team-logos" aria-hidden="true">{teams.map((team) => <TeamLogo key={team} team={team} />)}</span>;
+}
 
 function directions(park: AwayPark) {
   return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Sloan Park, 2330 W Rio Salado Pkwy, Mesa, AZ")}&destination=${encodeURIComponent(`${park.name}, ${park.address}`)}&travelmode=driving`;
@@ -48,16 +56,16 @@ export function AwayBallparks({ parks }: { parks: AwayPark[] }) {
 
   return (
     <div className="away-layout">
-      <noscript><style>{`.away-pin, .away-card-select, .away-map-selection { display: none !important; } .away-park[data-active="true"] { background: transparent; border-left-color: transparent; } .away-park[data-active="true"] .away-park-number { background: #294c41; }`}</style></noscript>
+      <noscript><style>{`.away-pin, .away-card-select, .away-map-selection { display: none !important; } .away-park[data-active="true"] { background: transparent; border-left-color: transparent; }`}</style></noscript>
       <figure className="away-map">
         <div className="away-map-art">
           <Image src="/illustrations/cactus-league-watercolor.webp" alt="Watercolor locator map of the Phoenix area. Sloan Park is in Mesa on the east side of the Valley, with other Cactus League ballparks spread through Mesa, Scottsdale, Tempe, Phoenix, Glendale, Peoria, Goodyear and Surprise." width={1400} height={900} sizes="(max-width: 900px) 100vw, 620px" loading="eager" />
           <span className="away-map-north" aria-label="North is up">N ↑</span>
-          <span className="away-origin" style={{ left: `${origin.x}%`, top: `${origin.y}%` }}><span aria-hidden="true">S</span><span className="sr-only">Sloan Park, your starting point</span></span>
+          <span className="away-origin" style={{ left: `${origin.x}%`, top: `${origin.y}%` }}><TeamLogo team="Chicago Cubs" /><span className="sr-only">Sloan Park, your starting point</span></span>
           <span className="away-city away-city-phoenix">Phoenix</span>
           <span className="away-city away-city-mesa">Mesa</span>
           <span className="away-city away-city-scottsdale">Scottsdale</span>
-          <noscript>{parks.map((park, index) => <span key={park.id} className="away-static-pin" style={{ left: `${positions[park.id].x}%`, top: `${positions[park.id].y}%` }} aria-hidden="true">{index + 1}</span>)}</noscript>
+          <noscript>{parks.map((park) => <span key={park.id} className="away-static-pin" style={{ left: `${positions[park.id].x}%`, top: `${positions[park.id].y}%` }} aria-hidden="true"><TeamLogos teams={park.teams} /></span>)}</noscript>
           <div role="group" aria-label="Away-game ballparks on the map">
             {parks.map((park, index) => (
               <button
@@ -65,7 +73,8 @@ export function AwayBallparks({ parks }: { parks: AwayPark[] }) {
                 id={`${id}-pin-${park.id}`}
                 type="button"
                 className="away-pin"
-                aria-label={`${index + 1}. ${park.name}, about ${park.minutes} minutes from Sloan Park`}
+                aria-label={`${park.teams.join(" and ")}, ${park.name}, about ${park.minutes} minutes from Sloan Park`}
+                title={`${park.teams.join(" & ")} · ${park.name}`}
                 aria-pressed={selected === index}
                 aria-controls={`ballpark-${park.id}`}
                 style={{ left: `${positions[park.id].x}%`, top: `${positions[park.id].y}%` }}
@@ -73,15 +82,15 @@ export function AwayBallparks({ parks }: { parks: AwayPark[] }) {
                 onClick={() => setSelected(index)}
                 onFocus={() => setSelected(index)}
                 onKeyDown={(event) => move(event, index)}
-              ><span aria-hidden="true">{index + 1}</span></button>
+              ><TeamLogos teams={park.teams} /></button>
             ))}
           </div>
         </div>
         <figcaption>
-          <div className="away-map-key"><span><b>S</b> Sloan Park · starting point</span><span>1–9 away ballparks</span></div>
+          <div className="away-map-key"><span><TeamLogo team="Chicago Cubs" /> Sloan Park · starting point</span></div>
           <div className="away-map-selection" aria-live="polite" aria-atomic="true">
-            <span className="away-selection-number" aria-hidden="true">{selected + 1}</span>
-            <p><strong>{current.name}</strong><span>About {current.minutes} min drive · {current.miles} miles</span></p>
+            <TeamLogos teams={current.teams} />
+            <p><strong>{current.teams.join(" & ")}</strong><span>{current.name} · About {current.minutes} min drive · {current.miles} miles</span></p>
           </div>
           <p className="away-map-credit">Illustrated regional locator. <ExternalLink compact href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</ExternalLink></p>
         </figcaption>
@@ -90,14 +99,14 @@ export function AwayBallparks({ parks }: { parks: AwayPark[] }) {
         {parks.map((park, index) => (
           <article key={park.id} id={`ballpark-${park.id}`} className="away-park" data-active={selected === index} aria-labelledby={`${id}-title-${park.id}`} onFocusCapture={() => setSelected(index)}>
             <div className="away-park-heading">
-              <h2 id={`${id}-title-${park.id}`}><span className="away-park-number" aria-hidden="true">{index + 1}</span><ExternalLink compact href={park.officialUrl}>{park.name}</ExternalLink></h2>
+              <div className="away-park-identity">
+                <h2 id={`${id}-title-${park.id}`}>{park.teams.map((team) => <span className="away-team-name" key={team}><TeamLogo team={team} /><span>{team}</span></span>)}</h2>
+                <p className="away-venue"><span className="away-park-name">{park.name}</span><span className="away-location">{park.city} · About {park.miles} miles</span></p>
+              </div>
               <p className="away-drive"><strong>{park.minutes}<span> min</span></strong><span>approx. drive</span></p>
             </div>
-            <p className="away-teams">{park.teams.join(" · ")}</p>
-            <p className="away-location">{park.city} · About {park.miles} miles from Sloan Park</p>
             <p className="away-quick-fact">{park.quickFact}</p>
-            <p className="away-address">{park.address}</p>
-            <div className="away-park-links"><ExternalLink href={directions(park)}>Driving directions</ExternalLink><ExternalLink href={park.officialUrl}>Ballpark info</ExternalLink></div>
+            <div className="away-park-footer"><p className="away-address">{park.address}</p><div className="away-park-links"><ExternalLink href={directions(park)}>Driving directions</ExternalLink></div></div>
             <button type="button" className="away-card-select" aria-label={`Highlight ${park.name} on the map`} aria-pressed={selected === index} aria-controls={`${id}-pin-${park.id}`} onClick={() => setSelected(index)} />
           </article>
         ))}

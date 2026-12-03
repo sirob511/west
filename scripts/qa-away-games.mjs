@@ -24,7 +24,9 @@ try {
     for (const [i, park] of parks.entries()) {
       const entry = page.locator(".away-park").nth(i);
       assert.match(await entry.locator(".away-drive").innerText(), new RegExp(`^${routes.driving[park.id].minutes} min`));
-      for (const team of park.teams) assert((await entry.innerText()).includes(team));
+      for (const team of park.teams) assert((await entry.locator("h2").innerText()).includes(team));
+      assert.equal(await entry.locator("h2 .away-team-logo").count(), park.teams.length);
+      assert.equal(await entry.locator("a").count(), 1, "Only driving directions belong on each card");
       const pin = page.locator(".away-pin").nth(i);
       const position = await pin.evaluate(el => ({ x: parseFloat(el.style.left), y: parseFloat(el.style.top) }));
       assert.deepEqual(position, map.places[park.id]);
@@ -77,7 +79,7 @@ try {
   assert.equal(await staticPage.locator(".away-park:visible").count(), 9);
   assert.equal(await staticPage.locator(".away-static-pin:visible").count(), 9);
   assert.equal(await staticPage.locator(".away-pin:visible,.away-card-select:visible").count(), 0);
-  assert.equal(await staticPage.locator(".away-park-links a:visible").count(), 18);
+  assert.equal(await staticPage.locator(".away-park-links a:visible").count(), 9);
   assert.deepEqual(errors, []);
   console.log("Two-way selection, keyboard, accessibility, navigation and no-JavaScript reading passed.");
 } finally { await browser.close(); }
