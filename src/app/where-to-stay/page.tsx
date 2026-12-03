@@ -1,18 +1,42 @@
 import Link from "next/link";
-import { HotelShortlist } from "@/components/guide/HotelShortlist";
+import "../hotel-map.css";
+import { HotelMapGuide } from "@/components/guide/HotelMapGuide";
+import { MapArtwork } from "@/components/guide/OrientationMap";
 import { BookingLink } from "@/components/ui/BookingLink";
+import { ExternalLink } from "@/components/ui/ExternalLink";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { hotels, hotelLocations, hotelWalkingDirections } from "@/data/hotels";
+import { hotelsStructuredData } from "@/lib/structured-data";
 import { pageMetadata } from "@/lib/meta";
 export const metadata = pageMetadata({ path: "/where-to-stay" });
 export default function StayPage() {
   return (
     <div className="guide-wrap">
-      <header className="answer-hero">
-        <h1>
-          Stay a short walk from Sloan Park.
-        </h1>
+      <JsonLd data={hotelsStructuredData()} />
+      <header className="guide-opening">
+        <h1>Stay a short walk from Sloan Park.</h1>
+        <p>Courtyard and Sheraton are about 5 minutes away. Five more hotels are within about 30 minutes on foot.</p>
       </header>
-      <h2 className="sr-only">Two walkable hotels near Sloan Park</h2>
-      <HotelShortlist />
+      <HotelMapGuide locations={hotelLocations} cards={hotels.map((hotel) => ({
+        id: hotel.id, locationId: hotel.locationId, name: hotel.name,
+        content: <>
+          <h2 id={`hotel-heading-${hotel.id}`}>
+            <span aria-hidden="true">{hotelLocations.find((place) => place.id === hotel.locationId)!.number}</span>
+            <BookingLink id={hotel.bookingId} className="hotel-title-link">{hotel.name}</BookingLink>
+          </h2>
+          <p className="hotel-walk"><strong>~{hotel.walk.minutes} min walk</strong> to Sloan Park · {hotel.walk.miles.toFixed(1)} miles</p>
+          <p>{hotel.summary}</p>
+          <p>{hotel.walkNote}</p>
+          <p className="hotel-address">{hotel.address}</p>
+          <div className="hotel-links">
+            <BookingLink id={hotel.bookingId}>Rooms & dates</BookingLink>
+            <ExternalLink href={hotelWalkingDirections(hotel)} className="text-link">Walking directions</ExternalLink>
+          </div>
+        </>,
+      }))}>
+        <MapArtwork />
+      </HotelMapGuide>
+      <p className="fine-print">Walking estimates use mapped pedestrian routes at 3 mph, rounded up to 5 minutes. Allow extra time for crossings, heat and entering the park. The west-side routes follow Rio Salado Parkway through the Loop 101 interchange.</p>
       <section className="guide-section answer-details">
         <div>
           <h2>Before booking</h2>
@@ -22,8 +46,7 @@ export default function StayPage() {
               that includes breakfast if you want it covered.
             </li>
             <li>
-              <strong>With a dog:</strong> both hotels accept pets. Arrange care
-              during games and ask about the unattended-pet policy.{" "}
+              <strong>With a dog:</strong> check the hotel’s pet policy and arrange care during games.{" "}
               <Link href="/spring-training-with-a-dog">
                 Pet fees & rules →
               </Link>
@@ -35,12 +58,9 @@ export default function StayPage() {
           </ul>
         </div>
         <aside className="decision-note">
-          <h2>Another option</h2>
-          <p>
-            Hyatt Place Phoenix/Mesa is near Mesa Riverview, roughly a 30-minute
-            walk from Sloan Park.
-          </p>
-          <BookingLink id="hyatt">Check Hyatt rooms & dates</BookingLink>
+          <h2>For the shortest walk</h2>
+          <p>Choose Courtyard or Sheraton if you want to be beside the ballpark. Homewood and TownePlace have kitchens if you’re staying longer.</p>
+          <p className="fine-print"><Link href="/sources#courtyard">Hotel sources</Link> · <Link href="/sources#valhalla">Walking estimates</Link></p>
         </aside>
       </section>
     </div>

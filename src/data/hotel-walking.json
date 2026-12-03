@@ -1,0 +1,189 @@
+{
+  "checked": "2026-12-02",
+  "method": "OpenStreetMap pedestrian routes via Valhalla to the south side of Sloan Park near First Base Gate. Distances include straight-line offsets from each hotel location to the mapped walking network. Time is distance at 3 mph, rounded up to the next 5 minutes; it excludes signal waits, stops, security and walking to a seat.",
+  "destination": {
+    "lat": 33.4302,
+    "lng": -111.8815,
+    "name": "Sloan Park south entrance near First Base Gate"
+  },
+  "routingService": "https://valhalla1.openstreetmap.de/",
+  "attribution": "Map data \u00a9 OpenStreetMap contributors, ODbL 1.0.",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "routes": {
+    "courtyard": {
+      "meters": 258.1,
+      "miles": 0.2,
+      "minutes": 5,
+      "origin": {
+        "lat": 33.43108,
+        "lng": -111.87946
+      },
+      "snappedOrigin": {
+        "lat": 33.43089,
+        "lng": -111.879457
+      },
+      "snappedDestination": {
+        "lat": 33.430191,
+        "lng": -111.881498
+      },
+      "nativeRouteMeters": 235.9,
+      "originSnapMeters": 21.1,
+      "destinationSnapMeters": 1.0,
+      "nativeDurationSeconds": 175.977,
+      "originSource": "Existing OpenStreetMap hotel location in places.json.",
+      "originSourceUrl": "https://www.openstreetmap.org/way/830980788",
+      "routeDescription": "Via the hotel walkway, Paseo Lago Vista and Sheffield Avenue.",
+      "routingUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2033.43108%2C%20%22lon%22%3A%20-111.87946%7D%2C%20%7B%22lat%22%3A%2033.4302%2C%20%22lon%22%3A%20-111.8815%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22miles%22%2C%20%22costing_options%22%3A%20%7B%22pedestrian%22%3A%20%7B%22walking_speed%22%3A%204.828032%7D%7D%7D"
+    },
+    "sheraton": {
+      "meters": 399.9,
+      "miles": 0.2,
+      "minutes": 5,
+      "origin": {
+        "lat": 33.43139,
+        "lng": -111.87854
+      },
+      "snappedOrigin": {
+        "lat": 33.431573,
+        "lng": -111.87907
+      },
+      "snappedDestination": {
+        "lat": 33.430191,
+        "lng": -111.881498
+      },
+      "nativeRouteMeters": 345.7,
+      "originSnapMeters": 53.2,
+      "destinationSnapMeters": 1.0,
+      "nativeDurationSeconds": 261.622,
+      "originSource": "Existing OpenStreetMap hotel location in places.json, west wing.",
+      "originSourceUrl": "https://www.openstreetmap.org/way/830980789",
+      "routeDescription": "Via the west hotel drive and Sheffield Avenue.",
+      "routingUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2033.43139%2C%20%22lon%22%3A%20-111.87854%7D%2C%20%7B%22lat%22%3A%2033.4302%2C%20%22lon%22%3A%20-111.8815%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22miles%22%2C%20%22costing_options%22%3A%20%7B%22pedestrian%22%3A%20%7B%22walking_speed%22%3A%204.828032%7D%7D%7D"
+    },
+    "homewood": {
+      "meters": 1965.7,
+      "miles": 1.2,
+      "minutes": 25,
+      "origin": {
+        "lat": 33.4311552,
+        "lng": -111.8985469
+      },
+      "snappedOrigin": {
+        "lat": 33.431129,
+        "lng": -111.898424
+      },
+      "snappedDestination": {
+        "lat": 33.430191,
+        "lng": -111.881498
+      },
+      "nativeRouteMeters": 1952.9,
+      "originSnapMeters": 11.8,
+      "destinationSnapMeters": 1.0,
+      "nativeDurationSeconds": 1479.491,
+      "originSource": "OpenStreetMap way 870952683, address geocode matching Homewood Suites, 66 South Rockford Drive.",
+      "originSourceUrl": "https://www.openstreetmap.org/way/870952683",
+      "routeDescription": "Via Rio Salado Parkway and the Loop 101 interchange.",
+      "routingUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2033.4311552%2C%20%22lon%22%3A%20-111.8985469%7D%2C%20%7B%22lat%22%3A%2033.4302%2C%20%22lon%22%3A%20-111.8815%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22miles%22%2C%20%22costing_options%22%3A%20%7B%22pedestrian%22%3A%20%7B%22walking_speed%22%3A%204.828032%7D%7D%7D"
+    },
+    "hilton-garden": {
+      "meters": 1755.5,
+      "miles": 1.1,
+      "minutes": 25,
+      "origin": {
+        "lat": 33.4301239,
+        "lng": -111.8984255
+      },
+      "snappedOrigin": {
+        "lat": 33.430102,
+        "lng": -111.898211
+      },
+      "snappedDestination": {
+        "lat": 33.430191,
+        "lng": -111.881498
+      },
+      "nativeRouteMeters": 1734.4,
+      "originSnapMeters": 20.1,
+      "destinationSnapMeters": 1.0,
+      "nativeDurationSeconds": 1313.708,
+      "originSource": "OpenStreetMap way 870952692, address geocode matching Hilton Garden Inn, 86 South Rockford Drive.",
+      "originSourceUrl": "https://www.openstreetmap.org/way/870952692",
+      "routeDescription": "Via Rio Salado Parkway and the Loop 101 interchange.",
+      "routingUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2033.4301239%2C%20%22lon%22%3A%20-111.8984255%7D%2C%20%7B%22lat%22%3A%2033.4302%2C%20%22lon%22%3A%20-111.8815%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22miles%22%2C%20%22costing_options%22%3A%20%7B%22pedestrian%22%3A%20%7B%22walking_speed%22%3A%204.828032%7D%7D%7D"
+    },
+    "fairfield": {
+      "meters": 2222.8,
+      "miles": 1.4,
+      "minutes": 30,
+      "origin": {
+        "lat": 33.42872330006431,
+        "lng": -111.9036584351078
+      },
+      "snappedOrigin": {
+        "lat": 33.428754,
+        "lng": -111.903637
+      },
+      "snappedDestination": {
+        "lat": 33.430191,
+        "lng": -111.881498
+      },
+      "nativeRouteMeters": 2217.8,
+      "originSnapMeters": 4.0,
+      "destinationSnapMeters": 1.0,
+      "nativeDurationSeconds": 1660.22,
+      "originSource": "Official Marriott hotel page directions link.",
+      "originSourceUrl": "https://www.marriott.com/en-us/hotels/phxfe-fairfield-inn-and-suites-tempe/overview/",
+      "routeDescription": "Via Rio Salado Parkway and the Loop 101 interchange.",
+      "routingUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2033.42872330006431%2C%20%22lon%22%3A%20-111.9036584351078%7D%2C%20%7B%22lat%22%3A%2033.4302%2C%20%22lon%22%3A%20-111.8815%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22miles%22%2C%20%22costing_options%22%3A%20%7B%22pedestrian%22%3A%20%7B%22walking_speed%22%3A%204.828032%7D%7D%7D"
+    },
+    "towneplace": {
+      "meters": 2227.9,
+      "miles": 1.4,
+      "minutes": 30,
+      "origin": {
+        "lat": 33.428823280005446,
+        "lng": -111.90362497895664
+      },
+      "snappedOrigin": {
+        "lat": 33.428823,
+        "lng": -111.903639
+      },
+      "snappedDestination": {
+        "lat": 33.430191,
+        "lng": -111.881498
+      },
+      "nativeRouteMeters": 2225.6,
+      "originSnapMeters": 1.3,
+      "destinationSnapMeters": 1.0,
+      "nativeDurationSeconds": 1666.525,
+      "originSource": "Official Marriott hotel page directions link.",
+      "originSourceUrl": "https://www.marriott.com/en-us/hotels/phxpe-towneplace-suites-tempe/overview/",
+      "routeDescription": "Via Rio Salado Parkway and the Loop 101 interchange.",
+      "routingUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2033.428823280005446%2C%20%22lon%22%3A%20-111.90362497895664%7D%2C%20%7B%22lat%22%3A%2033.4302%2C%20%22lon%22%3A%20-111.8815%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22miles%22%2C%20%22costing_options%22%3A%20%7B%22pedestrian%22%3A%20%7B%22walking_speed%22%3A%204.828032%7D%7D%7D"
+    },
+    "hyatt-place": {
+      "meters": 2368.4,
+      "miles": 1.5,
+      "minutes": 30,
+      "origin": {
+        "lat": 33.43596,
+        "lng": -111.86154
+      },
+      "snappedOrigin": {
+        "lat": 33.435968,
+        "lng": -111.86124
+      },
+      "snappedDestination": {
+        "lat": 33.430191,
+        "lng": -111.881498
+      },
+      "nativeRouteMeters": 2339.5,
+      "originSnapMeters": 27.9,
+      "destinationSnapMeters": 1.0,
+      "nativeDurationSeconds": 1756.794,
+      "originSource": "Existing OpenStreetMap hotel location in places.json.",
+      "originSourceUrl": "https://www.openstreetmap.org/way/830871532",
+      "routeDescription": "Via Mesa Riverview, Riverview Park and Paseo Lago Vista.",
+      "routingUrl": "https://valhalla1.openstreetmap.de/route?json=%7B%22locations%22%3A%20%5B%7B%22lat%22%3A%2033.43596%2C%20%22lon%22%3A%20-111.86154%7D%2C%20%7B%22lat%22%3A%2033.4302%2C%20%22lon%22%3A%20-111.8815%7D%5D%2C%20%22costing%22%3A%20%22pedestrian%22%2C%20%22units%22%3A%20%22miles%22%2C%20%22costing_options%22%3A%20%7B%22pedestrian%22%3A%20%7B%22walking_speed%22%3A%204.828032%7D%7D%7D"
+    }
+  }
+}

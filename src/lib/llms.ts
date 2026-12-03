@@ -1,6 +1,7 @@
 import { springStatus } from "@/data/spring-status";
 import { awayBallparkDetails } from "@/data/away-ballparks";
 import { guidePages } from "@/data/guide-pages";
+import { hotels, hotelRoutesChecked, hotelWalkDestination, hotelWalkingMethod } from "@/data/hotels";
 import { visitorQuestions } from "@/data/visitor-questions";
 import { site } from "@/data/site";
 import { games, homeGames, keyDates, longDate } from "@/data/schedule";
@@ -60,8 +61,33 @@ export function llmsFull() {
     "|---|---|---|---|---|",
   );
   for (const g of games) L.push(`| ${g.date} | ${g.opponent} | ${g.home ? "Home" : "Away"} | ${g.venue}, ${g.city} | ${g.localTime ?? "TBA"} |`);
-  L.push("", "## Places (walking time from Sloan Park)", "", walkingMethod, "");
-  for (const p of mapPlaces) L.push(`- ${p.name} (${p.address})${p.walk ? `: about ${p.walk.minutes} min / ${p.walk.miles} mi on foot` : ""}. ${p.summary}`);
+  L.push(
+    "",
+    "## Hotels within walking distance of Sloan Park",
+    "",
+    `Full illustrated guide: ${abs("/where-to-stay")}`,
+    "",
+    "Courtyard Mesa and Sheraton Mesa at Wrigleyville West are the closest choices, about five minutes on foot. The guide also includes five hotels about 25–30 minutes away, with map-edge arrows showing the hotels outside the neighborhood illustration.",
+    `All hotel walks end at ${hotelWalkDestination.name}.`,
+    hotelWalkingMethod,
+    `Pedestrian routes checked ${hotelRoutesChecked}. These are approximate walking times, not guarantees for every walking pace or street-crossing delay.`,
+    "",
+  );
+  for (const hotel of hotels) {
+    L.push(
+      `### ${hotel.name}`,
+      "",
+      `- Address: ${hotel.address}.`,
+      `- Walk to Sloan Park: about ${hotel.walk.minutes} minutes / ${hotel.walk.miles} miles.`,
+      `- Hotel facts: ${hotel.summary}`,
+      `- Route: ${hotel.walkNote}`,
+      `- Hotel website: ${hotel.href}`,
+      `- Guide entry: ${abs(`/where-to-stay#hotel-${hotel.id}`)}`,
+      "",
+    );
+  }
+  L.push("## Other places (walking time from Sloan Park)", "", walkingMethod, "");
+  for (const p of mapPlaces.filter((place) => place.category !== "hotel")) L.push(`- ${p.name} (${p.address})${p.walk ? `: about ${p.walk.minutes} min / ${p.walk.miles} mi on foot` : ""}. ${p.summary}`);
   L.push("", "## Airports (estimated driving distance from Sloan Park)", "", drivingMethod, "");
   for (const id of ["phx", "aza"]) {
     const route = driving[id];

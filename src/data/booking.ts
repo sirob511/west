@@ -7,7 +7,7 @@ export type BookingLink = {
   affiliate: boolean;
 };
 export const bookingLinks: Record<
-  "courtyard" | "sheraton" | "hyatt" | "tickets",
+  "courtyard" | "sheraton" | "hyatt" | "homewood" | "hilton-garden" | "fairfield" | "towneplace" | "tickets",
   BookingLink
 > = {
   courtyard: {
@@ -23,6 +23,26 @@ export const bookingLinks: Record<
   hyatt: {
     href: "https://www.hyatt.com/hyatt-place/en-US/phxzm-hyatt-place-phoenix-mesa",
     provider: "Hyatt",
+    affiliate: false,
+  },
+  homewood: {
+    href: "https://www.hilton.com/en/hotels/phxtuhw-homewood-suites-phoenix-tempe-asu-area/",
+    provider: "Hilton",
+    affiliate: false,
+  },
+  "hilton-garden": {
+    href: "https://www.hilton.com/en/hotels/phxaagi-hilton-garden-inn-phoenix-tempe-asu-area/",
+    provider: "Hilton",
+    affiliate: false,
+  },
+  fairfield: {
+    href: "https://www.marriott.com/en-us/hotels/phxfe-fairfield-inn-and-suites-tempe/overview/",
+    provider: "Marriott",
+    affiliate: false,
+  },
+  towneplace: {
+    href: "https://www.marriott.com/en-us/hotels/phxpe-towneplace-suites-tempe/overview/",
+    provider: "Marriott",
     affiliate: false,
   },
   tickets: {

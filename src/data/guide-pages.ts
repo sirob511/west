@@ -57,11 +57,17 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/where-to-stay",
-    title: "Cubs Spring Training Hotels Near Sloan Park",
-    description: "Walk to Cubs spring training from Courtyard or Sheraton at Wrigleyville West. Compare pools, meals, pet policies and nearby park access.",
+    title: "7 Walkable Hotels Near Sloan Park | Cubs Spring Training",
+    description: "Compare seven hotels about 5–30 minutes’ walk from Sloan Park, with an illustrated map, walking times, directions and advice for Cubs spring training.",
     lastModified: "2026-12-02",
     changeFrequency: "monthly",
     priority: 0.8,
+    image: {
+      url: "/illustrations/sloan-neighborhood-landmarks.webp",
+      width: 2064,
+      height: 762,
+      alt: "Watercolor map of Sloan Park, the neighboring Wrigleyville West hotels and Riverview Park.",
+    },
   },
   {
     path: "/food-and-drink",

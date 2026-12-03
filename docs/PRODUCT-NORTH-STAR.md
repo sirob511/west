@@ -60,7 +60,7 @@ This question deserves its own indexable URL, a descriptive title, a clear answe
 - **Practice:** where to go first, what to check that morning, how it fits around a game.
 - **Autographs:** where fans gather, when to allow time, what to bring, realistic expectations. Never promise a player or signature.
 - **Seats:** a clear starting recommendation for shade, proximity or the lawn, with the actual limitations beside it.
-- **Hotels:** a short list tied to the visitor's priorities, not a directory of twenty properties.
+- **Hotels:** a short list tied to the visitor's priorities, not a directory of twenty properties. The hotel guide pairs the shared watercolor map with hotels within about a 30-minute walk of Sloan Park, prominent walking estimates and official booking links. Show nearby properties outside the illustration with directional edge arrows; do not place them at false locations on the artwork. Fairfield and TownePlace share one physical location and marker, with separate hotel listings. Keep pedestrian-route estimates distinct from driving times and straight-line distances.
 - **Food:** where to eat for a specific moment—before practice, after the game, or an evening out.
 - **Gear:** where to start and what to think through before buying, not unsupported claims of exclusive inventory.
 

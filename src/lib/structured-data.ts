@@ -1,4 +1,5 @@
 import { awayBallparkDetails } from "@/data/away-ballparks";
+import { hotels, hotelWalkDestination, hotelWalkingMethod } from "@/data/hotels";
 import { site } from "@/data/site";
 import { cactusParks, driving } from "@/lib/places";
 
@@ -76,6 +77,48 @@ export function awayBallparksStructuredData(): Record<string, unknown> {
           },
         };
       }),
+    },
+  };
+}
+
+/** Keep the hotel list and walking estimates aligned with the visible guide. */
+export function hotelsStructuredData(): Record<string, unknown> {
+  const pageUrl = `${site.url}/where-to-stay`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: "Hotels within walking distance of Sloan Park",
+    description: `Seven hotels about 5–30 minutes on foot from Sloan Park, with an illustrated map, walking directions and practical hotel facts. ${hotelWalkingMethod}`,
+    inLanguage: "en-US",
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": publisherId },
+    image: `${site.url}/illustrations/sloan-neighborhood-landmarks.webp`,
+    mainEntity: {
+      "@type": "ItemList",
+      "@id": `${pageUrl}#hotels`,
+      name: "Hotels by approximate walking time to Sloan Park",
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      numberOfItems: hotels.length,
+      itemListElement: hotels.map((hotel, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${pageUrl}#hotel-${hotel.id}`,
+        item: {
+          "@type": "Hotel",
+          name: hotel.name,
+          url: hotel.href,
+          address: hotel.address,
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: hotel.walk.origin.lat,
+            longitude: hotel.walk.origin.lng,
+          },
+          description: `${hotel.summary} About ${hotel.walk.minutes} minutes / ${hotel.walk.miles} miles on foot to ${hotelWalkDestination.name}. Walking times are estimates at 3 mph, rounded up to five minutes, excluding signal waits, stops, security and walking to a seat.`,
+        },
+      })),
     },
   };
 }
