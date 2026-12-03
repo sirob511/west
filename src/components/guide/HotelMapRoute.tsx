@@ -8,7 +8,7 @@ import { hotelMapRoutes } from "@/data/hotel-map-paths";
  * a stretched SVG with non-scaling strokes can repeat the reveal dash along
  * the route, exposing disconnected sections instead of one advancing end.
  */
-export function HotelMapRoute({ locationId, replay }: { locationId: string; replay: number }) {
+export function HotelMapRoute({ locationId, replay }: { locationId: string | null; replay: number }) {
   const maskId = `hotel-route-${useId()}`;
   const svgRef = useRef<SVGSVGElement>(null);
   const maskRef = useRef<SVGMaskElement>(null);
@@ -22,8 +22,14 @@ export function HotelMapRoute({ locationId, replay }: { locationId: string; repl
     const reveal = revealRef.current;
     const paper = paperRef.current;
     const dashes = dashesRef.current;
-    const points = hotelMapRoutes[locationId];
-    if (!svg || !mask || !reveal || !paper || !dashes || !points) return;
+    const points = locationId ? hotelMapRoutes[locationId] : undefined;
+    if (!svg || !mask || !reveal || !paper || !dashes) return;
+    if (!points) {
+      svg.style.visibility = "hidden";
+      for (const path of [reveal, paper, dashes]) path.removeAttribute("d");
+      return;
+    }
+    const routePoints = points;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animation: Animation | undefined;
@@ -40,7 +46,7 @@ export function HotelMapRoute({ locationId, replay }: { locationId: string; repl
         return;
       }
 
-      const path = points.map(([x, y], index) => `${index ? "L" : "M"} ${x * width / 100} ${y * height / 100}`).join(" ");
+      const path = routePoints.map(([x, y], index) => `${index ? "L" : "M"} ${x * width / 100} ${y * height / 100}`).join(" ");
       for (const element of [reveal!, paper!, dashes!]) element.setAttribute("d", path);
       mask!.setAttribute("width", String(width + 16));
       mask!.setAttribute("height", String(height + 16));

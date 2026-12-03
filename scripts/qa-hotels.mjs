@@ -24,7 +24,33 @@ async function freshPage(previous, viewport, reducedMotion = "reduce") {
   const page = await browser.newPage({ viewport, reducedMotion });
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${base}/where-to-stay`, { waitUntil: "networkidle" });
+  assert.equal(await page.locator('.hotel-map-control[aria-pressed="true"], .hotel-card-select[aria-pressed="true"]').count(), 0, "Loading the page does not select a hotel");
+  assert.equal(await page.locator('.hotel-map-card[data-active="true"], .hotel-map-note-panel[data-active="true"]').count(), 0, "Loading the page does not highlight a card or show hotel details");
+  assert.equal(await page.locator(".hotel-map-route:visible, .hotel-route-dashes[d]").count(), 0, "No route is drawn before a hotel is selected");
+  assert.equal((await page.locator(".hotel-map-status").textContent()).trim(), "", "No hotel is announced before selection");
+  assert.equal(await page.locator('.hotel-map-control[tabindex="0"]').count(), 1, "Empty selection retains a keyboard entry point");
+  assert.equal(await page.locator("#hotel-marker-courtyard").getAttribute("tabindex"), "0");
+  assert.equal(await page.locator(".hotel-map-note-empty:visible").count(), viewport.width > 1100 ? 1 : 0);
   return page;
+}
+
+async function mapBounds(page) {
+  return page.locator(".hotel-map-control, .hotel-map-picture, .hotel-map-note").evaluateAll((elements) => elements.map((el) => {
+    const { x, y, width, height } = el.getBoundingClientRect();
+    return { id: el.id || el.className, x: x + scrollX, y: y + scrollY, width, height };
+  }));
+}
+
+async function assertMapStable(page, before, label) {
+  const after = await mapBounds(page);
+  assert.equal(after.length, before.length);
+  for (let index = 0; index < before.length; index++) {
+    assert.equal(after[index].id, before[index].id);
+    for (const dimension of ["x", "y", "width", "height"]) {
+      assert(Math.abs(after[index][dimension] - before[index][dimension]) <= 1,
+        `${label}: ${before[index].id} ${dimension} stays stable (${before[index][dimension]} → ${after[index][dimension]})`);
+    }
+  }
 }
 
 async function checkListings(page) {
@@ -53,10 +79,21 @@ async function checkDesktop(page, width, height) {
     return boxes.every((box, i) => box.width >= 44 && box.height >= 44 && boxes.slice(i + 1).every((other) =>
       box.right <= other.left || other.right <= box.left || box.bottom <= other.top || other.bottom <= box.top));
   }), `Separate 44px map controls at ${width}`);
+  // Exercise real keyboard entry from the empty state before any pointer
+  // selection. A visible map must remain reachable with no selected hotel.
+  const emptyBounds = await mapBounds(page);
+  for (let count = 0; count < 20; count++) {
+    await page.keyboard.press("Tab");
+    if (await page.locator("#hotel-marker-courtyard").evaluate((el) => el === document.activeElement)) break;
+  }
+  assert(await page.locator("#hotel-marker-courtyard").evaluate((el) => el === document.activeElement), "Tab reaches the unselected map");
+  assert.equal(await page.locator("#hotel-marker-courtyard").getAttribute("aria-pressed"), "true", "Keyboard focus selects the first hotel");
+  await assertMapStable(page, emptyBounds, `${engine} ${width}×${height} first selection`);
   for (const control of await controls.all()) {
     await control.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
     const box = await control.boundingBox();
     const scroll = await page.evaluate(() => scrollY);
+    const before = await mapBounds(page);
     // Use the already-visible target directly. Locator.click may independently
     // round/reposition Firefox's scroll offset while preparing its click.
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
@@ -66,12 +103,15 @@ async function checkDesktop(page, width, height) {
     assert.deepEqual(await cards.filter({ has: page.locator('.hotel-card-select[aria-pressed="true"]') }).evaluateAll((els) => els.map((el) => el.id).sort()), expected);
     const note = page.locator('.hotel-map-note-panel[data-active="true"]');
     assert.equal(await note.count(), 1);
+    assert.equal(await page.locator(".hotel-map-note-empty:visible").count(), 0, "Selecting a hotel replaces the empty note");
     assert(controlled.includes(await note.getAttribute("id")));
     assert(await note.evaluate((el) => { const box = el.getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight; }), `Immediate hotel feedback visible at ${width}×${height}`);
     assert.equal(await page.locator('.hotel-map-note-panel[aria-hidden="true"]:not([inert])').count(), 0);
     assert.equal(await page.locator(".hotel-route-reveal").evaluate((el) => el.getAnimations().length), 0, "Reduced motion has no route animation");
+    assert.equal(await page.locator(".hotel-note-feedback").evaluateAll((els) => els.flatMap((el) => el.getAnimations()).length), 0, "Reduced motion has no feedback animation");
     const afterScroll = await page.evaluate(() => scrollY);
     assert(Math.abs(afterScroll - scroll) <= 1, `${engine} ${width}×${height} ${await control.getAttribute("id")}: map selection stays in place (${scroll} → ${afterScroll})`);
+    await assertMapStable(page, before, `${engine} ${width}×${height} selection`);
   }
   for (const card of await cards.all()) {
     const select = card.locator(".hotel-card-select");
@@ -111,9 +151,30 @@ async function checkMobile(page) {
   assert.equal(await page.locator(".hotel-map-control:visible, .hotel-card-select:visible, .hotel-map-note:visible, .hotel-map-edges:visible, .hotel-map-route:visible").count(), 0, "Small screens show a static map, without desktop controls or arrows");
   assert.equal(await page.locator(".hotel-map-static-pin:visible").count(), 2, "Two nearby hotels retain static numbered markers");
   assert.equal(await page.locator('main section[id^="hotel-"]:visible').count(), 7);
-  const before = await page.locator('.hotel-map-control[aria-pressed="true"]').getAttribute("id");
+  const before = await page.locator('.hotel-map-control[aria-pressed="true"]').evaluateAll((els) => els.map((el) => el.id));
   await page.locator("#hotel-hyatt-place h2 a").focus();
-  assert.equal(await page.locator('.hotel-map-control[aria-pressed="true"]').getAttribute("id"), before, "Mobile links do not update a hidden desktop selection");
+  assert.deepEqual(await page.locator('.hotel-map-control[aria-pressed="true"]').evaluateAll((els) => els.map((el) => el.id)), before, "Mobile links do not update a hidden desktop selection");
+}
+
+async function checkTextReflow(page) {
+  // Text-only enlargement is stricter than an ordinary 200% browser zoom,
+  // which narrows the CSS viewport and switches this page to its static map.
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  for (const location of locations) {
+    const before = await mapBounds(page);
+    await page.locator(`#hotel-marker-${location}`).evaluate((el) => el.click());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Enlarged text does not cause horizontal scrolling");
+    await assertMapStable(page, before, `${engine} enlarged text ${location}`);
+    const note = page.locator('.hotel-map-note-panel[data-active="true"]');
+    assert(await note.evaluate((el) => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1), "Selected note expands for enlarged text instead of clipping it");
+    const noteBox = await note.boundingBox();
+    const mapBox = await page.locator(".hotel-map-picture").boundingBox();
+    assert(noteBox.x >= mapBox.x + mapBox.width || noteBox.x + noteBox.width <= mapBox.x || noteBox.y >= mapBox.y + mapBox.height || noteBox.y + noteBox.height <= mapBox.y, "Enlarged note never covers the map");
+    for (const link of await note.getByRole("link").all()) {
+      await link.focus();
+      assert(await link.evaluate((el) => el === document.activeElement), "Enlarged hotel actions remain keyboard reachable");
+    }
+  }
 }
 
 // Inspect real browser pixels, not merely animation CSS. The previous bug had
@@ -249,6 +310,13 @@ try {
   const factSheet = await (await fetch(`${base}/llms-full.txt`)).text();
   assert(collection.mainEntity.itemListElement.every((entry) => factSheet.includes(entry.item.name)));
 
+  page = await freshPage(page, { width: 1440, height: 900 });
+  await checkTextReflow(page);
+  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  const desktopA11y = await page.evaluate(async () => (await window.axe.run(document.querySelector("main"))).violations.map(({ id, nodes }) => ({ id, count: nodes.length })));
+  assert.deepEqual(desktopA11y, [], "Desktop selected hotel accessibility with enlarged text");
+  console.log(`${engine}: Enlarged text remains readable and map controls stay stable`);
+
   for (const width of [1440, 1101]) {
     page = await freshPage(page, { width, height: 1000 }, "no-preference");
     await page.addStyleTag({ content: ".hotel-map-picture > :not(.hotel-map-route) { visibility: hidden !important; } .hotel-map-picture { background: white !important; }" });
@@ -258,8 +326,11 @@ try {
 
   page = await freshPage(page, { width: 1440, height: 900 }, "no-preference");
   await page.locator("#hotel-marker-hyatt-place").click();
+  assert(await page.locator(".hotel-note-feedback").evaluate((el) => el.getAnimations().some((animation) => animation.playState === "running")), "Selecting a hotel briefly calls attention to its details");
   await page.waitForFunction(() => document.querySelector(".hotel-route-reveal").getAnimations().every((animation) => animation.playState === "finished"));
   assert.equal(parseFloat(await page.locator(".hotel-route-reveal").evaluate((el) => getComputedStyle(el).strokeDashoffset)), 0, "Completed route stays drawn");
+  await page.waitForFunction(() => document.querySelector(".hotel-note-feedback").getAnimations().every((animation) => animation.playState === "finished"));
+  assert.equal(await page.locator(".hotel-note-feedback").evaluate((el) => getComputedStyle(el).opacity), "0", "The note settles without continuing to flash");
   await page.locator("#hotel-marker-hyatt-place").click();
   assert(await page.locator(".hotel-route-reveal").evaluate((el) => el.getAnimations().some((animation) => animation.playState === "running")), "Clicking the same hotel replays the quick draw");
   await page.locator(".hotel-route-reveal").evaluate((el) => { window.__previousHotelAnimation = el.getAnimations()[0]; });
@@ -288,6 +359,7 @@ try {
     await staticPage.setViewportSize({ width, height: 900 });
     await staticPage.goto(`${base}/where-to-stay`);
     assert.equal(await staticPage.locator('main section[id^="hotel-"]:visible').count(), 7);
+    assert.equal(await staticPage.locator('.hotel-map-card[data-active="true"]').count(), 0, "Server-rendered cards do not preselect a hotel");
     assert.equal(await staticPage.locator(".hotel-map-control:visible, .hotel-card-select:visible, .hotel-map-note:visible").count(), 0);
     assert.equal(await staticPage.locator('figure a[href^="#hotel-"]:visible').count(), width > 1100 ? 6 : 0);
     if (width > 1100) {

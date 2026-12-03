@@ -14,9 +14,10 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
   notes: { locationId: string; content: ReactNode }[];
   children: ReactNode;
 }) {
-  const [selected, setSelected] = useState(locations[0].id);
+  const [selected, setSelected] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(0);
   const controls = useRef<(HTMLButtonElement | null)[]>([]);
+  const selectedPlace = locations.find((place) => place.id === selected);
 
   function select(locationId: string, replay = false) {
     // Narrow layouts are a static map and ordinary hotel listings. Keep focus
@@ -60,7 +61,7 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
         style={position}
         aria-label={place.edge ? undefined : `${place.number}. ${place.label}, about ${place.minutes} minutes walking to Sloan Park`}
         aria-pressed={selected === place.id}
-        tabIndex={selected === place.id ? 0 : -1}
+        tabIndex={(selected === place.id || (selected === null && index === 0)) ? 0 : -1}
         aria-controls={[`hotel-note-${place.id}`, ...matching.map((card) => `hotel-${card.id}`)].join(" ")}
         ref={(element) => { controls.current[index] = element; }}
         onClick={() => select(place.id, true)}
@@ -108,17 +109,25 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
             {locations.filter((place) => place.edge === "east").map(control)}
           </div>
         </div>
-        <div className="hotel-map-note">
+        <div className="hotel-map-note" data-selected={selected !== null}>
+          <div className="hotel-map-note-empty" data-active={selected === null}
+            aria-hidden={selected !== null} inert={selected !== null}>
+            <h2>Choose a hotel</h2>
+            <p>See its walking time, hotel details and booking links here.</p>
+          </div>
           {notes.map((note) => <div key={note.locationId}
             id={`hotel-note-${note.locationId}`} className="hotel-map-note-panel"
             data-active={selected === note.locationId}
             aria-hidden={selected !== note.locationId} inert={selected !== note.locationId}
-          >{note.content}</div>)}
+          >
+            {selected === note.locationId && <span key={drawing} className="hotel-note-feedback" aria-hidden="true" />}
+            {note.content}
+          </div>)}
         </div>
       </div>
     </figure>
     <p className="sr-only hotel-map-status" role="status" aria-live="polite" aria-atomic="true">
-      {locations.find((place) => place.id === selected)?.label}. About {locations.find((place) => place.id === selected)?.minutes} minutes walking to Sloan Park.
+      {selectedPlace ? `${selectedPlace.label}. About ${selectedPlace.minutes} minutes walking to Sloan Park.` : ""}
     </p>
     <div className="hotel-map-cards">
       {cards.map((card) => <section
