@@ -118,7 +118,7 @@ export const guidePages: GuidePage[] = [
   {
     path: "/spring-training/2027/updates",
     title: "Is Cubs Spring Training Happening in 2027? Lockout Updates",
-    description: `${springStatus.summary} Latest verified status and Cubs dates. Updated ${springStatus.checkedLabel}.`,
+    description: "Cubs spring training is still scheduled for 2027, but the MLB lockout could change dates. See the planned Sloan Park opener and what to check before booking.",
     lastModified: springStatus.checked,
     changeFrequency: "weekly",
     priority: 0.9,
@@ -158,7 +158,7 @@ export const guidePages: GuidePage[] = [
   {
     path: "/about",
     title: "How We Research Our Cubs Spring Training Guide",
-    description: "WrigleyvilleWest.org is an independent, illustrated visitor guide to Wrigleyville West in Mesa, Arizona. Read how we research and verify facts, how we make the illustrations, and how corrections work.",
+    description: "How Wrigleyville West verifies Cubs spring training information in Mesa, Arizona: official sources, estimated walking times, image credits and corrections.",
     lastModified: "2026-12-02",
     changeFrequency: "yearly",
     priority: 0.4,

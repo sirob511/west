@@ -61,7 +61,7 @@ export default function SpringUpdatesPage() {
       <section className="faq-list" aria-labelledby="status-questions"><h2 id="status-questions">Questions</h2>{questions.map(f => <article key={f.q}><h3>{f.q}</h3><p>{f.a}</p></article>)}</section>
       <nav className="related-reading" aria-label="Useful guides"><Link href="/where-to-stay">Hotels near Sloan Park</Link><Link href="/do-you-need-a-car">Do I need a rental car?</Link><Link href="/watch-practice">Watching Cubs practice</Link></nav>
       <JsonLd data={[
-        { "@context": "https://schema.org", "@type": "Article", headline: getGuidePage(springStatus.path).title, description: springStatus.summary, datePublished: springStatus.published, dateModified: springStatus.checked, author: { "@type": "Organization", name: site.name, url: site.url + "/about" }, publisher: { "@id": site.url + "/#publisher" }, mainEntityOfPage: site.url + springStatus.path, image: site.url + "/og/wrigleyville-west.png", citation: Object.values(springStatus.sources) },
+        { "@context": "https://schema.org", "@type": "Article", headline: getGuidePage(springStatus.path).title, description: getGuidePage(springStatus.path).description, datePublished: springStatus.published, dateModified: springStatus.checked, author: { "@type": "Organization", name: site.name, url: site.url + "/about" }, publisher: { "@id": site.url + "/#publisher" }, mainEntityOfPage: site.url + springStatus.path, image: site.url + "/og/wrigleyville-west.png", citation: Object.values(springStatus.sources) },
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
       ]} />
     </article>
