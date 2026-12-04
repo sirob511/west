@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 
 export const metadata = pageMetadata({ path: "/spring-training/2027/updates" });
 const questions = [
-  { q: "Has 2027 spring training been canceled?", a: "Not in the announcements reviewed on December 2, 2026. MLB says it is planning for an on-time start. That is the league’s current position, not a guarantee that negotiations will finish in time." },
+  { q: "Has 2027 spring training been canceled?", a: `Not in the announcements reviewed on ${springStatus.checkedLabel}. MLB says it is planning for an on-time start. That is the league’s current position, not a guarantee that negotiations will finish in time.` },
   { q: "Is this a baseball strike or a lockout?", a: "The current stoppage is an owners’ lockout, which began December 2, 2026. A strike is initiated by players. Either type of prolonged work stoppage can affect the baseball schedule." },
   { q: "When are the Cubs scheduled to start spring training?", a: "Their first scheduled game is February 19, 2027, at the Athletics in Mesa. Their Sloan Park home opener is February 20 against the Cincinnati Reds. Both dates remain subject to change." },
   { q: "Can I still book a spring training trip?", a: "You can plan a trip around the published schedule, but consider changeable flights and refundable rooms. Check each provider’s cancellation deadline. A game change does not automatically change a separate hotel or flight booking." },
@@ -28,6 +28,12 @@ export default function SpringUpdatesPage() {
       <div className="update-columns">
         <section className="news-updates" aria-labelledby="latest-news">
           <h2 id="latest-news">Updates</h2>
+          <article>
+            <time dateTime="2026-12-03">December 3, 2026</time>
+            <h3>The Cubs Convention was canceled.</h3>
+            <p>The Cubs canceled their January fan convention in Chicago because of the MLB lockout. That does not cancel spring training. The Cubs’ Sloan Park opener against the Reds is still listed for February 20.</p>
+            <p className="update-source"><ExternalLink href={springStatus.sources.convention}>Cubs announcement</ExternalLink> · <Link href="/spring-training/2027">Cubs game dates</Link></p>
+          </article>
           <article>
             <time dateTime="2026-12-02">December 2, 2026</time>
             <h3>The owners’ lockout has begun.</h3>
