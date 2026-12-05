@@ -61,7 +61,7 @@ export default function SpringUpdatesPage() {
           </dl>
           <p>2027 dates are subject to change.</p>
           <Link href="/spring-training/2027" className="text-link">Full Cubs schedule</Link>
-          <div className="updates-advice"><h3>Before you book</h3><p>Check cancellation terms for rooms, flights, and tickets separately. Prefer options you can change while the start date is uncertain.</p></div>
+          <div className="updates-advice"><h3>Before you book</h3><p>Choose rooms and flights you can change while the start date is uncertain. Before buying Sloan Park tickets, check what your seller offers if a game is canceled versus rescheduled.</p></div>
         </aside>
       </div>
       <section className="faq-list" aria-labelledby="status-questions"><h2 id="status-questions">Questions</h2>{questions.map(f => <article key={f.q}><h3>{f.q}</h3><p>{f.a}</p></article>)}</section>
