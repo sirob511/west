@@ -16,6 +16,7 @@ export default function AboutPage() {
           <h2 className="display text-2xl font-semibold">Independence</h2>
           <p className="mt-3">{site.disclosure}</p>
           <p>The club’s website is the authority for tickets, schedules and ballpark policies.</p>
+          <p id="project-credit">Built and maintained by <a className="link" href="https://oddlogicstudio.com/">Odd Logic Studio</a>, part of <a className="link" href="https://oddlogic.ai/">Odd Logic</a>.</p>
         </section>
         <section id="standards" className="mt-8">
           <h2 className="display text-2xl font-semibold">Sources &amp; corrections</h2>
