@@ -27,9 +27,15 @@ export const guidePages: GuidePage[] = [
     path: "/sloan-park",
     title: "Sloan Park: Where to Sit, Find Shade & Park",
     description: "Find your seats, entrance and useful facilities on an illustrated Sloan Park map. Practical advice on shade, parking and what to bring to Cubs spring training.",
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-07",
     changeFrequency: "monthly",
     priority: 0.9,
+    image: {
+      url: "/illustrations/sloan-park-orientation-watercolor.webp",
+      width: 1489,
+      height: 1056,
+      alt: "Watercolor map of Sloan Park in Mesa, showing the ballpark and nearby practice fields.",
+    },
   },
   {
     path: "/watch-practice",

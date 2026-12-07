@@ -53,7 +53,7 @@ export default function SloanParkPage() {
               </dl>
               <SloanParkPlan view="layout" />
               <div className="park-support">
-                <p><strong>2330 W. Rio Salado Parkway, Mesa.</strong> Parking lots open four hours before the game. Pay by card or mobile wallet. Accessible parking is in the Blue and Yellow Lots, with golf-cart shuttles to the gates.</p>
+                <p><strong>2330 W. Rio Salado Parkway, Mesa.</strong> Parking lots open four hours before the game. Pay by card or mobile wallet. Accessible parking is in the Blue and Yellow Lots. For accessible golf-cart pickup, use the Orange, Yellow or Purple Lot.</p>
                 <nav className="park-links" aria-label="Arrival information">
                   <ExternalLink href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona">Directions</ExternalLink>
                   <ExternalLink href="https://www.mlb.com/cubs/sloan-park/transportation">Parking & shuttle map</ExternalLink>
