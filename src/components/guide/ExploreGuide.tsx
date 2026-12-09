@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -37,7 +38,10 @@ export function ExploreGuide({ mapArtwork }: { mapArtwork: ReactNode }) {
           return (
             <div className="atlas-choice" key={id} data-active={selected === id}>
               {hydrated
-                ? <button type="button" aria-pressed={selected === id} aria-controls={panelId} onClick={() => setSelected(id)}>{content}</button>
+                ? <button type="button" aria-pressed={selected === id} aria-controls={panelId} onClick={() => {
+                    if (selected !== id) track("guide_topic_select", { topic: id });
+                    setSelected(id);
+                  }}>{content}</button>
                 : <Link href={activity.href}>{content}</Link>}
             </div>
           );

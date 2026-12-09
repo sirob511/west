@@ -26,7 +26,7 @@ export default function LegalPage() {
             <p>
               The site is hosted on <strong>Vercel</strong>, and we use{" "}
               <strong>Vercel Web Analytics</strong> to count page views and see
-              which pages are useful. According to Vercel, Web Analytics
+              which map activities visitors select. According to Vercel, Web Analytics
               doesn&rsquo;t use third-party cookies. It recognizes a visit by a
               hash created from the incoming request, and that hash is discarded
               after 24 hours. We see only totals, like pages viewed, referring
