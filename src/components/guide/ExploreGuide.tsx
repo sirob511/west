@@ -39,8 +39,14 @@ export function ExploreGuide({ mapArtwork }: { mapArtwork: ReactNode }) {
             <div className="atlas-choice" key={id} data-active={selected === id}>
               {hydrated
                 ? <button type="button" aria-pressed={selected === id} aria-controls={panelId} onClick={() => {
-                    if (selected !== id) track("guide_topic_select", { topic: id });
                     setSelected(id);
+                    if (selected !== id) {
+                      try {
+                        track("guide_topic_select", { topic: id });
+                      } catch {
+                        // Analytics must not interrupt topic selection.
+                      }
+                    }
                   }}>{content}</button>
                 : <Link href={activity.href}>{content}</Link>}
             </div>
