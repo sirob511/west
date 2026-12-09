@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics";
+import { trackBestEffort } from "@/lib/analytics-safety";
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -41,11 +42,7 @@ export function ExploreGuide({ mapArtwork }: { mapArtwork: ReactNode }) {
                 ? <button type="button" aria-pressed={selected === id} aria-controls={panelId} onClick={() => {
                     setSelected(id);
                     if (selected !== id) {
-                      try {
-                        track("guide_topic_select", { topic: id });
-                      } catch {
-                        // Analytics must not interrupt topic selection.
-                      }
+                      trackBestEffort(() => track("guide_topic_select", { topic: id }));
                     }
                   }}>{content}</button>
                 : <Link href={activity.href}>{content}</Link>}
