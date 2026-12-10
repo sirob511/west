@@ -78,3 +78,28 @@ for (const mode of ['working', 'missing', 'throwing', 'rejecting']) {
   assert.deepEqual(events, mode === 'working' ? [JSON.stringify(expected)] : []);
  });
 }
+
+test('Vercel host filter drops page views and custom events without changing events on custom domains', () => {
+ const create = (type, props) => ({type, props});
+ const Analytics = 'Analytics';
+ const dependencies = {
+  '@vercel/analytics/next': {Analytics},
+  'react/jsx-runtime': {jsx: create},
+ };
+ for (const [hostname, blocked] of [
+  ['project.vercel.app', true],
+  ['preview.team.vercel.app', true],
+  ['example.com', false],
+  ['project.vercel.app.example.com', false],
+ ]) {
+  const {WebAnalytics} = loadTypescript('src/components/WebAnalytics.tsx', dependencies, {
+   window: {location: {hostname}},
+  });
+  const component = WebAnalytics();
+  assert.equal(component.type, Analytics);
+  for (const type of ['pageview', 'event']) {
+   const event = {type, url: 'https://example.com/'};
+   assert.equal(component.props.beforeSend(event), blocked ? null : event);
+  }
+ }
+});

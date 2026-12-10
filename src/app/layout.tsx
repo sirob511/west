@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces } from "next/font/google";
 import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/next";
+import { WebAnalytics } from "@/components/WebAnalytics";
 import "./globals.css";
 import "./planner.css";
 import "./guide.css";
@@ -73,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         {/* Vercel Web Analytics: cookieless, aggregated page-view statistics. See /legal#privacy. */}
-        <Analytics />
+        <WebAnalytics />
       </body>
     </html>
   );
