@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80" role="img" aria-labelledby="title">
+<title id="title">Website X-Ray Certified</title>
+<rect x="1" y="1" width="278" height="78" rx="8" fill="#243f35" stroke="#688175"/>
+<path d="M35 13 L57 22 V40 Q57 55 35 67 Q13 55 13 40 V22 Z" fill="#354f40" stroke="#eac095" stroke-width="1.5"/>
+<path d="M24 38 L32 46 L47 29" fill="none" stroke="#eac095" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Arial, Helvetica, sans-serif"><text x="72" y="31" font-size="17" letter-spacing="1.2" fill="#d7dece" font-weight="600">WEBSITE X-RAY</text><text x="70" y="58" font-size="27" letter-spacing="2" fill="#f4f3e8" font-weight="700">CERTIFIED</text></g>
+</svg>
