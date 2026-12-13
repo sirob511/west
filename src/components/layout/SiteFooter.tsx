@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { site } from "@/data/site";
@@ -11,7 +10,6 @@ export function SiteFooter() {
         <div className="footer-top">
           <div>
             <Wordmark tone="paper" size="lg" />
-            <a className="mt-5 block w-fit" href="https://websitexray.com/analyze/wrigleyvillewest.org" target="_blank" rel="noopener" aria-label="Website X-Ray Certified. View the latest report for wrigleyvillewest.org (opens in a new tab)"><Image src="/website-xray-certified.svg" width={140} height={40} unoptimized alt="Website X-Ray Certified" /></a>
           </div>
           <nav aria-label="Footer">
             <div>
