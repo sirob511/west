@@ -20,7 +20,7 @@ export default function AboutPage() {
           <p id="project-credit">Built and maintained by <a className="link" href="https://oddlogicstudio.com/">Odd Logic Studio</a>, part of <a className="link" href="https://oddlogic.ai/">Odd Logic</a>.</p>
           <div className="mt-5 text-sm">
             <p>We use Website X-Ray to check the guide’s speed and accessibility.</p>
-            <Link className="mt-3 block w-fit" href="https://websitexray.com/analyze/wrigleyvillewest.org" target="_blank" rel="noopener" aria-label="Website X-Ray Certified. View the latest report for wrigleyvillewest.org (opens in a new tab)"><Image src="/website-xray-certified.svg" width={126} height={36} unoptimized alt="Website X-Ray Certified" /></Link>
+            <Link className="mt-3 block w-fit" href="https://websitexray.com/analyze/wrigleyvillewest.org#website-xray-badge" target="_blank" rel="noopener" aria-label="Website X-Ray Certified. View the latest report for wrigleyvillewest.org (opens in a new tab)"><Image src="/website-xray-certified.svg" width={126} height={36} unoptimized alt="Website X-Ray Certified" /></Link>
           </div>
         </section>
         <section id="standards" className="mt-8">
