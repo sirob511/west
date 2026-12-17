@@ -3,7 +3,7 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { formatChecked } from "@/data/site";
 import { parts } from "@/data/schedule";
 import { pageMetadata } from "@/lib/meta";
-import { springBreakoutChecked, springBreakoutGames, springBreakoutLaterRounds, springBreakoutSource } from "@/data/spring-breakout";
+import { springBreakoutChecked, springBreakoutGames, springBreakoutBracket, springBreakoutSource } from "@/data/spring-breakout";
 
 export const metadata = pageMetadata({ path: "/spring-training/spring-breakout" });
 
@@ -71,30 +71,41 @@ export default function SpringBreakoutPage() {
         <p className="mt-3 text-sm text-ink-soft">All teams are prospect squads. Times are Arizona time.</p>
       </section>
 
-      <section className="mb-8" aria-labelledby="later-rounds">
-        <h2 id="later-rounds" className={headingClass}>Later rounds</h2>
-        <table className="w-full border-collapse text-left">
-          <caption className="sr-only">Provisional Arizona tournament dates</caption>
-          <thead className="sr-only sm:not-sr-only">
-            <tr className="label text-[0.72rem] text-ink-soft">
-              <th scope="col" className="py-2 pr-3 font-semibold">Date</th>
-              <th scope="col" className="py-2 font-semibold">Round</th>
-            </tr>
-          </thead>
-          <tbody>
-            {springBreakoutLaterRounds.map((round) => (
-              <tr key={round.label} className={rowClass}>
-                <DateCell date={round.date} />
-                <td className="py-3">
-                  <p className="text-base font-semibold leading-tight sm:text-lg">{round.label}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{round.matchups}</p>
-                </td>
+      {springBreakoutBracket.map((round) => (
+        <section key={round.id} className="mb-8" aria-labelledby={round.id}>
+          <h2 id={round.id} className={headingClass}>{round.label}</h2>
+          <table className="w-full border-collapse text-left">
+            <caption className="sr-only">{round.label}: provisional Arizona bracket slots</caption>
+            <thead className="sr-only sm:not-sr-only">
+              <tr className="label text-[0.72rem] text-ink-soft">
+                <th scope="col" className="py-2 pr-3 font-semibold">Date</th>
+                <th scope="col" className="py-2 pr-3 font-semibold">Matchup</th>
+                <th scope="col" className="hidden py-2 pr-3 font-semibold md:table-cell">Ballpark</th>
+                <th scope="col" className="py-2 text-right font-semibold">Time (AZ)</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="mt-3 text-sm text-ink-soft">These dates are provisional. Venues, times and tickets are TBD.</p>
-      </section>
+            </thead>
+            <tbody>
+              {Array.from({ length: round.games }, (_, index) => (
+                <tr key={index} className={rowClass}>
+                  <td className="w-16 py-3 pr-2 text-sm text-ink-soft sm:w-28 sm:pr-3" aria-label="Date to be determined">TBD</td>
+                  <td className="py-3 pr-2 sm:pr-3">
+                    <p className="text-base font-semibold leading-tight sm:text-lg">Game {index + 1}: TBD vs. TBD</p>
+                    <p className="mt-1 text-sm text-ink-soft md:hidden">Ballpark TBD</p>
+                    <p className="mt-1 text-sm text-ink-soft">Tickets TBD</p>
+                  </td>
+                  <td className="hidden py-3 pr-3 text-sm text-ink-soft md:table-cell" aria-label="Ballpark to be determined">TBD</td>
+                  <td className="py-3 pr-1 text-right sm:pr-2">
+                    <span className="font-[family-name:var(--font-condensed)] text-base font-semibold whitespace-nowrap sm:text-lg" aria-label="First pitch to be determined">TBD</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {round.id === "quarterfinals" && (
+            <p className="mt-3 text-sm text-ink-soft">MLB’s preliminary data lists the D-backs against the Athletics or Giants prospects. The finalized bracket has not been announced.</p>
+          )}
+        </section>
+      ))}
 
       <p className="text-sm text-ink-soft">
         Last checked <time dateTime={springBreakoutChecked}>{formatChecked(springBreakoutChecked)}</time>. We’ll add details as they’re confirmed.

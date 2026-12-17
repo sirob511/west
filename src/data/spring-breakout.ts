@@ -25,8 +25,9 @@ export const springBreakoutGames: BreakoutGame[] = [
   { id: 868581, date: "2027-03-09", away: "White Sox prospects", home: "Dodgers prospects", venue: "Camelback Ranch", city: "Glendale", firstPitch: null, ticket: "https://www.mlb.com/camelback-ranch/tickets/single-game-tickets" },
 ];
 
-export const springBreakoutLaterRounds = [
-  { date: "2027-03-12", label: "Quarterfinals", matchups: "D-backs prospects vs. TBD; three other matchups TBD" },
-  { date: "2027-03-16", label: "Semifinals", matchups: "Two matchups TBD" },
-  { date: "2027-03-19", label: "Arizona final", matchups: "Matchup TBD" },
-];
+// Number of Arizona game slots shown in MLB's provisional schedule data.
+export const springBreakoutBracket = [
+  { id: "quarterfinals", label: "Quarterfinals", games: 4 },
+  { id: "semifinals", label: "Semifinals", games: 2 },
+  { id: "final", label: "Final", games: 1 },
+] as const;
