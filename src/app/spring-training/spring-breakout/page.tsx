@@ -1,66 +1,109 @@
 import Link from "next/link";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { formatChecked } from "@/data/site";
+import { parts } from "@/data/schedule";
 import { pageMetadata } from "@/lib/meta";
 import { springBreakoutChecked, springBreakoutGames, springBreakoutLaterRounds, springBreakoutSource } from "@/data/spring-breakout";
-import styles from "./page.module.css";
 
 export const metadata = pageMetadata({ path: "/spring-training/spring-breakout" });
 
-function formatGameDate(iso: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "short", month: "short", day: "numeric", timeZone: "UTC",
-  }).format(new Date(`${iso}T12:00:00Z`));
+const rowClass = "border-b border-dashed border-sand-deep align-top";
+const headingClass = "display border-b-[3px] border-double border-ink pb-2 text-3xl font-semibold";
+const schedule = [...springBreakoutGames].sort((a, b) => a.date.localeCompare(b.date));
+
+function DateCell({ date }: { date: string }) {
+  const { weekday, monthShort, day } = parts(date);
+  return (
+    <td className="w-16 py-3 pr-2 sm:w-28 sm:pr-3">
+      <time dateTime={date}>
+        <span className="label block text-[0.72rem] text-ink-soft">{weekday}</span>
+        <span className="display text-base font-semibold whitespace-nowrap sm:text-xl">{monthShort} {day}</span>
+      </time>
+    </td>
+  );
 }
 
 export default function SpringBreakoutPage() {
   return (
-    <article className={`guide-wrap field-guide ${styles.page}`}>
+    <article className="guide-wrap field-guide schedule-guide">
       <header className="guide-opening">
         <h1>2027 Spring Breakout in Arizona</h1>
-        <p>Watch MLB clubs’ top prospects face off in a single-elimination tournament. The Cubs open against the Angels’ prospects on <strong>March 9 at Sloan Park</strong>.</p>
+        <p>See MLB clubs’ top prospects in a single-elimination tournament. The Cubs host the Angels’ prospects <strong>March 9 at Sloan Park</strong>.</p>
       </header>
 
-      <section aria-labelledby="announced-games">
-        <h2 id="announced-games" className={styles.sectionTitle}>Opening matchups</h2>
-        <p className={styles.note}>These are the games on MLB’s Arizona schedule so far. First pitch and ticket details may change. Times are local to Arizona.</p>
-        <ul className={styles.games}>
-          {springBreakoutGames.map((game) => (
-            <li key={game.id} className={styles.game}>
-              <div>
-                <h3>{game.away} at {game.home}</h3>
-                <p>{game.venue}, {game.city}</p>
-              </div>
-              <div>
-                <p><time dateTime={game.date}>{formatGameDate(game.date)}</time> · {game.firstPitch ?? "Time TBD"}</p>
-                {game.ticket ? <ExternalLink href={game.ticket} compact aria-label={`Tickets: ${game.away} at ${game.home}`}>{game.ticketLabel ?? "Ticket info"}</ExternalLink> : <p>Tickets TBD</p>}
-              </div>
-            </li>
-          ))}
-        </ul>
+      <section className="mb-10" aria-labelledby="announced-games">
+        <h2 id="announced-games" className={headingClass}>Opening matchups</h2>
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">Announced Arizona matchups. All teams are prospect squads. Times are local to Arizona.</caption>
+          <thead className="sr-only sm:not-sr-only">
+            <tr className="label text-[0.72rem] text-ink-soft">
+              <th scope="col" className="py-2 pr-3 font-semibold">Date</th>
+              <th scope="col" className="py-2 pr-3 font-semibold">Matchup</th>
+              <th scope="col" className="hidden py-2 pr-3 font-semibold md:table-cell">Ballpark</th>
+              <th scope="col" className="py-2 text-right font-semibold">Time (AZ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {schedule.map((game) => {
+              const isCubs = game.home === "Cubs prospects";
+              const matchup = `${game.away.replace(/ prospects$/, "")} at ${game.home.replace(/ prospects$/, "")}`;
+              return (
+                <tr key={game.id} className={`${rowClass}${isCubs ? " bg-[#f3e2c4]/45" : ""}`}>
+                  <DateCell date={game.date} />
+                  <td className="py-3 pr-2 sm:pr-3">
+                    <p className="text-base font-semibold leading-tight sm:text-lg">{matchup}</p>
+                    <p className="mt-1 text-sm text-ink-soft md:hidden">{game.venue}, {game.city}</p>
+                    <p className="mt-1 text-sm text-ink-soft">
+                      {game.ticket ? <ExternalLink href={game.ticket} className="text-link" compact aria-label={`Ticket info: ${matchup}`}>{game.ticketLabel ?? "Ticket info"}</ExternalLink> : "Tickets TBD"}
+                    </p>
+                  </td>
+                  <td className="hidden py-3 pr-3 text-[0.95rem] md:table-cell">
+                    {game.venue}<span className="block text-sm text-ink-soft">{game.city}</span>
+                  </td>
+                  <td className="py-3 pr-1 text-right sm:pr-2">
+                    <span className="font-[family-name:var(--font-condensed)] text-base font-semibold whitespace-nowrap sm:text-lg" aria-label={game.firstPitch ? undefined : "First pitch to be determined"}>{game.firstPitch ?? "TBD"}</span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className="mt-3 text-sm text-ink-soft">All teams are prospect squads. Times are Arizona time.</p>
       </section>
 
-      <section aria-labelledby="later-rounds" className={styles.later}>
-        <h2 id="later-rounds" className={styles.sectionTitle}>Later rounds</h2>
-        <p className={styles.note}>MLB’s schedule lists the dates below provisionally. Venues, start times and tickets are TBD.</p>
-        <ul className={styles.rounds}>
-          {springBreakoutLaterRounds.map((round) => (
-            <li key={round.label}>
-              <time dateTime={round.date}>{formatGameDate(round.date)}</time>
-              <span><strong>{round.label}</strong> · {round.matchups}</span>
-            </li>
-          ))}
-        </ul>
+      <section className="mb-8" aria-labelledby="later-rounds">
+        <h2 id="later-rounds" className={headingClass}>Later rounds</h2>
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">Provisional Arizona tournament dates</caption>
+          <thead className="sr-only sm:not-sr-only">
+            <tr className="label text-[0.72rem] text-ink-soft">
+              <th scope="col" className="py-2 pr-3 font-semibold">Date</th>
+              <th scope="col" className="py-2 font-semibold">Round</th>
+            </tr>
+          </thead>
+          <tbody>
+            {springBreakoutLaterRounds.map((round) => (
+              <tr key={round.label} className={rowClass}>
+                <DateCell date={round.date} />
+                <td className="py-3">
+                  <p className="text-base font-semibold leading-tight sm:text-lg">{round.label}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{round.matchups}</p>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-sm text-ink-soft">These dates are provisional. Venues, times and tickets are TBD.</p>
       </section>
 
-      <p className={styles.notes}>
-        Last checked <time dateTime={springBreakoutChecked}>{formatChecked(springBreakoutChecked)}</time>. We’ll update this list as details are confirmed.
-        {" "}<ExternalLink href={springBreakoutSource} compact>MLB schedule data</ExternalLink>
+      <p className="text-sm text-ink-soft">
+        Last checked <time dateTime={springBreakoutChecked}>{formatChecked(springBreakoutChecked)}</time>. We’ll add details as they’re confirmed.
+        {" "}<ExternalLink href={springBreakoutSource} className="text-link" compact>MLB schedule data</ExternalLink>
       </p>
-      <p className={styles.notes}>
+      <div className="gate-actions">
         <Link href="/sloan-park" className="text-link">Sloan Park visitor guide</Link>
-        {" · "}<Link href="/spring-training/2027" className="text-link">Regular Cubs spring training schedule</Link>
-      </p>
+        <Link href="/spring-training/2027" className="text-link">Regular Cubs spring training schedule</Link>
+      </div>
     </article>
   );
 }

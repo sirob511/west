@@ -103,7 +103,7 @@ export default function SourcesPage() {
                 <li key={id}>
                   <h3 className="text-lg font-semibold">{park.name}</h3>
                   <ul className="mt-2 space-y-2">
-                    {park.sources.map((source) => <li key={source.url}><ExternalLink compact className="link" href={source.url}>{source.title}</ExternalLink>{" — "}{source.supports}</li>)}
+                    {park.sources.map((source) => <li key={source.url}><ExternalLink compact className="link" href={source.url}>{source.title}</ExternalLink>{": "}{source.supports}</li>)}
                   </ul>
                 </li>
               ))}
