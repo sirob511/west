@@ -1,0 +1,30 @@
+.page { max-width: 920px; }
+.sectionTitle {
+  margin: 0 0 8px;
+  font: 450 1.55rem/1.25 var(--font-display);
+}
+.note, .notes, .game p, .rounds li {
+  color: var(--color-ink-soft);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.games, .rounds { margin: 12px 0 0; padding: 0; list-style: none; }
+.game, .rounds li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, auto);
+  gap: 5px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--guide-line);
+}
+.game:last-child, .rounds li:last-child { border-bottom: 1px solid var(--guide-line); }
+.game h3 { font-size: 1rem; font-weight: 650; line-height: 1.35; }
+.game h3 + p { margin-top: 2px; }
+.game a { font-size: .875rem; }
+.later { margin-top: 26px; }
+.rounds li { grid-template-columns: 7rem minmax(0, 1fr); }
+.notes { margin-top: 16px; font-size: .875rem; }
+@media (max-width: 540px) {
+  .game { grid-template-columns: minmax(0, 1fr); }
+  .game > div + div { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
+  .rounds li { grid-template-columns: 5.75rem minmax(0, 1fr); }
+}
