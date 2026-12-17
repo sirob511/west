@@ -29,7 +29,8 @@ function schemaNodes(value) {
 
 const sitemap = await (await get("/sitemap.xml")).text();
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-check(urls.length === 19, `Sitemap: expected 19 public pages, found ${urls.length}`);
+check(urls.length === 20, `Sitemap: expected 20 public pages, found ${urls.length}`);
+check(urls.some((url) => new URL(url).pathname === "/spring-training/spring-breakout"), "Sitemap: missing Spring Breakout guide");
 check(new Set(urls).size === urls.length, "Sitemap: duplicate URLs");
 for (const path of ["/neighborhood/print", "/og-card", "/my-trip", "/experiences"]) {
   check(!urls.some((url) => new URL(url).pathname === path), `Sitemap includes utility or retired route ${path}`);

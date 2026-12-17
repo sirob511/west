@@ -24,7 +24,7 @@ export const nav = [
 
 export type NavLink = { href: string; label: string };
 
-export const menuShortcuts: NavLink[] = [homeLink, scheduleLink];
+export const menuShortcuts: NavLink[] = [homeLink, scheduleLink, { href: "/spring-training/spring-breakout", label: "Spring Breakout" }];
 
 export const menuGroups: { title: string; links: NavLink[] }[] = [
   {

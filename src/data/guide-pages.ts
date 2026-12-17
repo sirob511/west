@@ -1,5 +1,6 @@
 import { guides } from "@/data/experience-guides";
 import { springStatus } from "@/data/spring-status";
+import { springBreakoutChecked } from "@/data/spring-breakout";
 
 export type GuidePage = {
   path: string;
@@ -120,6 +121,14 @@ export const guidePages: GuidePage[] = [
     lastModified: "2026-12-03",
     changeFrequency: "weekly",
     priority: 0.9,
+  },
+  {
+    path: "/spring-training/spring-breakout",
+    title: "2027 Spring Breakout in Arizona: Schedule & Tickets",
+    description: "See the 2027 Arizona Spring Breakout prospect matchups, ballparks and ticket links, including Cubs vs. Angels prospects March 9 at Sloan Park.",
+    lastModified: springBreakoutChecked,
+    changeFrequency: "weekly",
+    priority: 0.8,
   },
   {
     path: "/spring-training/2027/updates",
