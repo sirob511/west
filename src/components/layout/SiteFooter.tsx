@@ -48,7 +48,7 @@ export function SiteFooter() {
           </div>
           <div className="footer-credit">
             <span>Mesa, Arizona</span>
-            <p>Designed by <ExternalLink compact href="https://oddlogicstudio.com">Odd Logic Studio</ExternalLink></p>
+            <p>Built and maintained by <ExternalLink compact href="https://oddlogicstudio.com">Odd Logic</ExternalLink></p>
           </div>
         </div>
       </div>
