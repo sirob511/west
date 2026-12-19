@@ -26,7 +26,7 @@ export function MapArtwork({ compact = false, linkAttribution = true }: { compac
     <span className="map-site-note map-site-red">Red Lot</span>
     <span className="map-site-note map-site-blue">Blue Lot</span>
     <span className="map-site-note map-site-brown">Brown Lot</span>
-    <span className="map-attribution">{linkAttribution ? <ExternalLink compact href="https://www.openstreetmap.org/copyright">© OpenStreetMap</ExternalLink> : "© OpenStreetMap"}</span>
+    <span className="map-attribution">{linkAttribution ? <ExternalLink compact href="https://www.openstreetmap.org/copyright">© OpenStreetMap</ExternalLink> : <a className="map-attribution-icon" href="/sources#osm" aria-label="Map credits: OpenStreetMap" title="Map credits">i</a>}</span>
   </>;
 }
 

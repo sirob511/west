@@ -25,7 +25,18 @@
 .hotel-route-dashes { stroke: #a34f34; stroke-width: 4.5; stroke-dasharray: 9 7; stroke-linecap: round; stroke-linejoin: round; }
 .hotel-map-picture .map-field-name, .hotel-map-picture .map-site-note { display: none; }
 .hotel-map-picture .map-road-riverview, .hotel-map-picture .map-road-clark { display: none; }
-.hotel-map-picture .map-attribution { top: calc(100% + 3px); bottom: auto; right: 0; padding: 0; background: none; font-size: .5625rem; }
+.hotel-map-picture .map-attribution { top: auto; bottom: 4px; right: 4px; padding: 0; background: none; }
+.hotel-map-picture .map-attribution-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #faf8f0;
+  color: #284a3b;
+  font: 700 .75rem/1 var(--font-sans);
+  text-decoration: none;
+}
 .hotel-map-picture .map-north { right: 7px; top: 7px; }
 .hotel-map-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hotel-map-leaders line { stroke: #284a3b; stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -101,7 +112,7 @@
   .hotel-map-mobile-directions {
     display: flex;
     justify-content: space-between;
-    margin-top: 13px;
+    margin-top: 0;
     border-bottom: 1px solid var(--guide-line);
   }
   .hotel-map-direction-group {
@@ -110,8 +121,8 @@
   }
   .hotel-map-edge-arrow {
     padding-inline: 4px;
-    color: #59645a;
-    font: 700 .85rem/1 var(--font-sans);
+    color: #284a3b;
+    font: 800 1.15rem/1 var(--font-sans);
   }
   .hotel-map-mobile-direction {
     display: grid;
@@ -168,7 +179,9 @@
   .hotel-stay-guide .guide-opening > p { font-size: .875rem; line-height: 1.4; }
   .hotel-name-full { display: none; }
   .hotel-name-short { display: inline; }
+  .hotel-walk-comparison { margin-bottom: 14px; }
   .hotel-walk-comparison ul { grid-template-columns: minmax(0, 1fr); }
+  .hotel-walk-comparison li a { padding-block: 6px; }
   .hotel-walk-comparison li > span { color: #284a3b; font-size: .9375rem; font-weight: 700; }
   .hotel-map-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .hotel-map-card { padding: 14px; }
