@@ -83,16 +83,28 @@
   .park-faq,.park-sources { margin-left: 172px; }
 }
 @media (max-width: 760px) {
-  .park-guide .compact-game-header { display: block; padding-block: 20px; }
-  .park-header-links { margin-top: 10px; gap: 8px 18px; font-size: .8125rem; }
-  .park-guide .game-day-tabs { display: block; padding-top: 18px; }
-  .park-guide .game-tab-list { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 24px; overflow: visible; }
-  .park-guide .game-tab-list button { min-height: 83px; padding: 13px 11px; }
-  .park-choice-label { font-size: 1.125rem; }
-  .park-choice-detail { font-size: .75rem; margin-top: 5px; }
+  .park-guide .compact-game-header { display: block; padding-block: 12px 8px; }
+  .park-guide .compact-game-header h1 { font-size: 1.85rem; line-height: 1.1; }
+  .park-header-links { margin-top: 4px; gap: 0 14px; font-size: .8125rem; }
+  .park-header-links a { display: inline-flex; align-items: center; min-height: 34px; }
+  .park-header-links .external-link-cue > span { display: none; }
+  .park-guide .game-day-tabs { display: block; padding-top: 8px; }
+  .park-guide .game-tab-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 6px;
+    margin-bottom: 12px;
+    overflow: visible;
+  }
+  .park-guide .game-tab-list button { min-height: 44px; padding: 5px 8px; }
+  .park-choice-label { font: 650 .875rem/1.2 var(--font-sans); }
+  .park-choice-detail { display: none; }
   .park-guide .game-tab-panel { min-height: 0; }
-  .park-answer h2 { font-size: 1.65rem; }
-  .park-answer p { font-size: 1rem; }
+  .park-guide .game-tab-panel:not([hidden]) { display: flex; flex-direction: column; }
+  .park-answer { display: contents; }
+  .park-answer h2 { order: -2; margin: 0 0 8px; font-size: 1.2rem; }
+  .park-guide .game-tab-panel > .sloan-map { order: -1; margin-bottom: 10px; }
+  .park-answer p { margin-bottom: 12px; font-size: .9375rem; }
   .sloan-map .orientation-picture { aspect-ratio: .94; }
   .sloan-map .map-place-facts { gap: 20px; }
   .sloan-map-wide .orientation-picture { aspect-ratio: 1489 / 1056; }
@@ -111,10 +123,6 @@
   .park-faq p { font-size: 1rem; }
   .park-sources { margin-left: 0; }
   .footer-credit { text-align: left; }
-}
-@media (max-width: 380px) {
-  .park-choice-detail { display: none; }
-  .park-guide .game-tab-list button { min-height: 64px; }
 }
 @media print {
   .park-guide .game-day-tabs { display: block; }
