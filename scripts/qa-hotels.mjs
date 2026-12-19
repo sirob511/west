@@ -72,7 +72,7 @@ async function checkDesktop(page, width, height) {
   const cards = page.locator('main section[id^="hotel-"]');
   const controls = page.locator(".hotel-map-control:visible");
   assert.equal(await controls.count(), 6);
-  assert.equal(await page.locator(".hotel-map-arrow-art:visible").count(), 4);
+  assert.equal(await page.locator(".hotel-map-desktop-arrow:visible").count(), 2);
   assert.equal(await page.locator(".hotel-map-mobile-pin:visible").count(), 0);
   assert(await controls.evaluateAll((elements) => {
     const boxes = elements.map((el) => el.getBoundingClientRect());

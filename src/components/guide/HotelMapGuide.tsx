@@ -2,7 +2,6 @@
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { HotelMapLocation } from "@/data/hotels";
-import { HotelDirectionArrow } from "./HotelDirectionArrow";
 import { HotelMapRoute } from "./HotelMapRoute";
 
 type HotelCard = { id: string; locationId: string; name: string; content: ReactNode };
@@ -50,7 +49,6 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
     const className = place.edge ? "hotel-map-spillover" : "hotel-map-pin";
     const position = place.marker ? { left: `${place.marker.x}%`, top: `${place.marker.y}%` } : undefined;
     const label = <>
-      {place.edge && <HotelDirectionArrow direction={place.edge} className="hotel-map-arrow-art" />}
       <span className="hotel-map-number" aria-hidden="true">{place.numberLabel ?? place.number}</span>
       {place.edge && <span className="hotel-map-spilloverLabel">
         <strong>{place.label}</strong>{" "}<span>~{place.minutes} min walk</span>
@@ -133,19 +131,18 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
         </div>
         <div className="hotel-map-edges">
           <div className="hotel-map-west">
-            <h2>West · Tempe</h2>
+            <h2><span className="hotel-map-desktop-arrow" aria-hidden="true">←</span> West · Tempe</h2>
             {locations.filter((place) => place.edge === "west").map(control)}
           </div>
           <div className="hotel-map-east">
-            <h2>East · Mesa Riverview</h2>
+            <h2>East · Mesa Riverview <span className="hotel-map-desktop-arrow" aria-hidden="true">→</span></h2>
             {locations.filter((place) => place.edge === "east").map(control)}
           </div>
         </div>
         <div className="hotel-map-note" data-selected={selected !== null}>
           <div className="hotel-map-note-empty" data-active={selected === null}
             aria-hidden={selected !== null} inert={selected !== null}>
-            <h2>Choose a hotel</h2>
-            <p>See its walking time, hotel details and booking links here.</p>
+            <p>Select a hotel to see its walk and booking links.</p>
           </div>
           {notes.map((note) => <div key={note.locationId}
             id={`hotel-note-${note.locationId}`} className="hotel-map-note-panel"
