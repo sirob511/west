@@ -50,7 +50,7 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
     const label = <>
       <span className="hotel-map-number" aria-hidden="true">{place.number}</span>
       {place.edge && <span className="hotel-map-spilloverLabel">
-        <strong>{place.label}</strong>{" "}<span>~{place.minutes} min walk</span>
+        <strong>{place.label}</strong>{" "}<span>~{place.minutes} min</span>
       </span>}
     </>;
     return <div key={place.id} className="hotel-map-controlWrap">
