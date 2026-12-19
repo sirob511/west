@@ -33,7 +33,7 @@
 .hotel-map-anchor { position: absolute; width: 8px; height: 8px; border: 1px solid #faf8f0; border-radius: 50%; background: #284a3b; transform: translate(-50%, -50%); pointer-events: none; }
 .hotel-map-anchor[data-active="true"] { background: #a34f34; }
 .hotel-map-pin { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; transform: translate(-50%, -50%); background: transparent; border: 0; padding: 0; }
-.hotel-map-pin.hotel-map-static-pin { display: none; }
+.hotel-map-pin.hotel-map-mobile-pin, .hotel-map-mobile-note { display: none; }
 .hotel-map-pin[aria-pressed="true"] .hotel-map-number { background: #a34f34; box-shadow: 0 0 0 2px #faf8f0, 0 0 0 4px #a34f34; }
 .hotel-map-spillover[aria-pressed="true"] .hotel-map-number { background: #a34f34; }
 .hotel-map-ballpark {
@@ -95,9 +95,21 @@
   .hotel-map-stage { display: block; }
   .hotel-map-edges, .hotel-map-note, .hotel-map-route, .hotel-map-status,
   .hotel-map-pin, .hotel-card-select { display: none; }
-  .hotel-map-pin.hotel-map-static-pin { display: grid; }
-  .hotel-map-pin.hotel-map-static-pin:focus-visible { border-radius: 50%; }
-  .hotel-map-card:target { border-left-color: #a34f34; }
+  .hotel-map-pin.hotel-map-mobile-pin { display: grid; }
+  .hotel-map-pin.hotel-map-mobile-pin:focus-visible { border-radius: 50%; }
+  .hotel-map-mobile-note:not(:empty) {
+    display: block;
+    margin-top: 6px;
+    padding: 12px 14px;
+    border: 1px solid #bdc9b5;
+    border-radius: 4px;
+    background: #e8edde;
+  }
+  .hotel-map-mobile-note .hotel-note-heading { gap: 4px; }
+  .hotel-map-mobile-note .hotel-note-heading h2 { font-size: 1.2rem; }
+  .hotel-map-mobile-note .hotel-note-fact { margin: 6px 0 0; }
+  .hotel-map-mobile-note .hotel-note-links { flex-flow: row wrap; gap: 0 14px; }
+  .hotel-map-mobile-note .hotel-note-links .text-link { min-height: 44px; }
   .hotel-map-leaders line[data-active="true"] { stroke: #284a3b; stroke-width: 2; }
   .hotel-map-anchor[data-active="true"] { background: #284a3b; }
   .hotel-map-card[data-active="true"] { background: transparent; border-color: #d4d9cb; }
