@@ -166,7 +166,7 @@ try {
   await page.waitForURL(base + "/sloan-park");
   assert.equal(await page.locator(".site-menu").getAttribute("open"), null, "Choosing a page dismisses the desktop menu");
   assert.deepEqual(await page.locator(".desktop-nav a").allTextContents(), ["Home", "Sloan Park", "2027 dates"]);
-  const gameTabIds = ["seating", "layout", "rules", "beyond-game"];
+  const gameTabIds = ["seating", "layout", "beyond-game"];
   const gameTabList = page.getByRole("tablist", { name: "Explore Sloan Park", exact: true });
   const gameTabs = gameTabList.getByRole("tab");
   async function assertGameTab(id, focused = false) {
@@ -189,7 +189,7 @@ try {
   async function settleLayout() {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   }
-  assert.equal(await gameTabs.count(), 4);
+  assert.equal(await gameTabs.count(), 3);
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const id of gameTabIds) {
@@ -204,8 +204,8 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.locator("#tab-seating").click();
-  await page.getByRole("button", { name: "3 Outfield lawn", exact: true }).click();
-  assert.match(await page.locator("#seating .map-place-fact[data-active=true]").innerText(), /full sun/);
+  await page.getByRole("button", { name: "3 Outfield lawn, Full sun", exact: true }).click();
+  assert.match(await page.locator("#seating .map-place-fact[data-active=true]").innerText(), /full sun/i);
   await page.locator("#tab-seating").focus();
   for (const [key, id] of [
     ["ArrowRight", "layout"],
@@ -221,11 +221,11 @@ try {
     await settleLayout();
     assert(Math.abs(await page.evaluate(() => scrollY) - before) <= 1, `${key} must not scroll the page`);
   }
-  for (const id of ["rules", "layout"]) {
+  for (const id of ["layout", "beyond-game"]) {
     await page.goto(base + `/sloan-park#${id}`);
     await assertGameTab(id);
   }
-  await page.goto(base + "/sloan-park#rules");
+  await page.goto(base + "/sloan-park#seating");
   await page.evaluate(() => { location.hash = "#layout"; });
   await assertGameTab("layout");
   await page.evaluate(() => { location.hash = "#beyond-game"; });
@@ -233,8 +233,10 @@ try {
   await page.goBack();
   await assertGameTab("layout");
   await page.goBack();
-  await assertGameTab("rules");
-  assert.equal(await page.locator(".park-faq article:visible").count(), 5, "FAQ stays visible below the map");
+  await assertGameTab("seating");
+  await page.goto(base + "/sloan-park#rules");
+  assert(await page.locator("#rules").getByRole("heading", { name: "What can I bring into Sloan Park?" }).isVisible());
+  assert.equal(await page.locator(".park-faq article:visible").count(), 7, "FAQ stays visible below the map");
   console.log("✓ Sloan Park choices: single panels, no scroll jumps, keyboard focus, deep links, history and visible FAQ");
   await page.goto(base + "/spring-training/2027");
   await page.getByRole("button", { name: /At Sloan Park/ }).click();
@@ -258,7 +260,7 @@ try {
   }
   await plain.goto(base + "/sloan-park");
   assert(await plain.locator(".game-tab-list").isHidden(), "Hide game-day tab controls without JavaScript");
-  assert.equal(await plain.locator(".game-tab-panel:visible").count(), 4, "All four Sloan Park sections readable without JavaScript");
+  assert.equal(await plain.locator(".game-tab-panel:visible").count(), 3, "All three Sloan Park sections readable without JavaScript");
   for (const id of gameTabIds) {
     assert(await plain.locator(`#${id} .game-panel-heading`).isVisible(), `Visible section heading without JavaScript: ${id}`);
     assert((await plain.locator(`#${id}`).innerText()).trim().length > 40, `Readable section content without JavaScript: ${id}`);

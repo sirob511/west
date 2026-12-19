@@ -64,25 +64,6 @@ export default function SloanParkPage() {
             </>,
           },
           {
-            id: "rules", label: "What to bring", detail: "Bags, water & tickets",
-            content: <>
-              <header className="park-answer">
-                <h2>A small bag, water and sun protection.</h2>
-                <p>Load your mobile ticket before leaving. Bring a card or mobile wallet: the park is cashless, and there’s no re-entry.</p>
-              </header>
-              <ul className="park-packing">
-                <li><strong>Bag: up to 16 × 16 × 8 inches.</strong> Clear bags aren’t required. Medical and diaper bags are exempt; no hard coolers or bag storage.</li>
-                <li><strong>Water and a personal amount of food are allowed.</strong> Bring sealed plastic water bottles or an empty refillable bottle. No glass, cans or alcohol.</li>
-                <li><strong>Hat, sunglasses and lotion sunscreen.</strong> No aerosols. For the lawn, bring a blanket, not a chair.</li>
-              </ul>
-              <SloanParkPlan view="rules" />
-              <div className="park-support">
-                <p><strong>Water and restrooms:</strong> Drinking fountains are outside restrooms; bottle-filling stations are available around the park.</p>
-                <p><strong>Strollers and umbrellas:</strong> Strollers must fold under a seat or lie flat on the grass. Small collapsible umbrellas are allowed, up to 10 inches folded and without metal tips.</p>
-              </div>
-            </>,
-          },
-          {
             id: "beyond-game", label: "Before & after", detail: "Practice, shopping & a meal",
             content: <>
               <header className="park-answer">
@@ -99,6 +80,14 @@ export default function SloanParkPage() {
         ]} />
         <section className="park-faq" id="faq" aria-labelledby="park-faq-title">
           <h2 id="park-faq-title">A few more questions</h2>
+          <article id="rules" className="scroll-mt-28">
+            <h3>What can I bring into Sloan Park?</h3>
+            <p>Bring a small bag, a factory-sealed plastic water bottle or an empty refillable bottle, and lotion sunscreen. The Cubs list separate exceptions for medical and diaper bags. For the current bag size limit, food rules, and prohibited items, <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide">check the official Sloan Park guide</ExternalLink> before you pack.</p>
+          </article>
+          <article>
+            <h3>How do I get in and pay at the park?</h3>
+            <p>Have your mobile ticket ready before arriving. Sloan Park is cashless, so bring a card or mobile wallet. There’s a cash-to-card ATM inside the Home Plate Gate.</p>
+          </article>
           <article><h3>Can I leave and come back?</h3><p>No. Once you leave, you can’t re-enter. Do your outside errands before scanning your ticket.</p></article>
           <article><h3>Is the lawn a good choice with kids?</h3><p>It can be, if you’re comfortable sitting on the ground in full sun. Bring a blanket and arrive when gates open for a spot. Choose shaded reserved seats if sun exposure is a concern.</p></article>
           <article><h3>What if I need accessible seating or help getting in?</h3><p>Contact the club before booking to discuss your seating and mobility needs. Fan Services is inside First Base Gate. <ExternalLink href="https://www.mlb.com/cubs/sloan-park/guide/accessibility">Accessibility information</ExternalLink></p></article>

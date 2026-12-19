@@ -1,6 +1,6 @@
 import type { OrientationLandmark } from "./guide-map";
 
-export type ParkMapView = "seating" | "rules" | "layout" | "beyond-game";
+export type ParkMapView = "seating" | "layout" | "beyond-game";
 
 // Percentages of the full ballpark-frame.json map, before the CSS crop.
 // Gates follow the sides identified in the club's guide. Seating/facility
@@ -25,14 +25,6 @@ export const parkMapPlaces: Record<ParkMapView, readonly OrientationLandmark[]> 
       description: "Southeast entrance, with the Cubs shop just inside. Rideshare pickup is across Sheffield Avenue; follow the posted signs." },
     { number: 4, label: "Center Field Gate", x: 48.7, y: 26.6,
       description: "North entrance by the outfield. Follow the lot signs and staff directions for accessible shuttle stops." },
-  ],
-  rules: [
-    { number: 1, label: "First Aid", x: 36, y: 71,
-      description: "Behind Section 111, near Home Plate Gate. Ask any staff member for help if you need care." },
-    { number: 2, label: "Fan Services", x: 49, y: 74,
-      description: "Inside First Base Gate: accessibility help, food guides, sensory bags and child ID wristbands." },
-    { number: 3, label: "Kids Zone", x: 61, y: 38,
-      description: "Northeast corner, with a miniature diamond and designated stroller parking. Children age 2 and under can sit on an adult’s lap without a ticket." },
   ],
   "beyond-game": [
     { number: 1, label: "Practice fields", x: 18, y: 48,
