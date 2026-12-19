@@ -17,7 +17,16 @@ export function SloanParkPlan({ view }: { view: ParkMapView }) {
   }));
   return (
     <figure className={`orientation-map sloan-map ${wide ? "sloan-map-wide" : ""}`} data-map-view={view}>
-      <MapHotspots landmarks={places} headingLevel={3}>
+      <MapHotspots landmarks={places} headingLevel={3} legend={view === "seating" && (
+        <div className="park-shade-key">
+          <ul aria-label="Seating shade key">
+            <li data-shade="shade">Most shade</li>
+            <li data-shade="mixed">Shade varies</li>
+            <li data-shade="sun">Sun exposed</li>
+          </ul>
+          <p>Shade varies by row and game time.</p>
+        </div>
+      )}>
         <div className="park-map-art">
           <Image src="/illustrations/sloan-park-orientation-watercolor.webp"
             alt="Watercolor map of Sloan Park, north up. The grandstand wraps the southwest infield; the lawn and rooftop are beyond the outfield. Clark Street is west, Sheffield Avenue east and Rio Salado Parkway south."

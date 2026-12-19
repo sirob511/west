@@ -5,10 +5,11 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "rea
 import type { OrientationLandmark } from "./OrientationMap";
 
 /** Every answer stays visible; pins only highlight the corresponding place. */
-export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
+export function MapHotspots({ landmarks, children, headingLevel = 2, legend }: {
   landmarks: readonly OrientationLandmark[];
   children: ReactNode;
   headingLevel?: 2 | 3;
+  legend?: ReactNode;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const [selected, setSelected] = useState(0);
@@ -40,7 +41,7 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
           <noscript>
             <div aria-hidden="true">
               {landmarks.map((place) => (
-                <span key={place.number} className="map-landmark map-static-marker" style={{ left: `${place.x}%`, top: `${place.y}%` }}>
+                <span key={place.number} className="map-landmark map-static-marker" data-shade={place.shade?.tone} style={{ left: `${place.x}%`, top: `${place.y}%` }}>
                   <span className="map-marker">{place.number}</span>
                 </span>
               ))}
@@ -53,7 +54,8 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
                 id={`${id}-marker-${place.number}`}
                 className={`map-hotspot map-landmark map-landmark-${place.number}`}
                 type="button"
-                aria-label={`${place.number} ${place.label}`}
+                aria-label={`${place.number} ${place.label}${place.shade ? `, ${place.shade.label}` : ""}`}
+                data-shade={place.shade?.tone}
                 aria-pressed={selected === index}
                 aria-controls={`${id}-fact-${place.number}`}
                 style={{ left: `${place.x}%`, top: `${place.y}%` }}
@@ -67,6 +69,7 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
             ))}
           </div>
         </div>
+        {legend}
       </div>
       <div className="map-place-facts" data-place-count={landmarks.length}>
         {landmarks.map((place, index) => (
@@ -82,6 +85,7 @@ export function MapHotspots({ landmarks, children, headingLevel = 2 }: {
               <span className="map-fact-number" aria-hidden="true">{place.number}</span>
               {place.href ? <Link href={place.href}>{place.label}</Link> : place.label}
             </Heading>
+            {place.shade && <span className="park-shade-tag" data-shade={place.shade.tone}>{place.shade.label}</span>}
             {place.highlights && <ul className="map-place-highlights">{place.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}
             <p>{place.description}</p>
             {place.href && place.linkLabel && <Link href={place.href} className="text-link">{place.linkLabel}<span aria-hidden="true"> →</span></Link>}

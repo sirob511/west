@@ -3,6 +3,7 @@ export type OrientationLandmark = {
   label: string;
   description: string;
   highlights?: readonly string[];
+  shade?: { tone: "shade" | "mixed" | "sun"; label: string };
   href?: string;
   linkLabel?: string;
   x: number;

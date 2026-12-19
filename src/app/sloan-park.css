@@ -143,3 +143,22 @@
   .park-guide .game-tab-panel { min-height: 0; }
   .park-faq,.park-sources { margin-left: 0; }
 }
+
+.sloan-map[data-map-view="seating"] [data-shade="shade"] { --shade-swatch: #28504e; --shade-ink: #fffdf4; }
+.sloan-map[data-map-view="seating"] [data-shade="mixed"] { --shade-swatch: repeating-linear-gradient(135deg, #e8e7d8 0 4px, #d2d5c4 4px 7px); --shade-ink: #20382e; }
+.sloan-map[data-map-view="seating"] [data-shade="sun"] { --shade-swatch: #f1c575; --shade-ink: #33261b; }
+.sloan-map[data-map-view="seating"] [data-shade] .map-marker { background: var(--shade-swatch); color: var(--shade-ink); }
+.sloan-map[data-map-view="seating"] .map-hotspot[aria-pressed="true"] .map-marker { box-shadow: 0 0 0 2px #faf8f0, 0 0 0 4px #a34f34; }
+.park-shade-key { margin-top: 9px; font-size: .75rem; color: var(--color-ink-soft); }
+.park-shade-key ul { display: flex; flex-wrap: wrap; gap: 4px 13px; }
+.park-shade-key li, .park-shade-tag { display: inline-flex; align-items: center; gap: 5px; font-weight: 650; color: var(--color-ink); }
+.park-shade-key li::before, .park-shade-tag::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #526257;
+  background: var(--shade-swatch);
+}
+.park-shade-key p { margin-top: 3px; }
+.park-shade-tag { margin-bottom: 4px; font-size: .8125rem; }

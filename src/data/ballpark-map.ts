@@ -7,14 +7,14 @@ export type ParkMapView = "seating" | "rules" | "layout" | "beyond-game";
 // markers identify broad areas, not surveyed entrances, sections or shade.
 export const parkMapPlaces: Record<ParkMapView, readonly OrientationLandmark[]> = {
   seating: [
-    { number: 1, label: "Infield Reserved", x: 36, y: 60,
-      description: "Our starting point for shade. The club says most seats stay shaded throughout the game; confirm your seat and game time before booking." },
-    { number: 2, label: "Infield Box", x: 46, y: 66,
-      description: "Closest to the field and dugouts. Many seats begin in the sun and gain shade during the afternoon." },
-    { number: 3, label: "Outfield lawn", x: 58, y: 44,
-      description: "General admission in full sun. Bring a blanket and arrive at gate opening for a spot; chairs aren’t allowed." },
-    { number: 4, label: "Budweiser Rooftop", x: 48, y: 32,
-      description: "A social deck with a separate ticket. Seating is first come, first served; a ticket doesn’t guarantee a seat. Mostly sunny." },
+    { number: 1, label: "Infield Reserved", x: 36, y: 60, shade: { tone: "shade", label: "Most shade" },
+      description: "Start with the upper rows for an afternoon game." },
+    { number: 2, label: "Infield Box", x: 46, y: 66, shade: { tone: "mixed", label: "Shade varies" },
+      description: "Near the dugouts. Some seats gain shade later." },
+    { number: 3, label: "Outfield lawn", x: 58, y: 44, shade: { tone: "sun", label: "Full sun" },
+      description: "General admission. Bring a blanket and arrive early for a spot. Chairs aren’t allowed." },
+    { number: 4, label: "Budweiser Rooftop", x: 48, y: 32, shade: { tone: "sun", label: "Mostly sunny" },
+      description: "Separate ticket. Seating is first come, first served. The deck has some shade structures." },
   ],
   layout: [
     { number: 1, label: "Home Plate Gate", x: 34, y: 76.5,
