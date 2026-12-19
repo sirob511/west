@@ -1,7 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { MapHotspots } from "@/components/guide/MapHotspots";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { MapCredits } from "@/components/guide/MapCredits";
 import { parkMapPlaces, type ParkMapView } from "@/data/ballpark-map";
 
 // CSS crops the same geographic artwork for the three inside-the-park views.
@@ -33,6 +32,7 @@ export function SloanParkPlan({ view }: { view: ParkMapView }) {
             width={1489} height={1056} sizes="(max-width: 760px) 180vw, 1000px" loading="eager" />
         </div>
         <span className="map-north" aria-label="North is up">N ↑</span>
+        <MapCredits href="/sources#sloan-park-watercolor" />
         <span className="park-road park-road-clark">Clark St.</span>
         <span className="park-road park-road-sheffield">Sheffield Ave.</span>
         <span className="park-road park-road-cubs">Cubs Way</span>
@@ -48,11 +48,6 @@ export function SloanParkPlan({ view }: { view: ParkMapView }) {
           <span className="park-staff"><span className="park-staff-building">Performance center · </span>staff only</span>
         </>}
       </MapHotspots>
-      <figcaption>
-        Illustrated orientation map · locations approximate, not a seating or shade chart. {" "}
-        <ExternalLink compact href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</ExternalLink>
-        {" · "}<Link href="/sources#sloan-park-watercolor">Art credits</Link>
-      </figcaption>
     </figure>
   );
 }

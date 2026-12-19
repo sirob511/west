@@ -32,8 +32,6 @@
 .away-map-selection p { min-width: 0; margin: 0; }
 .away-map-selection strong { display: block; font: 500 1.25rem/1.3 var(--font-display); }
 .away-map-selection p > span { display: block; margin-top: 5px; font-size: .9375rem; line-height: 1.5; color: var(--color-ink-soft); }
-.away-map-credit { margin-top: 10px; font-size: .75rem; line-height: 1.5; color: var(--color-ink-soft); }
-.away-map-credit a { text-decoration: underline; text-underline-offset: 3px; }
 .away-parks { min-width: 0; }
 .away-park { position: relative; isolation: isolate; min-width: 0; padding: 14px 16px; border-top: 1px solid var(--guide-line); border-left: 4px solid transparent; scroll-margin-top: 110px; }
 .away-park:last-child { border-bottom: 1px solid var(--guide-line); }

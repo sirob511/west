@@ -6,6 +6,7 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { teamLogoIds } from "@/data/team-logos";
 import map from "@/data/away-map.json";
+import { MapCredits } from "./MapCredits";
 
 type AwayPark = {
   id: string;
@@ -61,6 +62,7 @@ export function AwayBallparks({ parks }: { parks: AwayPark[] }) {
         <div className="away-map-art">
           <Image src="/illustrations/cactus-league-watercolor.webp" alt="Watercolor locator map of the Phoenix area. Sloan Park is in Mesa on the east side of the Valley, with other Cactus League ballparks spread through Mesa, Scottsdale, Tempe, Phoenix, Glendale, Peoria, Goodyear and Surprise." width={1400} height={900} sizes="(max-width: 900px) 100vw, 620px" loading="eager" />
           <span className="away-map-north" aria-label="North is up">N ↑</span>
+          <MapCredits href="/sources#away-ballparks" />
           <span className="away-origin" style={{ left: `${origin.x}%`, top: `${origin.y}%` }}><TeamLogo team="Chicago Cubs" /><span className="sr-only">Sloan Park, your starting point</span></span>
           <span className="away-city away-city-phoenix">Phoenix</span>
           <span className="away-city away-city-mesa">Mesa</span>
@@ -92,7 +94,6 @@ export function AwayBallparks({ parks }: { parks: AwayPark[] }) {
             <TeamLogos teams={current.teams} />
             <p><strong>{current.teams.join(" & ")}</strong><span>{current.name} · About {current.minutes} min drive · {current.miles} miles</span></p>
           </div>
-          <p className="away-map-credit">Illustrated regional locator. <ExternalLink compact href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</ExternalLink></p>
         </figcaption>
       </figure>
       <div className="away-parks" aria-label="Ballparks by driving time">

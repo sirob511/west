@@ -29,12 +29,12 @@ export const menuShortcuts: NavLink[] = [homeLink, scheduleLink, { href: "/sprin
 export const menuGroups: { title: string; links: NavLink[] }[] = [
   {
     title: "At the ballpark",
-    links: experiences.slice(0, 4).map(({ href, title }) => ({ href, label: title })),
+    links: experiences.slice(0, 3).map(({ href, title }) => ({ href, label: title })),
   },
   {
     title: "Around the park",
     links: [
-      ...experiences.slice(4, 6).map(({ href, title }) => ({ href, label: title })),
+      ...experiences.slice(3, 5).map(({ href, title }) => ({ href, label: title })),
       { href: "/beyond-baseball", label: "Beyond baseball" },
       { href: "/neighborhood", label: "Wrigleyville West map" },
     ],

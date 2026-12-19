@@ -42,7 +42,7 @@ export const experiences = [
   },
   {
     id: "family",
-    title: "Explore between games",
+    title: "Beyond baseball",
     short: "Between games",
     href: "/beyond-baseball",
     object: "transport",

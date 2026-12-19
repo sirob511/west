@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { MapCredits } from "./MapCredits";
 import { defaultLandmarks, type OrientationLandmark } from "@/data/guide-map";
 import { MapHotspots } from "./MapHotspots";
 
 export type { OrientationLandmark } from "@/data/guide-map";
 
 /** The single street-labeled artwork shared by the activity explorer and guides. */
-export function MapArtwork({ compact = false, linkAttribution = true }: { compact?: boolean; linkAttribution?: boolean }) {
+export function MapArtwork({ compact = false }: { compact?: boolean }) {
   return <>
     <Image src="/illustrations/sloan-neighborhood-landmarks.webp" alt="Illustrated map with three-dimensional ballpark and hotel landmarks: four west practice fields and two main practice fields are west of Sloan Park; the hotels and Riverview Lake are east. Rio Salado Parkway runs along the south edge." width={2064} height={762} sizes="(max-width: 1000px) 100vw, 1200px" loading={compact ? "lazy" : "eager"} />
     <span className="map-north" aria-label="North is up">N ↑</span>
@@ -26,7 +26,7 @@ export function MapArtwork({ compact = false, linkAttribution = true }: { compac
     <span className="map-site-note map-site-red">Red Lot</span>
     <span className="map-site-note map-site-blue">Blue Lot</span>
     <span className="map-site-note map-site-brown">Brown Lot</span>
-    <span className="map-attribution">{linkAttribution ? <ExternalLink compact href="https://www.openstreetmap.org/copyright">© OpenStreetMap</ExternalLink> : <a className="map-attribution-icon" href="/sources#osm" aria-label="Map credits: OpenStreetMap" title="Map credits">i</a>}</span>
+    <MapCredits />
   </>;
 }
 

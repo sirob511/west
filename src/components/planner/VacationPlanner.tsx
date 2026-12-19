@@ -285,7 +285,7 @@ export function VacationPlanner() {
                           day.
                         </p>
                         <Link href="/beyond-baseball">
-                          Explore between games →
+                          Beyond baseball →
                         </Link>
                       </>
                     )}
