@@ -11,26 +11,23 @@ import { pageMetadata } from "@/lib/meta";
 export const metadata = pageMetadata({ path: "/where-to-stay" });
 export default function StayPage() {
   return (
-    <div className="guide-wrap">
+    <div className="guide-wrap hotel-stay-guide">
       <JsonLd data={hotelsStructuredData()} />
       <header className="guide-opening">
-        <h1>Stay a short walk from Sloan Park.</h1>
-        <p>Courtyard and Sheraton are about 5 minutes away. Five more hotels are within about 30 minutes on foot.</p>
+        <h1>Hotels near Sloan Park</h1>
+        <p>Seven walkable hotels, about 5–30 minutes to First Base Gate.</p>
       </header>
-      <section className="guide-section" aria-labelledby="compare-hotel-walks">
-        <h2 id="compare-hotel-walks">Compare walks to First Base Gate</h2>
-        <ul className="advice-list">
+      <HotelMapGuide comparison={<section className="hotel-walk-comparison" aria-labelledby="compare-hotel-walks">
+        <h2 id="compare-hotel-walks">Walks to First Base Gate</h2>
+        <ul>
           {[...hotels].sort((a, b) => a.walk.minutes - b.walk.minutes).map((hotel) => (
             <li key={hotel.id}>
-              <Link href={`#hotel-${hotel.id}`}>{hotel.name}</Link>{" "}
-              <strong>· About {hotel.walk.minutes} min</strong><br />
-              {hotel.walkNote} {hotel.summary}
+              <Link href={`#hotel-${hotel.id}`}>{hotel.name}</Link>
+              <span>~{hotel.walk.minutes} min</span>
             </li>
           ))}
         </ul>
-        <p className="fine-print">Estimates are to the south entrance near First Base Gate. Allow extra time for street crossings and lines at the gate.</p>
-      </section>
-      <HotelMapGuide locations={hotelLocations} notes={hotelLocations.map((place) => {
+      </section>} locations={hotelLocations} notes={hotelLocations.map((place) => {
         const matching = hotels.filter((hotel) => hotel.locationId === place.id);
         return { locationId: place.id, content: <>
           <div className="hotel-note-heading">

@@ -1413,7 +1413,7 @@ p {
     width: calc(100% - 40px);
   }
   .header-inner {
-    height: 68px;
+    height: 56px;
   }
   .wordmark strong {
     font-size: 1.15rem;

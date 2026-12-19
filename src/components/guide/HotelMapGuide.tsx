@@ -8,10 +8,11 @@ import { HotelMapRoute } from "./HotelMapRoute";
 type HotelCard = { id: string; locationId: string; name: string; content: ReactNode };
 
 /** All hotel details stay visible. Map and card selection only adds emphasis. */
-export function HotelMapGuide({ locations, cards, notes, children }: {
+export function HotelMapGuide({ locations, cards, notes, comparison, children }: {
   locations: HotelMapLocation[];
   cards: HotelCard[];
   notes: { locationId: string; content: ReactNode }[];
+  comparison: ReactNode;
   children: ReactNode;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -87,7 +88,7 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
               />)}
             </svg>
             {locations.filter((place) => place.anchor).map((place) => <span key={place.id} className="hotel-map-anchor" data-active={selected === place.id} style={{ left: `${place.anchor!.x}%`, top: `${place.anchor!.y}%` }} aria-hidden="true" />)}
-            <span className="hotel-map-ballpark" aria-label="Sloan Park">S</span>
+            <span className="hotel-map-ballpark" role="img" aria-label="Sloan Park, home of the Chicago Cubs" />
             {locations.filter((place) => !place.edge).map(control)}
             {locations.filter((place) => place.marker).map((place) => <span
               key={place.id} className="hotel-map-pin hotel-map-static-pin" aria-hidden="true"
@@ -95,7 +96,7 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
             ><span className="hotel-map-number">{place.number}</span></span>)}
           </div>
           <div className="hotel-map-mapKey">
-            <span><b>S</b> Sloan Park</span>
+            <span>Sloan Park</span>
             {locations.filter((place) => !place.edge).map((place) => <span key={place.id}><b>{place.number}</b> {place.label} · ~{place.minutes} min</span>)}
           </div>
         </div>
@@ -129,6 +130,7 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
     <p className="sr-only hotel-map-status" role="status" aria-live="polite" aria-atomic="true">
       {selectedPlace ? `${selectedPlace.label}. About ${selectedPlace.minutes} minutes walking to Sloan Park.` : ""}
     </p>
+    {comparison}
     <div className="hotel-map-cards">
       {cards.map((card) => <section
         key={card.id} id={`hotel-${card.id}`} className="hotel-map-card"
