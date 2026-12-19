@@ -91,13 +91,26 @@
   .park-guide .game-day-tabs { display: block; padding-top: 8px; }
   .park-guide .game-tab-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 6px;
-    margin-bottom: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    margin-bottom: 8px;
     overflow: visible;
+    border-bottom: 1px solid var(--guide-line);
   }
-  .park-guide .game-tab-list button { min-height: 44px; padding: 5px 8px; }
-  .park-choice-label { font: 650 .875rem/1.2 var(--font-sans); }
+  .park-guide .game-tab-list button {
+    min-height: 44px;
+    padding: 3px 2px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    text-align: center;
+  }
+  .park-guide .game-tab-list button[aria-selected="true"] {
+    border-color: var(--color-terracotta);
+    background: #e8edde;
+    box-shadow: none;
+  }
+  .park-choice-label { font: 650 .75rem/1.15 var(--font-sans); }
   .park-choice-detail { display: none; }
   .park-guide .game-tab-panel { min-height: 0; }
   .park-guide .game-tab-panel:not([hidden]) { display: flex; flex-direction: column; }
