@@ -73,6 +73,7 @@ export type WalkableHotel = (typeof hotels)[number];
 export type HotelMapLocation = {
   id: string;
   number: number;
+  numberLabel?: string;
   label: string;
   minutes: number;
   edge?: "west" | "east";
@@ -88,8 +89,8 @@ export const hotelLocations: HotelMapLocation[] = [
   { id: "sheraton", number: 2, label: "Sheraton Mesa", minutes: walking.routes.sheraton.minutes, anchor: { x: 64.921, y: 51.91 }, marker: { x: 64.921, y: 22 } },
   { id: "hilton-garden", number: 3, label: "Hilton Garden Inn", minutes: walking.routes["hilton-garden"].minutes, edge: "west" },
   { id: "homewood", number: 4, label: "Homewood Suites", minutes: walking.routes.homewood.minutes, edge: "west" },
-  { id: "marketplace-hotels", number: 5, label: "Fairfield & TownePlace", minutes: walking.routes.fairfield.minutes, edge: "west" },
-  { id: "hyatt-place", number: 6, label: "Hyatt Place", minutes: walking.routes["hyatt-place"].minutes, edge: "east" },
+  { id: "marketplace-hotels", number: 5, numberLabel: "5–6", label: "Fairfield & TownePlace", minutes: walking.routes.fairfield.minutes, edge: "west" },
+  { id: "hyatt-place", number: 7, label: "Hyatt Place", minutes: walking.routes["hyatt-place"].minutes, edge: "east" },
 ];
 
 export const hotelWalkingMethod = walking.method;

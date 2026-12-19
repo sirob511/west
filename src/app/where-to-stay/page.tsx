@@ -44,7 +44,7 @@ export default function StayPage() {
         const matching = hotels.filter((hotel) => hotel.locationId === place.id);
         return { locationId: place.id, content: <>
           <div className="hotel-note-heading">
-            <h2><span className="hotel-map-number" aria-hidden="true">{place.number}</span>{matching.length === 1
+            <h2><span className="hotel-map-number" aria-hidden="true">{place.numberLabel ?? place.number}</span>{matching.length === 1
               ? <BookingLink id={matching[0].bookingId} className="hotel-note-title">{place.label}</BookingLink>
               : <span><BookingLink id="fairfield" className="hotel-note-title">Fairfield</BookingLink> &amp; <BookingLink id="towneplace" className="hotel-note-title">TownePlace</BookingLink></span>}</h2>
             <p><strong>~{place.minutes} min walk</strong> to Sloan Park</p>
@@ -57,11 +57,11 @@ export default function StayPage() {
             <ExternalLink href={hotelWalkingDirections(matching[0])} className="text-link">Walking directions</ExternalLink>
           </div>
         </> };
-      })} cards={hotels.map((hotel) => ({
+      })} cards={hotels.map((hotel, index) => ({
         id: hotel.id, locationId: hotel.locationId, name: hotel.name,
         content: <>
           <h2 id={`hotel-heading-${hotel.id}`}>
-            <span aria-hidden="true">{hotelLocations.find((place) => place.id === hotel.locationId)!.number}</span>
+            <span aria-hidden="true">{index + 1}</span>
             <BookingLink id={hotel.bookingId} className="hotel-title-link">
               <span className="hotel-name-full">{hotel.name}</span>
               <span className="hotel-name-short">{shortHotelNames[hotel.id]}</span>

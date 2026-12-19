@@ -33,7 +33,7 @@
 .hotel-map-anchor { position: absolute; width: 8px; height: 8px; border: 1px solid #faf8f0; border-radius: 50%; background: #284a3b; transform: translate(-50%, -50%); pointer-events: none; }
 .hotel-map-anchor[data-active="true"] { background: #a34f34; }
 .hotel-map-pin { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; transform: translate(-50%, -50%); background: transparent; border: 0; padding: 0; }
-.hotel-map-pin.hotel-map-mobile-pin, .hotel-map-mobile-note { display: none; }
+.hotel-map-pin.hotel-map-mobile-pin, .hotel-map-mobile-directions, .hotel-map-mobile-note { display: none; }
 .hotel-map-pin[aria-pressed="true"] .hotel-map-number { background: #a34f34; box-shadow: 0 0 0 2px #faf8f0, 0 0 0 4px #a34f34; }
 .hotel-map-spillover[aria-pressed="true"] .hotel-map-number { background: #a34f34; }
 .hotel-map-ballpark {
@@ -97,6 +97,33 @@
   .hotel-map-pin, .hotel-card-select { display: none; }
   .hotel-map-pin.hotel-map-mobile-pin { display: grid; }
   .hotel-map-pin.hotel-map-mobile-pin:focus-visible { border-radius: 50%; }
+  .hotel-map-mobile-directions {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .hotel-map-mobile-directions > div { display: flex; }
+  .hotel-map-mobile-direction {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    pointer-events: auto;
+  }
+  .hotel-map-mobile-direction .hotel-map-number {
+    width: auto;
+    min-width: 38px;
+    padding-inline: 4px;
+    border-radius: 4px;
+    white-space: nowrap;
+    font-size: .75rem;
+  }
+  .hotel-map-mobile-direction[aria-pressed="true"] .hotel-map-number { background: #a34f34; }
   .hotel-map-mobile-note:not(:empty) {
     display: block;
     margin-top: 6px;
@@ -148,3 +175,6 @@
   .hotel-map-card .hotel-links .text-link { min-height: 44px; }
   .hotel-map-figure { margin-bottom: 14px; }
 }
+
+.hotel-map-number { white-space: nowrap; }
+.hotel-map-spillover .hotel-map-number { min-width: 25px; width: auto; padding-inline: 2px; }

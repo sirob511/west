@@ -151,13 +151,21 @@ async function checkMobile(page) {
   assert.equal(await page.locator(".hotel-map-control:visible, .hotel-card-select:visible, .hotel-map-note:visible, .hotel-map-edges:visible, .hotel-map-route:visible").count(), 0, "Small screens show a static map, without desktop controls or arrows");
   assert.equal(await page.locator(".hotel-map-mobile-pin:visible").count(), 2, "Two nearby hotels have tappable numbered markers");
   const mobileNote = page.getByRole("region", { name: "Selected hotel" });
-  for (const label of ["Courtyard Mesa", "Sheraton Mesa"]) {
-    const marker = page.getByRole("button", { name: `View ${label} hotel details` });
+  assert.equal(await page.locator(".hotel-map-mobile-direction:visible").count(), 4, "Three west markers and one east marker show hotels beyond the map");
+  for (const [label, direction, heading] of [
+    ["Courtyard Mesa", "", "Courtyard Mesa"],
+    ["Sheraton Mesa", "", "Sheraton Mesa"],
+    ["Hilton Garden Inn", ", west of Sloan Park", "Hilton Garden Inn"],
+    ["Homewood Suites", ", west of Sloan Park", "Homewood Suites"],
+    ["Fairfield & TownePlace", ", west of Sloan Park", "Fairfield.*TownePlace"],
+    ["Hyatt Place", ", east of Sloan Park", "Hyatt Place"],
+  ]) {
+    const marker = page.getByRole("button", { name: `View ${label} hotel details${direction}` });
     await marker.scrollIntoViewIfNeeded();
     const beforeClick = await page.evaluate(() => ({ url: location.href, scroll: scrollY }));
     await marker.click();
     assert.equal(await marker.getAttribute("aria-pressed"), "true");
-    assert(await mobileNote.getByRole("heading", { name: new RegExp(label) }).isVisible());
+    assert(await mobileNote.getByRole("heading", { name: new RegExp(heading) }).isVisible());
     assert.deepEqual(await page.evaluate(() => ({ url: location.href, scroll: scrollY })), beforeClick, "Selecting a hotel leaves the URL and scroll position unchanged");
   }
   assert.equal(await page.locator('main section[id^="hotel-"]:visible').count(), 7);

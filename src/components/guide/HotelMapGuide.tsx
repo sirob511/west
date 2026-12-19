@@ -50,7 +50,7 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
     const position = place.marker ? { left: `${place.marker.x}%`, top: `${place.marker.y}%` } : undefined;
     const label = <>
       {place.edge && <HotelDirectionArrow direction={place.edge} className="hotel-map-arrow-art" />}
-      <span className="hotel-map-number" aria-hidden="true">{place.number}</span>
+      <span className="hotel-map-number" aria-hidden="true">{place.numberLabel ?? place.number}</span>
       {place.edge && <span className="hotel-map-spilloverLabel">
         <strong>{place.label}</strong>{" "}<span>~{place.minutes} min walk</span>
       </span>}
@@ -74,8 +74,25 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
     </div>;
   }
 
+  function mobileControl(place: HotelMapLocation) {
+    const edge = place.edge;
+    return <button
+      type="button" key={place.id}
+      className={edge ? "hotel-map-mobile-direction" : "hotel-map-pin hotel-map-mobile-pin"}
+      aria-label={`View ${place.label} hotel details${edge ? `, ${edge} of Sloan Park` : ""}`}
+      aria-pressed={mobileSelection === place.id}
+      aria-controls="hotel-map-mobile-note"
+      onClick={() => setMobileSelection(place.id)}
+      style={place.marker ? { left: `${place.marker.x}%`, top: `${place.marker.y}%` } : undefined}
+    >
+      <span className="hotel-map-number" aria-hidden="true">
+        {edge === "west" && "← "}{place.numberLabel ?? place.number}{edge === "east" && " →"}
+      </span>
+    </button>;
+  }
+
   return <div className="hotel-map-guide">
-    <noscript><style>{`.hotel-map-control, .hotel-map-mobile-pin, .hotel-card-select, .hotel-map-note { display: none !important; }`}</style></noscript>
+    <noscript><style>{`.hotel-map-control, .hotel-map-mobile-pin, .hotel-map-mobile-directions, .hotel-card-select, .hotel-map-note { display: none !important; }`}</style></noscript>
     <figure className="hotel-map-figure" aria-label="Hotels around Sloan Park">
       <div className="hotel-map-stage">
         <div className="hotel-map-artwork map-picture-column">
@@ -91,14 +108,11 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
             {locations.filter((place) => place.anchor).map((place) => <span key={place.id} className="hotel-map-anchor" data-active={selected === place.id} style={{ left: `${place.anchor!.x}%`, top: `${place.anchor!.y}%` }} aria-hidden="true" />)}
             <span className="hotel-map-ballpark" role="img" aria-label="Sloan Park, home of the Chicago Cubs" />
             {locations.filter((place) => !place.edge).map(control)}
-            {locations.filter((place) => place.marker).map((place) => <button
-              type="button" key={place.id} className="hotel-map-pin hotel-map-mobile-pin"
-              aria-label={`View ${place.label} hotel details`}
-              aria-pressed={mobileSelection === place.id}
-              aria-controls="hotel-map-mobile-note"
-              onClick={() => setMobileSelection(place.id)}
-              style={{ left: `${place.marker!.x}%`, top: `${place.marker!.y}%` }}
-            ><span className="hotel-map-number" aria-hidden="true">{place.number}</span></button>)}
+            {locations.filter((place) => place.marker).map(mobileControl)}
+            <div className="hotel-map-mobile-directions" aria-label="Hotels beyond the map">
+              <div>{locations.filter((place) => place.edge === "west").map(mobileControl)}</div>
+              <div>{locations.filter((place) => place.edge === "east").map(mobileControl)}</div>
+            </div>
           </div>
         </div>
         <div className="hotel-map-edges">
