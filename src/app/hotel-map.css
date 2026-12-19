@@ -116,8 +116,20 @@
     border-bottom: 1px solid var(--guide-line);
   }
   .hotel-map-direction-group {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
+    padding-inline: 2px;
+  }
+  .hotel-map-direction-group::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 6px 0;
+    border-radius: 16px;
+    background: #e9eddf;
+    pointer-events: none;
   }
   .hotel-map-edge-arrow {
     padding-inline: 4px;
