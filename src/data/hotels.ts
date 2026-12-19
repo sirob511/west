@@ -63,8 +63,9 @@ const hotelDetails: {
   },
 ];
 
-export const hotels = hotelDetails.map((hotel) => ({
+export const hotels = hotelDetails.map((hotel, index) => ({
   ...hotel,
+  number: index + 1,
   href: bookingLinks[hotel.bookingId].href,
   walk: walking.routes[hotel.id],
 }));

@@ -33,6 +33,7 @@ export default function StayPage() {
           {[...hotels].sort((a, b) => a.walk.minutes - b.walk.minutes).map((hotel) => (
             <li key={hotel.id}>
               <Link href={`#hotel-${hotel.id}`}>
+                <span className="hotel-walk-number" aria-hidden="true">{hotel.number}</span>
                 <span className="hotel-name-full">{hotel.name}</span>
                 <span className="hotel-name-short">{shortHotelNames[hotel.id]}</span>
               </Link>
@@ -57,11 +58,11 @@ export default function StayPage() {
             <ExternalLink href={hotelWalkingDirections(matching[0])} className="text-link">Walking directions</ExternalLink>
           </div>
         </> };
-      })} cards={hotels.map((hotel, index) => ({
+      })} cards={hotels.map((hotel) => ({
         id: hotel.id, locationId: hotel.locationId, name: hotel.name,
         content: <>
           <h2 id={`hotel-heading-${hotel.id}`}>
-            <span aria-hidden="true">{index + 1}</span>
+            <span aria-hidden="true">{hotel.number}</span>
             <BookingLink id={hotel.bookingId} className="hotel-title-link">
               <span className="hotel-name-full">{hotel.name}</span>
               <span className="hotel-name-short">{shortHotelNames[hotel.id]}</span>

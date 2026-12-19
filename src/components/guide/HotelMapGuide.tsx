@@ -86,7 +86,7 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
       style={place.marker ? { left: `${place.marker.x}%`, top: `${place.marker.y}%` } : undefined}
     >
       <span className="hotel-map-number" aria-hidden="true">
-        {edge === "west" && "← "}{place.numberLabel ?? place.number}{edge === "east" && " →"}
+        {place.numberLabel ?? place.number}
       </span>
     </button>;
   }
@@ -109,9 +109,15 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
             <span className="hotel-map-ballpark" role="img" aria-label="Sloan Park, home of the Chicago Cubs" />
             {locations.filter((place) => !place.edge).map(control)}
             {locations.filter((place) => place.marker).map(mobileControl)}
-            <div className="hotel-map-mobile-directions" aria-label="Hotels beyond the map">
-              <div>{locations.filter((place) => place.edge === "west").map(mobileControl)}</div>
-              <div>{locations.filter((place) => place.edge === "east").map(mobileControl)}</div>
+            <div className="hotel-map-mobile-directions" role="group" aria-label="Hotels beyond the map">
+              <div className="hotel-map-direction-group">
+                <span className="hotel-map-edge-arrow" aria-hidden="true">←</span>
+                {locations.filter((place) => place.edge === "west").map(mobileControl)}
+              </div>
+              <div className="hotel-map-direction-group">
+                {locations.filter((place) => place.edge === "east").map(mobileControl)}
+                <span className="hotel-map-edge-arrow" aria-hidden="true">→</span>
+              </div>
             </div>
           </div>
         </div>
