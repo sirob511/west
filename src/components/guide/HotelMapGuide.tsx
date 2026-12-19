@@ -90,10 +90,12 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
             {locations.filter((place) => place.anchor).map((place) => <span key={place.id} className="hotel-map-anchor" data-active={selected === place.id} style={{ left: `${place.anchor!.x}%`, top: `${place.anchor!.y}%` }} aria-hidden="true" />)}
             <span className="hotel-map-ballpark" role="img" aria-label="Sloan Park, home of the Chicago Cubs" />
             {locations.filter((place) => !place.edge).map(control)}
-            {locations.filter((place) => place.marker).map((place) => <span
-              key={place.id} className="hotel-map-pin hotel-map-static-pin" aria-hidden="true"
+            {locations.filter((place) => place.marker).map((place) => <a
+              key={place.id} className="hotel-map-pin hotel-map-static-pin"
+              href={`#hotel-${place.id}`}
+              aria-label={`View ${place.label} hotel details`}
               style={{ left: `${place.marker!.x}%`, top: `${place.marker!.y}%` }}
-            ><span className="hotel-map-number">{place.number}</span></span>)}
+            ><span className="hotel-map-number" aria-hidden="true">{place.number}</span></a>)}
           </div>
         </div>
         <div className="hotel-map-edges">

@@ -150,6 +150,14 @@ async function checkDesktop(page, width, height) {
 async function checkMobile(page) {
   assert.equal(await page.locator(".hotel-map-control:visible, .hotel-card-select:visible, .hotel-map-note:visible, .hotel-map-edges:visible, .hotel-map-route:visible").count(), 0, "Small screens show a static map, without desktop controls or arrows");
   assert.equal(await page.locator(".hotel-map-static-pin:visible").count(), 2, "Two nearby hotels retain static numbered markers");
+  for (const [label, id] of [["Courtyard Mesa", "courtyard"], ["Sheraton Mesa", "sheraton"]]) {
+    await page.getByRole("link", { name: `View ${label} hotel details` }).click();
+    assert.equal(new URL(page.url()).hash, `#hotel-${id}`);
+    assert(await page.locator(`#hotel-${id}`).evaluate((el) => {
+      const bounds = el.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.top < innerHeight;
+    }), "Mobile hotspot brings its hotel card into view");
+  }
   assert.equal(await page.locator('main section[id^="hotel-"]:visible').count(), 7);
   const before = await page.locator('.hotel-map-control[aria-pressed="true"]').evaluateAll((els) => els.map((el) => el.id));
   await page.locator("#hotel-hyatt-place h2 a").focus();

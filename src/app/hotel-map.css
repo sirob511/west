@@ -96,6 +96,8 @@
   .hotel-map-edges, .hotel-map-note, .hotel-map-route, .hotel-map-status,
   .hotel-map-pin, .hotel-card-select { display: none; }
   .hotel-map-pin.hotel-map-static-pin { display: grid; }
+  .hotel-map-pin.hotel-map-static-pin:focus-visible { border-radius: 50%; }
+  .hotel-map-card:target { border-left-color: #a34f34; }
   .hotel-map-leaders line[data-active="true"] { stroke: #284a3b; stroke-width: 2; }
   .hotel-map-anchor[data-active="true"] { background: #284a3b; }
   .hotel-map-card[data-active="true"] { background: transparent; border-color: #d4d9cb; }
