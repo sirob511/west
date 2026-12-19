@@ -73,6 +73,19 @@
 .hotel-map-note-empty { align-self: start; padding-inline: 6px; }
 .hotel-map-note-empty p { font-size: .875rem; line-height: 1.5; color: #59645a; }
 @media (min-width: 1101px) {
+  body:has(.hotel-stay-guide) .header-inner { height: 64px; }
+  .hotel-stay-guide .guide-opening { padding-block: 16px 14px; }
+  .hotel-stay-guide .guide-opening h1 {
+    margin-bottom: 4px;
+    font-size: clamp(2rem, 2.3vw, 2.65rem);
+    line-height: 1.1;
+  }
+  .hotel-stay-guide .guide-opening > p {
+    color: #284a3b;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
   .hotel-map-ballpark { width: 42px; height: 42px; background-size: 34px; }
   .hotel-map-note-panel .hotel-note-heading { gap: 4px; }
   .hotel-map-note-panel .hotel-note-fact { margin: 6px 0; }
