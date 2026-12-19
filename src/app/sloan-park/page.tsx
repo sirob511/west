@@ -63,20 +63,6 @@ export default function SloanParkPage() {
               </div>
             </>,
           },
-          {
-            id: "beyond-game", label: "Before & after", detail: "Practice, shopping & a meal",
-            content: <>
-              <header className="park-answer">
-                <h2>Practice before the game. A meal afterward.</h2>
-                <p>The practice fields are west of the park; Courtyard and Sheraton are just east. Leave your shop visit until you’re inside the ballpark.</p>
-              </header>
-              <SloanParkPlan view="beyond-game" />
-              <div className="park-support">
-                <p><strong>Trying for an autograph?</strong> Allow time before the game near Field 1 or the Home Plate Gate area. <Link href="/autographs">Autographs</Link></p>
-                <p><strong>More time to explore?</strong> Riverview Park’s lake and playground are east of the hotels. <Link href="/beyond-baseball">Beyond baseball</Link></p>
-              </div>
-            </>,
-          },
         ]} />
         <section className="park-faq" id="faq" aria-labelledby="park-faq-title">
           <h2 id="park-faq-title">A few more questions</h2>
