@@ -83,7 +83,7 @@ try {
   await page.locator('.atlas-place .map-place-fact[data-active="true"]').getByRole("link", { name: "Practice times & access", exact: true }).click();
   await page.waitForURL(base + "/watch-practice");
   await assertSeasonNotice(page);
-  assert.match(await page.locator("h1:visible").innerText(), /Yes, you can watch Cubs practice/);
+  assert.match(await page.locator("h1:visible").innerText(), /watch Cubs practice/i);
   for (const street of ["Clark St.", "Rio Salado Parkway", "Cubs Way", "Dobson Rd."]) {
     assert(await page.locator(".map-road:visible").filter({ hasText: street }).isVisible(), `Street label ${street}`);
   }

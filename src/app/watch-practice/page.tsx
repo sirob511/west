@@ -9,7 +9,9 @@ export const metadata = pageMetadata({ path: "/watch-practice" });
 export default function PracticePage() {
   return (
     <div className="guide-wrap field-guide practice-guide">
-      <header className="guide-opening"><h1>Yes, you can watch Cubs practice.</h1></header>
+      <header className="guide-opening">
+        <h1><span className="practice-title-desktop">Yes, you can watch Cubs practice.</span><span className="practice-title-mobile">Watch Cubs practice</span></h1>
+      </header>
       <section aria-label="Practice fields">
         <span id="west-fields" className="map-guide-anchor" />
         <span id="main-fields" className="map-guide-anchor" />
@@ -17,7 +19,7 @@ export default function PracticePage() {
       </section>
       <div className="map-guide-support">
         <section aria-labelledby="practice-when">
-          <h2 id="practice-when">When</h2>
+          <h2 id="practice-when">When to watch</h2>
           <p>Check the <ExternalLink href="https://www.mlb.com/cubs/sloan-park/schedule/practice">daily workout schedule</ExternalLink> for your visit. Times and field assignments vary by day.</p>
           <p className="season-note">{activityMapNotes.practice} <Link href="/spring-training/2027/updates">Spring training status</Link>.</p>
           <article><h3>Before a game</h3><p>Leave time to walk back to Sloan Park before first pitch. A game ticket doesn’t guarantee the practice fields will be open.</p></article>
