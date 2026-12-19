@@ -22,7 +22,7 @@ export default function AutographsPage() {
       </section>
       <div className="map-guide-support">
         <section aria-labelledby="autograph-when">
-          <h2 id="autograph-when">When</h2>
+          <h2 id="autograph-when">When to go</h2>
           <p><strong>Before a home game,</strong> as players head from practice to Sloan Park. There is no scheduled signing time.</p>
           <p>For Field 1, check the <ExternalLink href="https://www.mlb.com/cubs/sloan-park/schedule/practice">daily workout schedule</ExternalLink> and ask staff about access.</p>
           <p className="season-note">{activityMapNotes.autographs} <Link href="/spring-training/2027/updates">Spring training status</Link>.</p>

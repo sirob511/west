@@ -98,14 +98,14 @@
 @media (max-width: 760px) {
   .practice-title-desktop { display: none; }
   .practice-title-mobile { display: inline; }
-  .practice-guide .guide-opening { padding-block: 12px 10px; }
-  .practice-guide .guide-opening h1 { font-size: clamp(1.5rem, 6vw, 1.85rem); line-height: 1.1; }
-  .practice-guide .map-guide-layout { gap: 12px; }
-  .practice-guide .map-place-facts { gap: 3px; padding-top: 8px; }
-  .practice-guide .map-place-fact { padding: 7px 9px; }
-  .practice-guide .map-place-fact :is(h2, h3) { font-size: 1.125rem; gap: 7px; margin-bottom: 3px; }
-  .practice-guide .map-fact-number { width: 20px; height: 20px; }
-  .practice-guide .map-place-fact p { font-size: .875rem; line-height: 1.4; margin: 0; }
-  .practice-guide .map-guide-support { margin-top: 12px; padding-top: 10px; }
-  .practice-guide .map-guide-support h2 { margin-bottom: 6px; }
+  :is(.practice-guide, .autograph-guide) .guide-opening { padding-block: 12px 10px; }
+  :is(.practice-guide, .autograph-guide) .guide-opening h1 { font-size: clamp(1.5rem, 6vw, 1.85rem); line-height: 1.1; }
+  :is(.practice-guide, .autograph-guide) .map-guide-layout { gap: 12px; }
+  :is(.practice-guide, .autograph-guide) .map-place-facts { gap: 3px; padding-top: 8px; }
+  :is(.practice-guide, .autograph-guide) .map-place-fact { padding: 7px 9px; }
+  :is(.practice-guide, .autograph-guide) .map-place-fact :is(h2, h3) { font-size: 1.125rem; gap: 7px; margin-bottom: 3px; }
+  :is(.practice-guide, .autograph-guide) .map-fact-number { width: 20px; height: 20px; }
+  :is(.practice-guide, .autograph-guide) .map-place-fact p { font-size: .875rem; line-height: 1.4; margin: 0; }
+  :is(.practice-guide, .autograph-guide) .map-guide-support { margin-top: 12px; padding-top: 10px; }
+  :is(.practice-guide, .autograph-guide) .map-guide-support h2 { margin-bottom: 6px; }
 }
