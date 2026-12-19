@@ -103,3 +103,25 @@ test('Vercel host filter drops page views and custom events without changing eve
   }
  }
 });
+
+test('hotel link clicks report the hotel and provider while ticket links are excluded', () => {
+ const events = [];
+ const create = (type, props) => ({type, props});
+ const links = {
+  courtyard: {href: 'https://example.com/courtyard', provider: 'Marriott', affiliate: false},
+  tickets: {href: 'https://example.com/tickets', provider: 'Cubs', affiliate: false},
+ };
+ const {BookingLink} = loadTypescript('src/components/ui/BookingLink.tsx', {
+  'react/jsx-runtime': {jsx: create, jsxs: create},
+  '@vercel/analytics': {track: (...event) => events.push(JSON.stringify(event))},
+  '@/lib/analytics-safety': {trackBestEffort},
+  '@/components/ui/ExternalLink': {ExternalLink: 'ExternalLink'},
+  '@/data/booking': {bookingLinks: links},
+ });
+ for (const id of ['courtyard', 'tickets']) {
+  const link = BookingLink({id, children: 'Open'}).props.children[0];
+  assert.equal(link.props.href, links[id].href);
+  link.props.onClick();
+ }
+ assert.deepEqual(events, [JSON.stringify(['hotel_booking_click', {hotel: 'courtyard', provider: 'Marriott'}])]);
+});

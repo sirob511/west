@@ -64,7 +64,7 @@ async function checkListings(page) {
     const directions = new URL(await card.getByRole("link", { name: /Walking directions/ }).getAttribute("href"));
     assert.equal(directions.searchParams.get("travelmode"), "walking");
     assert.equal(directions.searchParams.get("destination"), `${walking.destination.lat},${walking.destination.lng}`);
-    assert.equal(await card.locator("h2 a").getAttribute("href"), await card.getByRole("link", { name: /Rooms & dates/ }).getAttribute("href"));
+    assert.equal(await card.locator("h2 a").getAttribute("href"), await card.getByRole("link", { name: /Check availability/ }).getAttribute("href"));
   }
 }
 
@@ -73,7 +73,7 @@ async function checkDesktop(page, width, height) {
   const controls = page.locator(".hotel-map-control:visible");
   assert.equal(await controls.count(), 6);
   assert.equal(await page.locator(".hotel-map-arrow-art:visible").count(), 4);
-  assert.equal(await page.locator(".hotel-map-static-pin:visible").count(), 0);
+  assert.equal(await page.locator(".hotel-map-mobile-pin:visible").count(), 0);
   assert(await controls.evaluateAll((elements) => {
     const boxes = elements.map((el) => el.getBoundingClientRect());
     return boxes.every((box, i) => box.width >= 44 && box.height >= 44 && boxes.slice(i + 1).every((other) =>
@@ -149,7 +149,17 @@ async function checkDesktop(page, width, height) {
 
 async function checkMobile(page) {
   assert.equal(await page.locator(".hotel-map-control:visible, .hotel-card-select:visible, .hotel-map-note:visible, .hotel-map-edges:visible, .hotel-map-route:visible").count(), 0, "Small screens show a static map, without desktop controls or arrows");
-  assert.equal(await page.locator(".hotel-map-static-pin:visible").count(), 2, "Two nearby hotels retain static numbered markers");
+  assert.equal(await page.locator(".hotel-map-mobile-pin:visible").count(), 2, "Two nearby hotels have tappable numbered markers");
+  const mobileNote = page.getByRole("region", { name: "Selected hotel" });
+  for (const label of ["Courtyard Mesa", "Sheraton Mesa"]) {
+    const marker = page.getByRole("button", { name: `View ${label} hotel details` });
+    await marker.scrollIntoViewIfNeeded();
+    const beforeClick = await page.evaluate(() => ({ url: location.href, scroll: scrollY }));
+    await marker.click();
+    assert.equal(await marker.getAttribute("aria-pressed"), "true");
+    assert(await mobileNote.getByRole("heading", { name: new RegExp(label) }).isVisible());
+    assert.deepEqual(await page.evaluate(() => ({ url: location.href, scroll: scrollY })), beforeClick, "Selecting a hotel leaves the URL and scroll position unchanged");
+  }
   assert.equal(await page.locator('main section[id^="hotel-"]:visible').count(), 7);
   const before = await page.locator('.hotel-map-control[aria-pressed="true"]').evaluateAll((els) => els.map((el) => el.id));
   await page.locator("#hotel-hyatt-place h2 a").focus();
@@ -365,7 +375,7 @@ try {
     if (width > 1100) {
       await staticPage.locator('figure a[href="#hotel-hyatt-place"]').click();
       assert(staticPage.url().endsWith("#hotel-hyatt-place"));
-    } else assert.equal(await staticPage.locator(".hotel-map-static-pin:visible").count(), 2);
+    } else assert.equal(await staticPage.locator(".hotel-map-mobile-pin:visible").count(), 0);
   }
   assert.deepEqual(errors, [], "No browser errors");
   console.log(`${engine}: Keyboard, accessibility, route raster, responsive resize and no-JavaScript checks pass`);

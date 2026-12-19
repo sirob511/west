@@ -8,20 +8,22 @@ import { HotelMapRoute } from "./HotelMapRoute";
 type HotelCard = { id: string; locationId: string; name: string; content: ReactNode };
 
 /** All hotel details stay visible. Map and card selection only adds emphasis. */
-export function HotelMapGuide({ locations, cards, notes, children }: {
+export function HotelMapGuide({ locations, cards, notes, comparison, children }: {
   locations: HotelMapLocation[];
   cards: HotelCard[];
   notes: { locationId: string; content: ReactNode }[];
+  comparison: ReactNode;
   children: ReactNode;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(0);
+  const [mobileSelection, setMobileSelection] = useState<string | null>(null);
+  const mobileNote = notes.find((note) => note.locationId === mobileSelection);
   const controls = useRef<(HTMLButtonElement | null)[]>([]);
   const selectedPlace = locations.find((place) => place.id === selected);
 
   function select(locationId: string, replay = false) {
-    // Narrow layouts are a static map and ordinary hotel listings. Keep focus
-    // on their links from changing a hidden desktop selection or animation.
+    // Focusing a hotel card on mobile must not change the desktop selection.
     if (!window.matchMedia("(min-width: 1101px)").matches) return;
     setSelected(locationId);
     if (replay) setDrawing((previous) => previous + 1);
@@ -73,7 +75,7 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
   }
 
   return <div className="hotel-map-guide">
-    <noscript><style>{`.hotel-map-control, .hotel-card-select, .hotel-map-note { display: none !important; }`}</style></noscript>
+    <noscript><style>{`.hotel-map-control, .hotel-map-mobile-pin, .hotel-card-select, .hotel-map-note { display: none !important; }`}</style></noscript>
     <figure className="hotel-map-figure" aria-label="Hotels around Sloan Park">
       <div className="hotel-map-stage">
         <div className="hotel-map-artwork map-picture-column">
@@ -87,16 +89,16 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
               />)}
             </svg>
             {locations.filter((place) => place.anchor).map((place) => <span key={place.id} className="hotel-map-anchor" data-active={selected === place.id} style={{ left: `${place.anchor!.x}%`, top: `${place.anchor!.y}%` }} aria-hidden="true" />)}
-            <span className="hotel-map-ballpark" aria-label="Sloan Park">S</span>
+            <span className="hotel-map-ballpark" role="img" aria-label="Sloan Park, home of the Chicago Cubs" />
             {locations.filter((place) => !place.edge).map(control)}
-            {locations.filter((place) => place.marker).map((place) => <span
-              key={place.id} className="hotel-map-pin hotel-map-static-pin" aria-hidden="true"
+            {locations.filter((place) => place.marker).map((place) => <button
+              type="button" key={place.id} className="hotel-map-pin hotel-map-mobile-pin"
+              aria-label={`View ${place.label} hotel details`}
+              aria-pressed={mobileSelection === place.id}
+              aria-controls="hotel-map-mobile-note"
+              onClick={() => setMobileSelection(place.id)}
               style={{ left: `${place.marker!.x}%`, top: `${place.marker!.y}%` }}
-            ><span className="hotel-map-number">{place.number}</span></span>)}
-          </div>
-          <div className="hotel-map-mapKey">
-            <span><b>S</b> Sloan Park</span>
-            {locations.filter((place) => !place.edge).map((place) => <span key={place.id}><b>{place.number}</b> {place.label} · ~{place.minutes} min</span>)}
+            ><span className="hotel-map-number" aria-hidden="true">{place.number}</span></button>)}
           </div>
         </div>
         <div className="hotel-map-edges">
@@ -125,10 +127,14 @@ export function HotelMapGuide({ locations, cards, notes, children }: {
           </div>)}
         </div>
       </div>
+      <div id="hotel-map-mobile-note" className="hotel-map-mobile-note" role="region" aria-label="Selected hotel" aria-live="polite">
+        {mobileNote?.content}
+      </div>
     </figure>
     <p className="sr-only hotel-map-status" role="status" aria-live="polite" aria-atomic="true">
       {selectedPlace ? `${selectedPlace.label}. About ${selectedPlace.minutes} minutes walking to Sloan Park.` : ""}
     </p>
+    {comparison}
     <div className="hotel-map-cards">
       {cards.map((card) => <section
         key={card.id} id={`hotel-${card.id}`} className="hotel-map-card"

@@ -9,15 +9,38 @@ import { hotels, hotelLocations, hotelWalkingDirections } from "@/data/hotels";
 import { hotelsStructuredData } from "@/lib/structured-data";
 import { pageMetadata } from "@/lib/meta";
 export const metadata = pageMetadata({ path: "/where-to-stay" });
+const shortHotelNames: Record<(typeof hotels)[number]["id"], string> = {
+  courtyard: "Courtyard Mesa",
+  sheraton: "Sheraton Mesa",
+  "hilton-garden": "Hilton Garden Inn",
+  homewood: "Homewood Suites",
+  fairfield: "Fairfield Inn",
+  towneplace: "TownePlace Suites",
+  "hyatt-place": "Hyatt Place",
+};
+
 export default function StayPage() {
   return (
-    <div className="guide-wrap">
+    <div className="guide-wrap hotel-stay-guide">
       <JsonLd data={hotelsStructuredData()} />
       <header className="guide-opening">
-        <h1>Stay a short walk from Sloan Park.</h1>
-        <p>Courtyard and Sheraton are about 5 minutes away. Five more hotels are within about 30 minutes on foot.</p>
+        <h1>Hotels near Sloan Park</h1>
+        <p>Seven walkable hotels, about 5–30 minutes to First Base Gate.</p>
       </header>
-      <HotelMapGuide locations={hotelLocations} notes={hotelLocations.map((place) => {
+      <HotelMapGuide comparison={<section className="hotel-walk-comparison" aria-labelledby="compare-hotel-walks">
+        <h2 id="compare-hotel-walks">Walks to First Base Gate</h2>
+        <ul>
+          {[...hotels].sort((a, b) => a.walk.minutes - b.walk.minutes).map((hotel) => (
+            <li key={hotel.id}>
+              <Link href={`#hotel-${hotel.id}`}>
+                <span className="hotel-name-full">{hotel.name}</span>
+                <span className="hotel-name-short">{shortHotelNames[hotel.id]}</span>
+              </Link>
+              <span>~{hotel.walk.minutes} min</span>
+            </li>
+          ))}
+        </ul>
+      </section>} locations={hotelLocations} notes={hotelLocations.map((place) => {
         const matching = hotels.filter((hotel) => hotel.locationId === place.id);
         return { locationId: place.id, content: <>
           <div className="hotel-note-heading">
@@ -39,19 +62,22 @@ export default function StayPage() {
         content: <>
           <h2 id={`hotel-heading-${hotel.id}`}>
             <span aria-hidden="true">{hotelLocations.find((place) => place.id === hotel.locationId)!.number}</span>
-            <BookingLink id={hotel.bookingId} className="hotel-title-link">{hotel.name}</BookingLink>
+            <BookingLink id={hotel.bookingId} className="hotel-title-link">
+              <span className="hotel-name-full">{hotel.name}</span>
+              <span className="hotel-name-short">{shortHotelNames[hotel.id]}</span>
+            </BookingLink>
           </h2>
           <p className="hotel-walk"><strong>~{hotel.walk.minutes} min walk</strong> to Sloan Park · {hotel.walk.miles.toFixed(1)} miles</p>
           <p>{hotel.summary}</p>
           <p>{hotel.walkNote}</p>
           <p className="hotel-address">{hotel.address}</p>
           <div className="hotel-links">
-            <BookingLink id={hotel.bookingId}>Rooms & dates</BookingLink>
+            <BookingLink id={hotel.bookingId}>Check availability</BookingLink>
             <ExternalLink href={hotelWalkingDirections(hotel)} className="text-link">Walking directions</ExternalLink>
           </div>
         </>,
       }))}>
-        <MapArtwork />
+        <MapArtwork linkAttribution={false} />
       </HotelMapGuide>
       <p className="fine-print">Walking estimates use mapped pedestrian routes at 3 mph, rounded up to 5 minutes. Allow extra time for crossings, heat and entering the park. The west-side routes follow Rio Salado Parkway through the Loop 101 interchange.</p>
       <section className="guide-section answer-details">

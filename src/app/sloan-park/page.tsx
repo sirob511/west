@@ -22,6 +22,7 @@ export default function SloanParkPage() {
         <nav className="park-header-links" aria-label="Sloan Park tickets and dates">
           <BookingLink id="tickets" className="text-link">Official tickets</BookingLink>
           <Link href="/spring-training/2027">2027 dates</Link>
+          <Link href="/where-to-stay">Walkable hotels</Link>
         </nav>
       </header>
       <div className="guide-wrap">
@@ -31,7 +32,7 @@ export default function SloanParkPage() {
             content: <>
               <header className="park-answer">
                 <h2>Start with Infield Reserved for shade.</h2>
-                <p>Choose Infield Box to be close to the action, or the lawn for a blanket on the grass. Shade changes with your seat, date and start time.</p>
+                <p>Choose Infield Box to be close to the action, or the lawn for a blanket on the grass. For early afternoon games, compare upper infield rows on the seat map before buying. Shade can reach some outfield seats later in the game.</p>
               </header>
               <SloanParkPlan view="seating" />
               <div className="park-support">
@@ -44,8 +45,8 @@ export default function SloanParkPage() {
             id: "layout", label: "Arriving", detail: "Gates, parking & rides",
             content: <>
               <header className="park-answer">
-                <h2>Be at the gate 90 minutes before first pitch.</h2>
-                <p>That’s when gates open. It gives you time to find your seat, get food or claim a spot on the lawn.</p>
+                <h2>Parking and directions to Sloan Park</h2>
+                <p><strong>2330 W. Rio Salado Parkway, Mesa, AZ 85201.</strong> Gates open 90 minutes before first pitch. Confirm game-day parking and shuttle details with the Cubs before you go.</p>
               </header>
               <dl className="park-essentials" id="at-a-glance">
                 <div><dt>Driving</dt><dd>$12–$20 parking <small>per car · {POLICY_SEASON} rates</small></dd></div>
@@ -53,7 +54,7 @@ export default function SloanParkPage() {
               </dl>
               <SloanParkPlan view="layout" />
               <div className="park-support">
-                <p><strong>2330 W. Rio Salado Parkway, Mesa.</strong> Parking lots open four hours before the game. Pay by card or mobile wallet. Accessible parking is in the Blue and Yellow Lots. For accessible golf-cart pickup, use the Orange, Yellow or Purple Lot.</p>
+                <p>Parking lots open four hours before the game. Pay by card or mobile wallet. Accessible parking is in the Blue and Yellow Lots. For accessible golf-cart pickup, use the Orange, Yellow or Purple Lot.</p>
                 <nav className="park-links" aria-label="Arrival information">
                   <ExternalLink href="https://www.google.com/maps/dir/?api=1&destination=Sloan+Park+Mesa+Arizona">Directions</ExternalLink>
                   <ExternalLink href="https://www.mlb.com/cubs/sloan-park/transportation">Parking & shuttle map</ExternalLink>

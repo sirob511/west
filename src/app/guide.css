@@ -313,7 +313,7 @@
 .dog-policy-note { font-size: .875rem !important; margin-top: 12px; }
 .dog-policy-note a { text-decoration: underline; }
 @media (max-width: 700px) {
-  .season-banner > a { align-items: start; padding-block: 9px; font-size: .75rem; gap: 14px; }
+  .season-banner > a { align-items: center; padding-block: 6px; font-size: .75rem; gap: 8px; }
   .season-banner-link { white-space: nowrap; }
   .season-banner-date { display: block; font-size: .6875rem; text-decoration: none; }
   .home-opener { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; padding-block: 14px; }
