@@ -202,5 +202,9 @@
   .hotel-map-figure { margin-bottom: 14px; }
 }
 
+@media (max-width: 360px) {
+  .hotel-map-direction-group { padding-inline: 2px; }
+  .hotel-map-edge-arrow { padding-inline: 2px; }
+}
 .hotel-map-number { white-space: nowrap; }
 .hotel-map-spillover .hotel-map-number { min-width: 25px; width: auto; padding-inline: 2px; }
