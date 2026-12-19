@@ -25,7 +25,7 @@ export default function StayPage() {
       <JsonLd data={hotelsStructuredData()} />
       <header className="guide-opening">
         <h1>Hotels near Sloan Park</h1>
-        <p>Seven walkable hotels, about 5–30 minutes to First Base Gate.</p>
+        <p>7 hotels · 5–30 min walk</p>
       </header>
       <HotelMapGuide comparison={<section className="hotel-walk-comparison" aria-labelledby="compare-hotel-walks">
         <h2 id="compare-hotel-walks">Walks to First Base Gate</h2>
