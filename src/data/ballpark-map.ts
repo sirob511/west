@@ -30,7 +30,7 @@ export const parkMapPlaces: Record<ParkMapView, readonly OrientationLandmark[]> 
     { number: 1, label: "Practice fields", x: 18, y: 48,
       description: "Start west of Clark Street before the game. Check that morning’s workout schedule and public access.", href: "/watch-practice", linkLabel: "Watch practice" },
     { number: 2, label: "Cubs shop", x: 61, y: 64,
-      description: "Inside Right Field Gate. On game days, visit after entering with your ticket.", href: "/gear", linkLabel: "Cubs gear" },
+      description: "Inside Right Field Gate. On game days, visit after entering with your ticket." },
     { number: 3, label: "Hotel dining", x: 81, y: 57,
       description: "Courtyard Bistro for breakfast; Sheraton’s Stats Sports Grill for dinner. Both hotels are beside the ballpark.", href: "/food-and-drink", linkLabel: "Eat & drink" },
   ],

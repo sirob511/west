@@ -11,12 +11,12 @@ import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
 import { SeasonNotice } from "@/components/layout/SeasonNotice";
 import { MapHotspots } from "./MapHotspots";
 
-const activities = experiences.slice(0, 6);
+const activities = experiences.slice(0, 5);
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
-/** The same place, explored through six experiences. Ordinary guide links are
+/** The same place, explored through five experiences. Ordinary guide links are
  * the server-rendered fallback; hydration adds only local map selection. */
 export function ExploreGuide({ mapArtwork }: { mapArtwork: ReactNode }) {
   const [selected, setSelected] = useState<GuideActivityId>("game");

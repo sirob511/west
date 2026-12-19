@@ -28,11 +28,10 @@ export function ExternalLink({
       ].join(" ")}
     >
       {children}
-      <span className="external-link-cue" aria-hidden="true">
+      <span className={compact ? "external-link-cue external-link-cue-compact" : "external-link-cue"} aria-hidden="true">
         <svg viewBox="0 0 16 16" fill="none" focusable="false">
           <path d="M5 3h8v8M13 3 3 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        {!compact && <span>External</span>}
       </span>
       <span className="sr-only"> ({externalWarning})</span>
     </a>

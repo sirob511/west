@@ -115,42 +115,6 @@ export const guides: Record<string, Guide> = {
       },
     ],
   },
-  gear: {
-    id: "gear",
-    object: "gear",
-    label: "Cubs gear at Sloan Park",
-    title: "Cubs gear at Sloan Park",
-    description:
-      "Find the Cubs store inside Sloan Park’s Right Field Gate, with game-day shopping advice and tips for bringing an autograph item.",
-    answer: "The ballpark store is inside Right Field Gate.",
-    sections: [
-      {
-        title: "Shopping during a game",
-        body: "Head to Right Field Gate for the ballpark store. Ask the store about a particular jersey, size or collectible.",
-        link: { href: "/sloan-park#layout", label: "Ballpark gates" },
-      },
-      {
-        title: "Visiting without a game ticket",
-        body: "Contact the store for non-game-day hours and entry arrangements before making a separate trip.",
-        link: {
-          href: "https://www.mlb.com/cubs/sloan-park/guide",
-          label: "Official visitor guide",
-        },
-      },
-    ],
-    faqs: [
-      {
-        q: "Should I buy something for an autograph?",
-        a: "Bring an item and a pen from home if you want to try for an autograph before entering the ballpark. You won’t need to fit a store stop into the morning.",
-      },
-    ],
-    sources: [
-      {
-        href: "https://www.mlb.com/cubs/sloan-park/guide",
-        label: "Official ballpark visitor guide",
-      },
-    ],
-  },
   "food-and-drink": {
     id: "food",
     object: "food",

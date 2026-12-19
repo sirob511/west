@@ -55,14 +55,6 @@ export const guidePages: GuidePage[] = [
     priority: 0.8,
   },
   {
-    path: "/gear",
-    title: "Where to Buy Cubs Gear at Sloan Park",
-    description: guides["gear"].description,
-    lastModified: "2026-12-02",
-    changeFrequency: "monthly",
-    priority: 0.8,
-  },
-  {
     path: "/where-to-stay",
     title: "Hotels Near Sloan Park in Mesa, AZ | 7 Walkable Stays",
     description: "Compare seven hotels about 5–30 minutes’ walk from Sloan Park, with an illustrated map, walking times, directions and advice for Cubs spring training.",

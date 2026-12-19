@@ -25,14 +25,6 @@ export const experiences = [
     description: "Field 1 and Home Plate Gate autograph locations.",
   },
   {
-    id: "gear",
-    title: "Cubs gear",
-    short: "Gear",
-    href: "/gear",
-    object: "gear",
-    description: "The ballpark store inside Right Field Gate.",
-  },
-  {
     id: "stay",
     title: "Hotels",
     short: "Hotel",

@@ -18,7 +18,6 @@ export function SiteFooter() {
               <Link href="/sloan-park">Sloan Park</Link>
               <Link href="/watch-practice">Watch practice</Link>
               <Link href="/autographs">Autographs</Link>
-              <Link href="/gear">Cubs gear</Link>
               <Link href="/food-and-drink">Food & drink</Link>
               <Link href="/beyond-baseball">Beyond baseball</Link>
               <Link href="/neighborhood">Wrigleyville West map</Link>

@@ -313,18 +313,13 @@ export function VacationPlanner() {
                     <Link href="/food-and-drink">Choose a meal →</Link>
                   </div>
                 </div>
-                {(has("autographs") || has("gear")) &&
+                {has("autographs") &&
                   has("game") &&
                   dayGames.length > 0 && (
                     <p className="day-extra">
                       Optional at Sloan Park:{" "}
-                      {has("autographs") && (
-                        <Link href="/autographs">an autograph opportunity</Link>
-                      )}
-                      {has("autographs") && has("gear") && " · "}
-                      {has("gear") && <Link href="/gear">a souvenir stop</Link>}
-                      . Check access; these are optional extras, not
-                      appointments.{" "}
+                      <Link href="/autographs">an autograph opportunity</Link>.
+                      Check access before going.{" "}
                       {!home.length &&
                         "This is an away-game day; keep Sloan Park extras for another day if time is tight."}
                     </p>

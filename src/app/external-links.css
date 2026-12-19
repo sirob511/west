@@ -15,3 +15,5 @@
 .external-link-cue svg { display: inline-block; width: .9em; height: .9em; min-width: 10px; min-height: 10px; flex: none; }
 .external-link.btn { flex-wrap: wrap; }
 .external-link.btn .external-link-cue { font-size: .75em; }
+
+.external-link-cue-compact { margin-inline-start: .2em; }

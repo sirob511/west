@@ -10,7 +10,6 @@ const activities = [
   { id: "game", title: "Sloan Park", count: 1, first: "Sloan Park", guide: "/sloan-park" },
   { id: "practice", title: "Watch practice", count: 2, first: "Fields 3–6", guide: "/watch-practice" },
   { id: "autographs", title: "Autographs", count: 2, first: "Field 1 · Red Lot", guide: "/autographs" },
-  { id: "gear", title: "Cubs gear", count: 1, first: "Ballpark store", guide: "/gear" },
   { id: "stay", title: "Hotels", count: 1, first: "Wrigleyville West hotels", guide: "/where-to-stay" },
   { id: "food", title: "Eat & drink", count: 1, first: "Hotel restaurants", guide: "/food-and-drink" },
 ];
@@ -47,13 +46,13 @@ try {
     const choices = page.getByRole("group", { name: "Choose an activity", exact: true });
     const atlas = page.locator(".atlas-place");
     await choices.getByRole("button").first().waitFor();
-    assert.equal(await choices.getByRole("button").count(), 6);
+    assert.equal(await choices.getByRole("button").count(), 5);
     assert.equal(await page.locator("main .orientation-map").count(), 1, "The home explorer shares one map");
     assert.equal(await page.locator(".home-area").count(), 0, "No separate home map section");
     assert(await choices.getByRole("button").evaluateAll(buttons => buttons.every(button => {
       const rect = button.getBoundingClientRect();
       return rect.top >= 0 && rect.bottom <= innerHeight;
-    })), `All six activity choices visible on the first screen at ${width}px`);
+    })), `All five activity choices visible on the first screen at ${width}px`);
     const homeURL = page.url();
     for (const activity of activities) {
       const button = choices.getByRole("button", { name: activity.title, exact: true });
@@ -76,9 +75,9 @@ try {
     // A shorter next activity must not retain the previous map's second location.
     await choices.getByRole("button", { name: "Watch practice", exact: true }).click();
     await atlas.locator(".map-hotspot").last().click();
-    await choices.getByRole("button", { name: "Cubs gear", exact: true }).click();
-    await assertReadableFacts(atlas, 1, `gear after practice at ${width}px`);
-    assert(await atlas.getByRole("heading", { name: "Ballpark store", exact: true }).isVisible());
+    await choices.getByRole("button", { name: "Hotels", exact: true }).click();
+    await assertReadableFacts(atlas, 1, `hotels after practice at ${width}px`);
+    assert(await atlas.getByRole("heading", { name: "Wrigleyville West hotels", exact: true }).isVisible());
     for (const [title, key, id] of [["Watch practice", "Space", "practice"], ["Autographs", "Enter", "autographs"]]) {
       const button = choices.getByRole("button", { name: title, exact: true });
       await button.focus();
@@ -164,7 +163,7 @@ try {
     if (route === "/") {
       const choices = plain.getByRole("group", { name: "Choose an activity", exact: true });
       assert.equal(await choices.getByRole("button").count(), 0, "No nonworking activity controls without JavaScript");
-      assert.equal(await choices.getByRole("link").count(), 6, "All six guide links available without JavaScript");
+      assert.equal(await choices.getByRole("link").count(), 5, "All five guide links available without JavaScript");
       for (const activity of activities) {
         const link = choices.getByRole("link", { name: activity.title, exact: true });
         assert(await link.isVisible());

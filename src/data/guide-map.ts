@@ -10,7 +10,7 @@ export type OrientationLandmark = {
   y: number;
 };
 
-export type GuideActivityId = "game" | "practice" | "autographs" | "gear" | "stay" | "food";
+export type GuideActivityId = "game" | "practice" | "autographs" | "stay" | "food";
 
 // Coordinates are percentages of sloan-neighborhood-watercolor.webp.
 // The source is map-frame.json (1600×871), cropped to (180,310,840,310).
@@ -91,17 +91,6 @@ export const autographLandmarks: readonly OrientationLandmark[] = [
   },
 ];
 
-const gearLandmarks: readonly OrientationLandmark[] = [
-  {
-    number: 1,
-    label: "Ballpark store",
-    description: "The ballpark store is inside Right Field Gate, on Sloan Park’s southeast side. Look here for Cubs gear once you’re inside the park.",
-    href: "/gear",
-    linkLabel: "Ballpark shopping guide",
-    ...positions.rightFieldArea,
-  },
-];
-
 const stayLandmarks: readonly OrientationLandmark[] = [
   {
     number: 1,
@@ -129,7 +118,6 @@ export const activityLandmarks: Record<GuideActivityId, readonly OrientationLand
   game: gameLandmarks,
   practice: practiceLandmarks.slice(0, 2),
   autographs: autographLandmarks,
-  gear: gearLandmarks,
   stay: stayLandmarks,
   food: foodLandmarks,
 };
@@ -138,7 +126,6 @@ export const activityLandmarks: Record<GuideActivityId, readonly OrientationLand
 // useful dining information in text rather than inventing a location on the map.
 export const activityMapNotes: Partial<Record<GuideActivityId, string>> = {
   practice: "2027 workout times aren’t posted yet. The lockout may affect public access.",
-  gear: "Contact the store before a non-game-day visit. The marker shows the general store area.",
   food: "More restaurants: Mesa Riverview, east of Dobson Road beyond this map. About a 20-minute walk from Sloan Park, depending on the restaurant. Confirm restaurant hours for your visit.",
 };
 

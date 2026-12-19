@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const base = process.argv[2] || "http://localhost:3000";
 const engineName = process.env.QA_BROWSER || "chromium";
 const browser = await ({ chromium, firefox, webkit }[engineName]).launch();
-const routes = ["/", "/watch-practice", "/neighborhood", "/sloan-park", "/autographs", "/where-to-stay", "/food-and-drink", "/gear", "/beyond-baseball", "/experiences", "/plan-your-visit", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/do-you-need-a-car", "/spring-training-with-a-dog", "/history", "/about", "/sources", "/legal"];
+const routes = ["/", "/watch-practice", "/neighborhood", "/sloan-park", "/autographs", "/where-to-stay", "/food-and-drink", "/beyond-baseball", "/experiences", "/plan-your-visit", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/do-you-need-a-car", "/spring-training-with-a-dog", "/history", "/about", "/sources", "/legal"];
 async function assertExternalWarnings(page, context) {
   const badLinks = await page.locator("main a[href]").evaluateAll(anchors => anchors.filter(a => {
     if (!/^https?:/.test(a.href) || new URL(a.href).origin === location.origin) return false;

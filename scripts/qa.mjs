@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { readFile } from "node:fs/promises";
 
 const base = process.argv[2] || "http://localhost:3000";
-const pages = ["/my-trip", "/experiences", "/do-you-need-a-car", "/where-to-stay", "/watch-practice", "/autographs", "/gear", "/food-and-drink", "/beyond-baseball", "/spring-training-with-a-dog", "/", "/neighborhood", "/sloan-park", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/plan-your-visit", "/history", "/about", "/sources", "/legal"];
+const pages = ["/my-trip", "/experiences", "/do-you-need-a-car", "/where-to-stay", "/watch-practice", "/autographs", "/food-and-drink", "/beyond-baseball", "/spring-training-with-a-dog", "/", "/neighborhood", "/sloan-park", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/plan-your-visit", "/history", "/about", "/sources", "/legal"];
 const homeAliases = new Set(["/my-trip", "/experiences"]);
 const axeSource = await readFile(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
 
@@ -42,8 +42,8 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     }
     if (path === "/") {
       const activityButtons = page.getByRole("group", { name: "Choose an activity", exact: true }).getByRole("button");
-      if (await activityButtons.count() !== 6 || await page.locator("main .orientation-map").count() !== 1 || await page.locator("main .home-area").count() !== 0) {
-        console.log("✗ home must offer six activity choices beside one shared map"); failures++;
+      if (await activityButtons.count() !== 5 || await page.locator("main .orientation-map").count() !== 1 || await page.locator("main .home-area").count() !== 0) {
+        console.log("✗ home must offer five activity choices beside one shared map"); failures++;
       }
     }
     const label = `${path} @${w}px`;
