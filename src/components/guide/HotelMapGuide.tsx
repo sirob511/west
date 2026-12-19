@@ -59,7 +59,7 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
         id={`hotel-marker-${place.id}`}
         className={`${className} hotel-map-control`}
         style={position}
-        aria-label={place.edge ? undefined : `${place.number}. ${place.label}, about ${place.minutes} minutes walking to Sloan Park`}
+        aria-label={`${place.number}. ${place.label}, about ${place.minutes} minutes walking to Sloan Park${place.edge ? `, ${place.edge} of the park` : ""}`}
         aria-pressed={selected === place.id}
         tabIndex={(selected === place.id || (selected === null && index === 0)) ? 0 : -1}
         aria-controls={[`hotel-note-${place.id}`, ...matching.map((card) => `hotel-${card.id}`)].join(" ")}
@@ -118,15 +118,15 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
               <span className="hotel-map-edge-arrow" aria-hidden="true">→</span>
             </div>
           </div>
-        </div>
-        <div className="hotel-map-edges">
-          <div className="hotel-map-west">
-            <h2><span className="hotel-map-desktop-arrow" aria-hidden="true">←</span> West · Tempe</h2>
-            {locations.filter((place) => place.edge === "west").map(control)}
-          </div>
-          <div className="hotel-map-east">
-            <h2>East · Mesa Riverview <span className="hotel-map-desktop-arrow" aria-hidden="true">→</span></h2>
-            {locations.filter((place) => place.edge === "east").map(control)}
+          <div className="hotel-map-edges">
+            <div className="hotel-map-west">
+              <h2><span className="hotel-map-desktop-arrow" aria-hidden="true">←</span> West · Tempe</h2>
+              {locations.filter((place) => place.edge === "west").map(control)}
+            </div>
+            <div className="hotel-map-east">
+              <h2>East · Mesa Riverview <span className="hotel-map-desktop-arrow" aria-hidden="true">→</span></h2>
+              {locations.filter((place) => place.edge === "east").map(control)}
+            </div>
           </div>
         </div>
         <div className="hotel-map-note" data-selected={selected !== null}>

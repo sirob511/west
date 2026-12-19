@@ -45,7 +45,7 @@ export default function StayPage() {
         const hotel = hotels.find((entry) => entry.locationId === place.id)!;
         return { locationId: place.id, content: <>
           <div className="hotel-note-heading">
-            <h2><span className="hotel-map-number" aria-hidden="true">{place.number}</span><BookingLink id={hotel.bookingId} className="hotel-note-title">{place.label}</BookingLink></h2>
+            <h2><span className="hotel-map-number" aria-hidden="true">{place.number}</span><span className="hotel-note-name">{place.label}</span><BookingLink id={hotel.bookingId} className="hotel-note-title">{place.label}</BookingLink></h2>
             <p><strong>~{place.minutes} min walk</strong> to Sloan Park</p>
           </div>
           <p className="hotel-note-fact">{hotel.summary}</p>
