@@ -119,15 +119,15 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
             <span className="hotel-map-ballpark" role="img" aria-label="Sloan Park, home of the Chicago Cubs" />
             {locations.filter((place) => !place.edge).map(control)}
             {locations.filter((place) => place.marker).map(mobileControl)}
-            <div className="hotel-map-mobile-directions" role="group" aria-label="Hotels beyond the map">
-              <div className="hotel-map-direction-group">
-                <span className="hotel-map-edge-arrow" aria-hidden="true">←</span>
-                {mobileEdgeControls("west")}
-              </div>
-              <div className="hotel-map-direction-group">
-                {mobileEdgeControls("east")}
-                <span className="hotel-map-edge-arrow" aria-hidden="true">→</span>
-              </div>
+          </div>
+          <div className="hotel-map-mobile-directions" role="group" aria-label="Hotels beyond the map">
+            <div className="hotel-map-direction-group">
+              <span className="hotel-map-edge-arrow" aria-hidden="true">←</span>
+              {mobileEdgeControls("west")}
+            </div>
+            <div className="hotel-map-direction-group">
+              {mobileEdgeControls("east")}
+              <span className="hotel-map-edge-arrow" aria-hidden="true">→</span>
             </div>
           </div>
         </div>
