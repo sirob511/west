@@ -16,10 +16,10 @@ try {
     await page.setViewportSize({ width, height: 950 });
     await page.goto(`${base}/spring-training`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    assert.equal(await page.locator("main h1").innerText(), "Away games from Sloan Park");
+    assert.equal(await page.locator("main h1").innerText(), "Cubs away games");
     assert.equal(await page.locator(".away-park:visible").count(), 9);
     assert.equal(await page.locator(".away-pin:visible").count(), 9);
-    assert.match(await page.locator(".away-travel-note").innerText(), /Sloan Park.*without traffic/s);
+    assert.match(await page.locator(".away-sources").innerText(), /Drive estimates exclude traffic and parking/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Page overflows at ${width}px`);
     for (const [i, park] of parks.entries()) {
       const entry = page.locator(".away-park").nth(i);

@@ -1,0 +1,31 @@
+.dining-guide { max-width: 1000px; }
+.dining-guide .guide-opening { padding-block: 22px 12px; }
+.dining-jump { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 18px; font-size: .875rem; }
+.dining-jump a, .dining-map-link { text-decoration: underline; text-underline-offset: 3px; }
+.dining-area { margin-bottom: 24px; scroll-margin-top: 86px; }
+.dining-area h2 { margin: 0 0 6px; font: 500 1.4rem/1.25 var(--font-display); }
+.dining-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.dining-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 54px;
+  padding: 6px 0;
+  border-top: 1px solid var(--guide-line);
+}
+.dining-venue { min-width: 0; }
+.dining-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; font-size: .9375rem; font-weight: 650; }
+.dining-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dining-time { white-space: nowrap; color: #284a3b; font-size: .75rem; }
+.dining-cuisine { display: inline-block; margin-top: 3px; padding: 1px 7px; border-radius: 8px; background: #e9eddf; color: #394d37; font-size: .75rem; }
+.dining-map-link { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 40px; font-size: .8125rem; }
+.dining-note { font-size: .8125rem; color: var(--color-ink-soft); }
+@media (max-width: 760px) {
+  .dining-guide .guide-opening { padding-block: 12px 8px; }
+  .dining-guide .guide-opening h1 { font-size: clamp(1.6rem, 6vw, 2rem); margin-bottom: 4px; }
+  .dining-guide .guide-opening > p { font-size: .875rem; line-height: 1.4; }
+  .dining-jump { gap: 4px 12px; margin-bottom: 12px; }
+  .dining-list { grid-template-columns: minmax(0, 1fr); }
+  .dining-area { margin-bottom: 18px; }
+}

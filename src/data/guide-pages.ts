@@ -71,8 +71,8 @@ export const guidePages: GuidePage[] = [
   {
     path: "/food-and-drink",
     title: "Where to Eat Near Sloan Park",
-    description: guides["food-and-drink"].description,
-    lastModified: "2026-12-03",
+    description: "Find restaurants within about a 30-minute walk of Sloan Park, with cuisines, restaurant links and walking maps for Mesa Riverview and Tempe Marketplace.",
+    lastModified: "2026-12-19",
     changeFrequency: "monthly",
     priority: 0.8,
   },

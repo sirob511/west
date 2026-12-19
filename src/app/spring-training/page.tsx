@@ -31,18 +31,18 @@ export default function SpringTrainingPage() {
     <div className="guide-wrap away-guide">
       <JsonLd data={awayBallparksStructuredData()} />
       <header className="guide-opening away-opening">
-        <h1>Away games from Sloan Park</h1>
-        <p>Nine other Cactus League ballparks, about {parks[0].minutes}–{parks[parks.length - 1].minutes} minutes from Sloan Park. Hohokam and Scottsdale are the shortest drives.</p>
+        <h1>Cubs away games</h1>
+        <p>{parks.length} ballparks · {parks[0].minutes}–{parks[parks.length - 1].minutes} min from Sloan Park</p>
         <nav className="away-guide-links" aria-label="Away-game planning">
           <Link href="/spring-training/2027">2027 Cubs schedule</Link>
-          <Link href="/do-you-need-a-car">Do I need a rental car?</Link>
+          <Link href="/do-you-need-a-car">Rental car?</Link>
         </nav>
       </header>
-      <div id="cactus-league" className="away-travel-note">
-        <p><strong>Every drive starts at Sloan Park.</strong> Times and miles are approximate, without traffic. Allow extra time for rush hour, game-day traffic, parking and the walk to your gate.</p>
+      <div id="cactus-league" className="away-map-anchor">
+        <AwayBallparks parks={parks} />
       </div>
-      <AwayBallparks parks={parks} />
       <div className="away-sources">
+        <p>Drive estimates exclude traffic and parking.</p>
         <SourceRefs ids={["statsapi-venues-2027", "osrm", "osm"]} />
         <Link href="/sources#away-ballparks">Ballpark facts & map credits</Link>
       </div>

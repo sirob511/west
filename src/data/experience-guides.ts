@@ -115,56 +115,6 @@ export const guides: Record<string, Guide> = {
       },
     ],
   },
-  "food-and-drink": {
-    id: "food",
-    object: "food",
-    label: "Where to eat near Sloan Park",
-    title: "Eat around the ballpark",
-    description:
-      "Where to eat near Sloan Park: Courtyard Bistro for breakfast, Sheraton Stats for dinner, and restaurants at Mesa Riverview.",
-    sections: [
-      {
-        title: "Breakfast · Courtyard Bistro",
-        body: "Coffee and breakfast next to Sloan Park, inside Courtyard Mesa at Wrigleyville West.",
-        link: {
-          href: "https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/dining/",
-          label: "Bistro menu & hours",
-        },
-      },
-      {
-        title: "Dinner · Sheraton’s Stats Sports Grill",
-        body: "Opens at 5 p.m. Plan on an evening meal; an afternoon game can finish before dinner service starts.",
-        link: {
-          href: "https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/dining/",
-          label: "Stats menu & hours",
-        },
-      },
-      {
-        title: "More restaurants · Mesa Riverview",
-        body: "About a 20-minute walk east of Sloan Park, depending on the restaurant.",
-        link: {
-          href: "/neighborhood#place-mesa-riverview",
-          label: "Mesa Riverview location",
-        },
-      },
-    ],
-    faqs: [
-      {
-        q: "Can our dog join us on a patio?",
-        a: "Ask the restaurant about patio seating with a dog. A pet-friendly hotel does not automatically allow pets in dining or pool areas.",
-      },
-    ],
-    sources: [
-      {
-        href: "https://www.marriott.com/en-us/hotels/phxce-courtyard-mesa-at-wrigleyville-west/dining/",
-        label: "Courtyard dining",
-      },
-      {
-        href: "https://www.marriott.com/en-us/hotels/phxww-sheraton-mesa-hotel-at-wrigleyville-west/dining/",
-        label: "Sheraton dining",
-      },
-    ],
-  },
   "beyond-baseball": {
     id: "family",
     object: "transport",
