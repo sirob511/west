@@ -65,7 +65,7 @@ const plans = [
         "Leave room for a rest",
         "Keep dinner close and the evening flexible. A walkable hotel makes breaks easier.",
         "/where-to-stay",
-        "Stay nearby",
+        "Hotels",
       ],
     ],
   },

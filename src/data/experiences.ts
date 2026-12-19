@@ -34,7 +34,7 @@ export const experiences = [
   },
   {
     id: "stay",
-    title: "Stay nearby",
+    title: "Hotels",
     short: "Hotel",
     href: "/where-to-stay",
     object: "stay",

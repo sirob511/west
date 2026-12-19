@@ -11,7 +11,7 @@ const activities = [
   { id: "practice", title: "Watch practice", count: 2, first: "Fields 3–6", guide: "/watch-practice" },
   { id: "autographs", title: "Autographs", count: 2, first: "Field 1 · Red Lot", guide: "/autographs" },
   { id: "gear", title: "Cubs gear", count: 1, first: "Ballpark store", guide: "/gear" },
-  { id: "stay", title: "Stay nearby", count: 1, first: "Wrigleyville West hotels", guide: "/where-to-stay" },
+  { id: "stay", title: "Hotels", count: 1, first: "Wrigleyville West hotels", guide: "/where-to-stay" },
   { id: "food", title: "Eat & drink", count: 1, first: "Hotel restaurants", guide: "/food-and-drink" },
 ];
 async function settle(page) {
