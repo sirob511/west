@@ -151,13 +151,14 @@ async function checkMobile(page) {
   assert.equal(await page.locator(".hotel-map-control:visible, .hotel-card-select:visible, .hotel-map-note:visible, .hotel-map-edges:visible, .hotel-map-route:visible").count(), 0, "Small screens show a static map, without desktop controls or arrows");
   assert.equal(await page.locator(".hotel-map-mobile-pin:visible").count(), 2, "Two nearby hotels have tappable numbered markers");
   const mobileNote = page.getByRole("region", { name: "Selected hotel" });
-  assert.equal(await page.locator(".hotel-map-mobile-direction:visible").count(), 4, "Three west markers and one east marker show hotels beyond the map");
+  assert.equal(await page.locator(".hotel-map-mobile-direction:visible").count(), 5, "Four west markers and one east marker show hotels beyond the map");
   for (const [label, direction, heading] of [
     ["Courtyard Mesa", "", "Courtyard Mesa"],
     ["Sheraton Mesa", "", "Sheraton Mesa"],
     ["Hilton Garden Inn", ", west of Sloan Park", "Hilton Garden Inn"],
     ["Homewood Suites", ", west of Sloan Park", "Homewood Suites"],
-    ["Fairfield & TownePlace", ", west of Sloan Park", "Fairfield.*TownePlace"],
+    ["Fairfield Inn", ", west of Sloan Park", "Fairfield Inn"],
+    ["TownePlace Suites", ", west of Sloan Park", "TownePlace Suites"],
     ["Hyatt Place", ", east of Sloan Park", "Hyatt Place"],
   ]) {
     const marker = page.getByRole("button", { name: `View ${label} hotel details${direction}` });

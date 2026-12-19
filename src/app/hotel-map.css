@@ -135,20 +135,9 @@
     background: transparent;
     pointer-events: auto;
   }
-  .hotel-map-mobile-direction .hotel-map-number {
-    width: auto;
-    min-width: 20px;
-    height: 20px;
-    padding-inline: 3px;
-    border: 0;
-    border-radius: 9px;
-    background: transparent;
-    color: #284a3b;
-    font-size: .75rem;
-  }
   .hotel-map-mobile-direction[aria-pressed="true"] .hotel-map-number {
     background: #a34f34;
-    color: #fffdf4;
+    box-shadow: 0 0 0 2px #faf8f0, 0 0 0 4px #a34f34;
   }
   .hotel-map-mobile-note:not(:empty) {
     display: block;

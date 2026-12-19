@@ -43,7 +43,25 @@ export default function StayPage() {
         </ul>
       </section>} locations={hotelLocations} notes={hotelLocations.map((place) => {
         const matching = hotels.filter((hotel) => hotel.locationId === place.id);
-        return { locationId: place.id, content: <>
+        return {
+          locationId: place.id,
+          mobileAlternatives: matching.length > 1 ? matching.map((hotel) => ({
+            id: hotel.id,
+            number: hotel.number,
+            label: shortHotelNames[hotel.id],
+            content: <>
+              <div className="hotel-note-heading">
+                <h2><span className="hotel-map-number" aria-hidden="true">{hotel.number}</span><BookingLink id={hotel.bookingId} className="hotel-note-title">{shortHotelNames[hotel.id]}</BookingLink></h2>
+                <p><strong>~{hotel.walk.minutes} min walk</strong> to Sloan Park</p>
+              </div>
+              <p className="hotel-note-fact">{hotel.summary}</p>
+              <div className="hotel-note-links">
+                <BookingLink id={hotel.bookingId}>Rooms & dates</BookingLink>
+                <ExternalLink href={hotelWalkingDirections(hotel)} className="text-link">Walking directions</ExternalLink>
+              </div>
+            </>,
+          })) : undefined,
+          content: <>
           <div className="hotel-note-heading">
             <h2><span className="hotel-map-number" aria-hidden="true">{place.numberLabel ?? place.number}</span>{matching.length === 1
               ? <BookingLink id={matching[0].bookingId} className="hotel-note-title">{place.label}</BookingLink>
