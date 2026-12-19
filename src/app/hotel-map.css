@@ -90,6 +90,17 @@
   .hotel-map-note-panel .hotel-note-heading { gap: 4px; }
   .hotel-map-note-panel .hotel-note-fact { margin: 6px 0; }
   .hotel-map-note-panel .hotel-note-links { flex-flow: row wrap; gap: 0 12px; }
+  .hotel-walk-comparison { display: none; }
+  .hotel-map-cards { gap: 0 28px; }
+  .hotel-map-card {
+    padding: 14px 12px 16px;
+    border: 0;
+    border-top: 1px solid var(--guide-line);
+    border-radius: 0;
+  }
+  .hotel-map-card h2 { margin-bottom: 6px; }
+  .hotel-map-card p { margin-bottom: 5px; }
+  .hotel-map-card .hotel-links { margin-top: 8px; gap: 4px 16px; }
 }
 .hotel-note-feedback { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #dfc69f; opacity: 0; animation: hotel-note-confirm 850ms ease-out; }
 @keyframes hotel-note-confirm { from { opacity: .7; } to { opacity: 0; } }
