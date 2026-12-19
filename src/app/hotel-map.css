@@ -103,6 +103,7 @@
   .hotel-map-card[data-active="true"] { background: transparent; border-color: #d4d9cb; }
   .hotel-map-card[data-active="true"] h2 > span:first-child { background: #284a3b; }
 }
+.hotel-name-short { display: none; }
 .hotel-walk-comparison { margin-block: 0 22px; }
 .hotel-walk-comparison h2 { margin-bottom: 6px; font: 500 1.3rem/1.25 var(--font-display); }
 .hotel-walk-comparison ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
@@ -113,12 +114,25 @@
   .hotel-stay-guide .guide-opening { padding-block: 15px 14px; }
   .hotel-stay-guide .guide-opening h1 { font-size: clamp(1.7rem, 6vw, 2rem); margin-bottom: 6px; }
   .hotel-stay-guide .guide-opening > p { font-size: .875rem; line-height: 1.4; }
+  .hotel-name-full { display: none; }
+  .hotel-name-short { display: inline; }
   .hotel-walk-comparison ul { grid-template-columns: minmax(0, 1fr); }
+  .hotel-walk-comparison li > span { color: #284a3b; font-size: .9375rem; font-weight: 700; }
   .hotel-map-mapKey { justify-content: flex-start; gap: 4px 14px; }
   .hotel-map-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .hotel-map-card { padding: 14px; }
   .hotel-map-card h2 { font-size: 1.2rem; margin-bottom: 7px; }
   .hotel-map-card p { margin-bottom: 7px; line-height: 1.45; }
+  .hotel-map-card .hotel-walk { font-size: .875rem; }
+  .hotel-map-card .hotel-walk strong {
+    display: inline-block;
+    margin-right: 4px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #e8edde;
+    color: #284a3b;
+    font-size: 1rem;
+  }
   .hotel-map-card .hotel-links { margin-top: 8px; gap: 0 14px; }
   .hotel-map-card .hotel-links .text-link { min-height: 44px; }
   .hotel-map-figure { margin-bottom: 14px; }

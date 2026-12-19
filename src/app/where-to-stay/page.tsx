@@ -9,6 +9,16 @@ import { hotels, hotelLocations, hotelWalkingDirections } from "@/data/hotels";
 import { hotelsStructuredData } from "@/lib/structured-data";
 import { pageMetadata } from "@/lib/meta";
 export const metadata = pageMetadata({ path: "/where-to-stay" });
+const shortHotelNames: Record<(typeof hotels)[number]["id"], string> = {
+  courtyard: "Courtyard Mesa",
+  sheraton: "Sheraton Mesa",
+  "hilton-garden": "Hilton Garden Inn",
+  homewood: "Homewood Suites",
+  fairfield: "Fairfield Inn",
+  towneplace: "TownePlace Suites",
+  "hyatt-place": "Hyatt Place",
+};
+
 export default function StayPage() {
   return (
     <div className="guide-wrap hotel-stay-guide">
@@ -22,7 +32,10 @@ export default function StayPage() {
         <ul>
           {[...hotels].sort((a, b) => a.walk.minutes - b.walk.minutes).map((hotel) => (
             <li key={hotel.id}>
-              <Link href={`#hotel-${hotel.id}`}>{hotel.name}</Link>
+              <Link href={`#hotel-${hotel.id}`}>
+                <span className="hotel-name-full">{hotel.name}</span>
+                <span className="hotel-name-short">{shortHotelNames[hotel.id]}</span>
+              </Link>
               <span>~{hotel.walk.minutes} min</span>
             </li>
           ))}
@@ -49,7 +62,10 @@ export default function StayPage() {
         content: <>
           <h2 id={`hotel-heading-${hotel.id}`}>
             <span aria-hidden="true">{hotelLocations.find((place) => place.id === hotel.locationId)!.number}</span>
-            <BookingLink id={hotel.bookingId} className="hotel-title-link">{hotel.name}</BookingLink>
+            <BookingLink id={hotel.bookingId} className="hotel-title-link">
+              <span className="hotel-name-full">{hotel.name}</span>
+              <span className="hotel-name-short">{shortHotelNames[hotel.id]}</span>
+            </BookingLink>
           </h2>
           <p className="hotel-walk"><strong>~{hotel.walk.minutes} min walk</strong> to Sloan Park · {hotel.walk.miles.toFixed(1)} miles</p>
           <p>{hotel.summary}</p>
