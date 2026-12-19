@@ -338,3 +338,27 @@
   @layer base { .game-tab-panel[hidden] { display: block !important; } }
   .game-tab-panel { min-height: 0; break-inside: avoid; }
 }
+
+.reading-layout--photos { display: block; }
+.reading-photo-stop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.reading-photo-stop .place-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.reading-photo-stop .place-photo figcaption { margin-top: 4px; }
+@media (max-width: 760px) {
+  .reading-advice .reading-photo-stop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 14px;
+  }
+  .reading-photo-stop h2 { margin-bottom: 5px; }
+  .reading-photo-stop p { margin-bottom: 8px; }
+}

@@ -27,6 +27,18 @@ const photos = {
     width: 1400,
     height: 788,
   },
+  "tempe-lake": {
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/231021-1_Hayden_Flour_Mill_and_Tempe_Town_Lake.jpg/960px-231021-1_Hayden_Flour_Mill_and_Tempe_Town_Lake.jpg",
+    alt: "Tempe Town Lake and the Hayden Flour Mill viewed from Tempe Butte.",
+    caption: "Tempe Town Lake and Hayden Flour Mill, 2023",
+    author: "Hunter Trick",
+    source: "https://commons.wikimedia.org/wiki/File:231021-1_Hayden_Flour_Mill_and_Tempe_Town_Lake.jpg",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/",
+    licenseName: "CC BY-SA 4.0",
+    width: 960,
+    height: 640,
+    changes: "resized",
+  },
   park: {
     src: "/photos/riverview-lake-2024.webp",
     alt: "Palm trees and the paved walkway along Riverview Lake in Mesa on a sunny day.",
@@ -39,6 +51,8 @@ const photos = {
     height: 768,
   },
 };
+export type PlacePhotoId = keyof typeof photos;
+
 export function PlacePhoto({
   className = "",
   place = "ballpark",
@@ -46,13 +60,14 @@ export function PlacePhoto({
 }: {
   className?: string;
   eager?: boolean;
-  place?: keyof typeof photos;
+  place?: PlacePhotoId;
 }) {
   const p = photos[place];
   return (
     <figure className={`place-photo ${className}`}>
       <Image
         src={p.src}
+        unoptimized={p.src.startsWith("https://")}
         alt={p.alt}
         loading={eager ? "eager" : "lazy"}
         width={p.width}

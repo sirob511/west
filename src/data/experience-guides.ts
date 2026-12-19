@@ -1,5 +1,6 @@
 import type { ExperienceId } from "./experiences";
 import type { ArtObject } from "@/components/illustrations/ExperienceArt";
+import type { PlacePhotoId } from "@/components/illustrations/PlacePhoto";
 type Guide = {
   id: ExperienceId;
   object: ArtObject;
@@ -10,6 +11,7 @@ type Guide = {
   sections: {
     title: string;
     body: string;
+    photo?: PlacePhotoId;
     link?: { href: string; label: string };
   }[];
   faqs: { q: string; a: string }[];
@@ -209,6 +211,7 @@ export const guides: Record<string, Guide> = {
     sections: [
       {
         title: "Riverview Park",
+        photo: "park",
         body: "Lake paths, a shaded playground, climbing structures and a seasonal splash pad, next to Sloan Park.",
         link: {
           href: "https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Riverview-Park",
@@ -217,11 +220,13 @@ export const guides: Record<string, Guide> = {
       },
       {
         title: "Rio Salado Pathway",
+        photo: "tempe-lake",
         body: "Walk toward Tempe Town Lake for a longer outing. Bring water and allow time for the return walk.",
         link: { href: "/neighborhood", label: "Around Sloan Park" },
       },
       {
         title: "Other Cactus League ballparks",
+        photo: "hohokam",
         body: "For away games, buy tickets from the home club and allow extra time for game-day traffic.",
         link: {
           href: "/spring-training#cactus-league",
