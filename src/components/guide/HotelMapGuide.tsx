@@ -95,10 +95,6 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
               style={{ left: `${place.marker!.x}%`, top: `${place.marker!.y}%` }}
             ><span className="hotel-map-number">{place.number}</span></span>)}
           </div>
-          <div className="hotel-map-mapKey">
-            <span>Sloan Park</span>
-            {locations.filter((place) => !place.edge).map((place) => <span key={place.id}><b>{place.number}</b> {place.label} · ~{place.minutes} min</span>)}
-          </div>
         </div>
         <div className="hotel-map-edges">
           <div className="hotel-map-west">

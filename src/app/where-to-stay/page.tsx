@@ -77,7 +77,7 @@ export default function StayPage() {
           </div>
         </>,
       }))}>
-        <MapArtwork />
+        <MapArtwork linkAttribution={false} />
       </HotelMapGuide>
       <p className="fine-print">Walking estimates use mapped pedestrian routes at 3 mph, rounded up to 5 minutes. Allow extra time for crossings, heat and entering the park. The west-side routes follow Rio Salado Parkway through the Loop 101 interchange.</p>
       <section className="guide-section answer-details">
