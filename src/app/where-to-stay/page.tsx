@@ -17,6 +17,19 @@ export default function StayPage() {
         <h1>Stay a short walk from Sloan Park.</h1>
         <p>Courtyard and Sheraton are about 5 minutes away. Five more hotels are within about 30 minutes on foot.</p>
       </header>
+      <section className="guide-section" aria-labelledby="compare-hotel-walks">
+        <h2 id="compare-hotel-walks">Compare walks to First Base Gate</h2>
+        <ul className="advice-list">
+          {[...hotels].sort((a, b) => a.walk.minutes - b.walk.minutes).map((hotel) => (
+            <li key={hotel.id}>
+              <Link href={`#hotel-${hotel.id}`}>{hotel.name}</Link>{" "}
+              <strong>· About {hotel.walk.minutes} min</strong><br />
+              {hotel.walkNote} {hotel.summary}
+            </li>
+          ))}
+        </ul>
+        <p className="fine-print">Estimates are to the south entrance near First Base Gate. Allow extra time for street crossings and lines at the gate.</p>
+      </section>
       <HotelMapGuide locations={hotelLocations} notes={hotelLocations.map((place) => {
         const matching = hotels.filter((hotel) => hotel.locationId === place.id);
         return { locationId: place.id, content: <>
@@ -46,7 +59,7 @@ export default function StayPage() {
           <p>{hotel.walkNote}</p>
           <p className="hotel-address">{hotel.address}</p>
           <div className="hotel-links">
-            <BookingLink id={hotel.bookingId}>Rooms & dates</BookingLink>
+            <BookingLink id={hotel.bookingId}>Check availability</BookingLink>
             <ExternalLink href={hotelWalkingDirections(hotel)} className="text-link">Walking directions</ExternalLink>
           </div>
         </>,

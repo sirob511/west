@@ -64,7 +64,7 @@ async function checkListings(page) {
     const directions = new URL(await card.getByRole("link", { name: /Walking directions/ }).getAttribute("href"));
     assert.equal(directions.searchParams.get("travelmode"), "walking");
     assert.equal(directions.searchParams.get("destination"), `${walking.destination.lat},${walking.destination.lng}`);
-    assert.equal(await card.locator("h2 a").getAttribute("href"), await card.getByRole("link", { name: /Rooms & dates/ }).getAttribute("href"));
+    assert.equal(await card.locator("h2 a").getAttribute("href"), await card.getByRole("link", { name: /Check availability/ }).getAttribute("href"));
   }
 }
 

@@ -26,7 +26,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/sloan-park",
-    title: "Sloan Park: Where to Sit, Find Shade & Park",
+    title: "Sloan Park in Mesa: Parking, Seating & Shade",
     description: "Find your seats, entrance and useful facilities on an illustrated Sloan Park map. Practical advice on shade, parking and what to bring to Cubs spring training.",
     lastModified: "2026-12-07",
     changeFrequency: "monthly",
@@ -64,7 +64,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/where-to-stay",
-    title: "7 Walkable Hotels Near Sloan Park",
+    title: "Hotels Near Sloan Park in Mesa, AZ | 7 Walkable Stays",
     description: "Compare seven hotels about 5–30 minutes’ walk from Sloan Park, with an illustrated map, walking times, directions and advice for Cubs spring training.",
     lastModified: "2026-12-03",
     changeFrequency: "monthly",
@@ -116,7 +116,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     path: "/spring-training/2027",
-    title: "2027 Cubs Spring Training Schedule",
+    title: "2027 Cubs Spring Training Schedule: Sloan Park Home Games",
     description: "Cubs spring training games start Feb. 19, 2027. The first Sloan Park home game is Feb. 20 vs. the Reds. See the schedule, Arizona start times and lockout status.",
     lastModified: "2026-12-03",
     changeFrequency: "weekly",

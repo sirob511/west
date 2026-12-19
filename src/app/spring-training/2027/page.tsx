@@ -5,7 +5,7 @@ import { LaborNotice, TimesNotice } from "@/components/schedule/Notices";
 import { SourceRefs } from "@/components/ui/Sources";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { games, homeGames } from "@/data/schedule";
+import { games, homeGames, longDate, weekendHomeGames } from "@/data/schedule";
 
 export const metadata = pageMetadata({ path: "/spring-training/2027" });
 const faqs = [
@@ -26,6 +26,16 @@ export default function Schedule2027Page() {
           <h2>{homeGames.length} home games at Sloan Park</h2>
           <a className="text-link" download href="/spring-training/2027/cubs-spring-training-2027.ics">Add home games to your calendar</a>
         </div>
+        <article className="guide-answer">
+          <h2>Weekend Cubs home games for a Sloan Park trip</h2>
+          <p>For two games in one weekend, start with the back-to-back February home dates. A March weekend with one home game leaves time for practice or an away ballpark.</p>
+          <ul className="advice-list">
+            {weekendHomeGames.map((game) => (
+              <li key={game.date}>{longDate(game.date)} vs. {game.opponent}</li>
+            ))}
+          </ul>
+          <Link href="/where-to-stay" className="text-link">Compare walkable hotels near Sloan Park</Link>
+        </article>
         <ScheduleTable />
         <article className="guide-answer"><h2>Arizona start times</h2><TimesNotice /></article>
         <div className="gate-actions"><BookingLink id="tickets" className="text-link">Official Cubs tickets</BookingLink><Link href="/sloan-park#seating" className="text-link">Seats & shade</Link><Link href="/where-to-stay" className="text-link">Hotels near Sloan Park</Link></div>

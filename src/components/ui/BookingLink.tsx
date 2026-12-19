@@ -1,3 +1,7 @@
+"use client";
+
+import { track } from "@vercel/analytics";
+import { trackBestEffort } from "@/lib/analytics-safety";
 import type { ReactNode } from "react";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { bookingLinks, type BookingKey } from "@/data/booking";
@@ -16,6 +20,14 @@ export function BookingLink({
       <ExternalLink
         className={className}
         href={link.href}
+        onClick={() => {
+          if (id !== "tickets") {
+            trackBestEffort(() => track("hotel_booking_click", {
+              hotel: id,
+              provider: link.provider,
+            }));
+          }
+        }}
         rel={
           link.affiliate
             ? "sponsored noopener noreferrer"

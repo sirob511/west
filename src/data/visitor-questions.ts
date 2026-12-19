@@ -16,7 +16,7 @@ export const visitorQuestions = [
     answer:
       "Courtyard Mesa at Wrigleyville West and Sheraton Mesa Hotel at Wrigleyville West both put baseball within walking distance. Compare their rooms, parking and pet policies before booking.",
     href: "/where-to-stay",
-    linkLabel: "Compare nearby hotels",
+    linkLabel: "Compare walkable hotels near Sloan Park",
   },
   {
     id: "getting-here",
