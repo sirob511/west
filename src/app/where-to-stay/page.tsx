@@ -42,38 +42,16 @@ export default function StayPage() {
           ))}
         </ul>
       </section>} locations={hotelLocations} notes={hotelLocations.map((place) => {
-        const matching = hotels.filter((hotel) => hotel.locationId === place.id);
-        return {
-          locationId: place.id,
-          mobileAlternatives: matching.length > 1 ? matching.map((hotel) => ({
-            id: hotel.id,
-            number: hotel.number,
-            label: shortHotelNames[hotel.id],
-            content: <>
-              <div className="hotel-note-heading">
-                <h2><span className="hotel-map-number" aria-hidden="true">{hotel.number}</span><BookingLink id={hotel.bookingId} className="hotel-note-title">{shortHotelNames[hotel.id]}</BookingLink></h2>
-                <p><strong>~{hotel.walk.minutes} min walk</strong> to Sloan Park</p>
-              </div>
-              <p className="hotel-note-fact">{hotel.summary}</p>
-              <div className="hotel-note-links">
-                <BookingLink id={hotel.bookingId}>Rooms & dates</BookingLink>
-                <ExternalLink href={hotelWalkingDirections(hotel)} className="text-link">Walking directions</ExternalLink>
-              </div>
-            </>,
-          })) : undefined,
-          content: <>
+        const hotel = hotels.find((entry) => entry.locationId === place.id)!;
+        return { locationId: place.id, content: <>
           <div className="hotel-note-heading">
-            <h2><span className="hotel-map-number" aria-hidden="true">{place.numberLabel ?? place.number}</span>{matching.length === 1
-              ? <BookingLink id={matching[0].bookingId} className="hotel-note-title">{place.label}</BookingLink>
-              : <span><BookingLink id="fairfield" className="hotel-note-title">Fairfield</BookingLink> &amp; <BookingLink id="towneplace" className="hotel-note-title">TownePlace</BookingLink></span>}</h2>
+            <h2><span className="hotel-map-number" aria-hidden="true">{place.number}</span><BookingLink id={hotel.bookingId} className="hotel-note-title">{place.label}</BookingLink></h2>
             <p><strong>~{place.minutes} min walk</strong> to Sloan Park</p>
           </div>
-          <p className="hotel-note-fact">{matching.length === 2
-            ? "One address, two hotels. Both include breakfast; TownePlace adds a kitchen."
-            : matching[0].summary}</p>
+          <p className="hotel-note-fact">{hotel.summary}</p>
           <div className="hotel-note-links">
-            {matching.map((hotel) => <BookingLink key={hotel.id} id={hotel.bookingId}>{matching.length === 1 ? "Rooms & dates" : hotel.id === "fairfield" ? "Fairfield rooms" : "TownePlace rooms"}</BookingLink>)}
-            <ExternalLink href={hotelWalkingDirections(matching[0])} className="text-link">Walking directions</ExternalLink>
+            <BookingLink id={hotel.bookingId}>Rooms & dates</BookingLink>
+            <ExternalLink href={hotelWalkingDirections(hotel)} className="text-link">Walking directions</ExternalLink>
           </div>
         </> };
       })} cards={hotels.map((hotel) => ({

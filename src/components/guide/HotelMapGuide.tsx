@@ -10,15 +10,14 @@ type HotelCard = { id: string; locationId: string; name: string; content: ReactN
 export function HotelMapGuide({ locations, cards, notes, comparison, children }: {
   locations: HotelMapLocation[];
   cards: HotelCard[];
-  notes: { locationId: string; content: ReactNode; mobileAlternatives?: { id: string; number: number; label: string; content: ReactNode }[] }[];
+  notes: { locationId: string; content: ReactNode }[];
   comparison: ReactNode;
   children: ReactNode;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(0);
   const [mobileSelection, setMobileSelection] = useState<string | null>(null);
-  const mobileNote = notes.find((note) => note.locationId === mobileSelection)
-    ?? notes.flatMap((note) => note.mobileAlternatives ?? []).find((note) => note.id === mobileSelection);
+  const mobileNote = notes.find((note) => note.locationId === mobileSelection);
   const controls = useRef<(HTMLButtonElement | null)[]>([]);
   const selectedPlace = locations.find((place) => place.id === selected);
 
@@ -49,7 +48,7 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
     const className = place.edge ? "hotel-map-spillover" : "hotel-map-pin";
     const position = place.marker ? { left: `${place.marker.x}%`, top: `${place.marker.y}%` } : undefined;
     const label = <>
-      <span className="hotel-map-number" aria-hidden="true">{place.numberLabel ?? place.number}</span>
+      <span className="hotel-map-number" aria-hidden="true">{place.number}</span>
       {place.edge && <span className="hotel-map-spilloverLabel">
         <strong>{place.label}</strong>{" "}<span>~{place.minutes} min walk</span>
       </span>}
@@ -85,18 +84,9 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
       style={place.marker ? { left: `${place.marker.x}%`, top: `${place.marker.y}%` } : undefined}
     >
       <span className="hotel-map-number" aria-hidden="true">
-        {place.numberLabel ?? place.number}
+        {place.number}
       </span>
     </button>;
-  }
-
-  function mobileEdgeControls(edge: "west" | "east") {
-    return locations.filter((place) => place.edge === edge).flatMap((place) => {
-      const alternatives = notes.find((note) => note.locationId === place.id)?.mobileAlternatives;
-      return alternatives
-        ? alternatives.map(({ id, number, label }) => mobileControl({ id, number, label, minutes: place.minutes, edge }))
-        : [mobileControl(place)];
-    });
   }
 
   return <div className="hotel-map-guide">
@@ -121,10 +111,10 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
           <div className="hotel-map-mobile-directions" role="group" aria-label="Hotels beyond the map">
             <div className="hotel-map-direction-group">
               <span className="hotel-map-edge-arrow" aria-hidden="true">←</span>
-              {mobileEdgeControls("west")}
+              {locations.filter((place) => place.edge === "west").map(mobileControl)}
             </div>
             <div className="hotel-map-direction-group">
-              {mobileEdgeControls("east")}
+              {locations.filter((place) => place.edge === "east").map(mobileControl)}
               <span className="hotel-map-edge-arrow" aria-hidden="true">→</span>
             </div>
           </div>

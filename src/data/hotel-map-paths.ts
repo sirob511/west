@@ -19,6 +19,9 @@ export type HotelMapPoint = readonly [number, number];
 const westViaRioSalado: readonly HotelMapPoint[] =
   [[47, 60], [47.85, 74.37], [46.14, 75.38], [40.69, 72.16], [40.70, 87.05], [0, 88.89]];
 
+const westToTempeMarketplace: readonly HotelMapPoint[] =
+  [[47, 60], [47.85, 74.37], [46.14, 75.38], [40.69, 72.16], [40.70, 87.05], [39.18, 87.09], [39.16, 89.78], [19.01, 90.25], [17.50, 91.10], [0, 92.36]];
+
 export const hotelMapRoutes: Readonly<Record<string, readonly HotelMapPoint[]>> = {
   // Hotel walkway and Paseo Lago Vista, ending at the Courtyard building anchor.
   courtyard:
@@ -33,8 +36,8 @@ export const hotelMapRoutes: Readonly<Record<string, readonly HotelMapPoint[]>> 
   homewood: westViaRioSalado,
 
   // Fairfield and TownePlace share one building and the same visible route.
-  "marketplace-hotels":
-    [[47, 60], [47.85, 74.37], [46.14, 75.38], [40.69, 72.16], [40.70, 87.05], [39.18, 87.09], [39.16, 89.78], [19.01, 90.25], [17.50, 91.10], [0, 92.36]],
+  fairfield: westToTempeMarketplace,
+  towneplace: westToTempeMarketplace,
 
   // Paseo Lago Vista, Riverview Park's north side and the Dobson Road crossing.
   "hyatt-place":

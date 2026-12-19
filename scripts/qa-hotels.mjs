@@ -10,7 +10,7 @@ assert(["chromium", "webkit", "firefox"].includes(engine), "Supported browser en
 const walking = JSON.parse(await readFile(new URL("../src/data/hotel-walking.json", import.meta.url)));
 const browser = await ({ chromium, webkit, firefox })[engine].launch({ executablePath: process.env.HOTEL_QA_BROWSER_EXECUTABLE });
 const errors = [];
-const locations = ["courtyard", "sheraton", "hilton-garden", "homewood", "marketplace-hotels", "hyatt-place"];
+const locations = ["courtyard", "sheraton", "hilton-garden", "homewood", "fairfield", "towneplace", "hyatt-place"];
 
 async function freshPage(previous, viewport, reducedMotion = "reduce") {
   // Each viewport starts from a new document. Reloading a live Next.js page can
@@ -71,7 +71,7 @@ async function checkListings(page) {
 async function checkDesktop(page, width, height) {
   const cards = page.locator('main section[id^="hotel-"]');
   const controls = page.locator(".hotel-map-control:visible");
-  assert.equal(await controls.count(), 6);
+  assert.equal(await controls.count(), 7);
   assert.equal(await page.locator(".hotel-map-desktop-arrow:visible").count(), 2);
   assert.equal(await page.locator(".hotel-map-mobile-pin:visible").count(), 0);
   assert(await controls.evaluateAll((elements) => {
@@ -367,7 +367,7 @@ try {
   await checkMobile(page);
   await page.waitForFunction(() => document.querySelector(".hotel-map-route").getAnimations({ subtree: true }).length === 0);
   await page.setViewportSize({ width: 1440, height: 900 });
-  assert.equal(await page.locator(".hotel-map-control:visible").count(), 6);
+  assert.equal(await page.locator(".hotel-map-control:visible").count(), 7);
   assert.equal(await page.locator("#hotel-marker-hyatt-place").getAttribute("aria-pressed"), "true", "Returning to desktop preserves the selection");
   await page.waitForFunction(() => document.querySelector(".hotel-map-route").getAnimations({ subtree: true }).length === 0);
   assert.equal(parseFloat(await page.locator(".hotel-route-reveal").evaluate((el) => getComputedStyle(el).strokeDashoffset)), 0, "Desktop resize projects a complete route without replaying");
