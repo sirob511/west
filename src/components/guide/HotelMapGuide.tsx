@@ -59,7 +59,9 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
         id={`hotel-marker-${place.id}`}
         className={`${className} hotel-map-control`}
         style={position}
-        aria-label={`${place.number}. ${place.label}, about ${place.minutes} minutes walking to Sloan Park${place.edge ? `, ${place.edge} of the park` : ""}`}
+        aria-label={place.edge
+          ? `${place.number} ~${place.minutes} min walk, ${place.label}, ${place.edge} of Sloan Park`
+          : `${place.number}. ${place.label}, about ${place.minutes} minutes walking to Sloan Park`}
         aria-pressed={selected === place.id}
         tabIndex={(selected === place.id || (selected === null && index === 0)) ? 0 : -1}
         aria-controls={[`hotel-note-${place.id}`, ...matching.map((card) => `hotel-${card.id}`)].join(" ")}
@@ -77,7 +79,7 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
     return <button
       type="button" key={place.id}
       className={edge ? "hotel-map-mobile-direction" : "hotel-map-pin hotel-map-mobile-pin"}
-      aria-label={`View ${place.label} hotel details${edge ? `, ${edge} of Sloan Park` : ""}`}
+      aria-label={`${place.number}. View ${place.label} hotel details${edge ? `, ${edge} of Sloan Park` : ""}`}
       aria-pressed={mobileSelection === place.id}
       aria-controls="hotel-map-mobile-note"
       onClick={() => setMobileSelection(place.id)}
@@ -91,7 +93,7 @@ export function HotelMapGuide({ locations, cards, notes, comparison, children }:
 
   return <div className="hotel-map-guide">
     <noscript><style>{`.hotel-map-control, .hotel-map-mobile-pin, .hotel-map-mobile-directions, .hotel-card-select, .hotel-map-note { display: none !important; }`}</style></noscript>
-    <figure className="hotel-map-figure" aria-label="Hotels around Sloan Park">
+    <figure className="orientation-map hotel-map-figure" aria-label="Hotels around Sloan Park">
       <div className="hotel-map-stage">
         <div className="hotel-map-artwork map-picture-column">
           <div className="hotel-map-picture orientation-picture">

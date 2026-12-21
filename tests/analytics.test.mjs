@@ -15,16 +15,16 @@ function loadTypescript(path, dependencies, globals = {}) {
    esModuleInterop: true,
   },
  });
- const module = {exports: {}};
+ const testModule = {exports: {}};
  vm.runInNewContext(outputText, {
-  module, exports: module.exports,
+  module: testModule, exports: testModule.exports,
   require(name) {
    assert(Object.hasOwn(dependencies, name), 'Unexpected test dependency: ' + name);
    return dependencies[name];
   },
   ...globals,
  });
- return module.exports;
+ return testModule.exports;
 }
 
 function findButton(tree) {
@@ -63,12 +63,10 @@ for (const mode of ['working', 'missing', 'throwing', 'rejecting']) {
    '@/data/experiences': {experiences: [
     {id: 'game', title: 'Sloan Park'}, {id: 'practice', title: 'Practice'},
    ]},
-   '@/data/guide-map': {activityLandmarks: {game: []}, activityMapNotes: {}},
    '@/components/illustrations/ExperienceArt': {ExperienceArt: 'ExperienceArt'},
    '@/components/layout/SeasonNotice': {SeasonNotice: 'SeasonNotice'},
-   './MapHotspots': {MapHotspots: 'MapHotspots'},
   }, {window: {AudioContext: class {constructor() {throw new Error('audio unavailable');}}}});
-  const tree = ExploreGuide({mapArtwork: null});
+  const tree = ExploreGuide({guides: {game: null}});
   const choices = tree.props.children[0].props.children;
   findButton(choices[0]).props.onClick(); // Already-active topic must not register again.
   findButton(choices[1]).props.onClick();

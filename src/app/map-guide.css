@@ -29,7 +29,7 @@
 .map-place-fact[data-active="true"] { border-color: #bdc9b5; border-left-color: #a34f34; background: #e8edde; }
 .map-fact-select { position: absolute; inset: 0; width: 100%; height: 100%; appearance: none; border: 0; border-radius: 3px; background: transparent; cursor: pointer; }
 .map-fact-select:focus-visible { outline: 2px solid #a34f34; outline-offset: 3px; }
-.map-place-fact a { position: relative; z-index: 1; }
+.map-place-fact a { position: relative; z-index: 1; min-height: 24px; }
 .map-place-fact :is(h2,h3) { display: flex; align-items: baseline; gap: 9px; font: 450 1.5rem/1.25 var(--font-display); margin: 0 0 12px; }
 .map-place-fact :is(h2,h3) a { text-decoration: underline; text-decoration-color: #b5bcae; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .map-place-fact :is(h2,h3) a:hover { color: #87442e; text-decoration-color: currentColor; }

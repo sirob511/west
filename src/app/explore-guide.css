@@ -52,7 +52,7 @@
 .atlas-choice > :is(button, a):focus-visible { outline: 2px solid #a34f34; outline-offset: 2px; }
 .atlas-place { min-width: 0; }
 .map-season-notice > a { padding: 10px 16px; font-size: .8125rem; }
-.activity-atlas .map-guide-layout {
+.activity-atlas :is(.map-guide-layout, .hotel-map-stage) {
   display: block;
   padding: 12px 12px 0;
   background: #f4f0e3;
@@ -62,35 +62,20 @@
 }
 .activity-atlas .orientation-picture { outline: 1px solid #c9c6af80; }
 .atlas-place[data-activity="game"] .map-hotspot .map-label { top: auto; bottom: 100%; }
-.activity-atlas .map-place-facts {
-  border: 0;
-  padding: 24px 16px 25px;
-  min-height: 190px;
-  gap: 24px;
-  grid-template-columns: minmax(0, 1fr);
-}
-.activity-atlas .map-place-facts[data-place-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.activity-atlas .map-place-fact { display: block; }
-.activity-atlas .map-place-fact h2 {
+.activity-atlas .map-place-facts { border: 0; padding-block: 12px; gap: 10px; }
+.activity-atlas .map-place-facts[data-place-count="1"] { padding: 24px 16px 25px; min-height: 190px; }
+.activity-atlas [data-place-count="1"] .map-place-fact h2 {
   font-size: 1.8rem;
   letter-spacing: -.025em;
   align-items: center;
   gap: 12px;
   margin-bottom: 13px;
 }
-.activity-atlas .map-place-fact p { max-width: 66ch; font-size: 1rem; margin-bottom: 17px; }
-.activity-atlas .map-fact-number {
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 25px;
-  height: 25px;
-  border: 1px solid #b76d4b;
-  border-radius: 50%;
-  font-size: .75rem;
+.activity-atlas [data-place-count="1"] .map-place-fact p { max-width: 66ch; font-size: 1rem; margin-bottom: 17px; }
+.activity-atlas [data-place-count="1"] .map-fact-number { border-color: #b76d4b; }
+@media (min-width: 761px) {
+  .activity-atlas .practice-guide .map-place-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.activity-atlas .map-place-fact .text-link { font-size: .875rem; }
-.atlas-map-note { font-size: .75rem; line-height: 1.55; color: var(--color-ink-soft); padding-top: 12px; }
 .illustrated-home > .guide-reading-list { margin-top: 32px; padding-top: 0; border-top: 0; gap: 16px; }
 .illustrated-home > .guide-reading-list a {
   display: flex;
@@ -111,9 +96,8 @@
   .atlas-choice-title { font-size: 1.25rem; }
   .atlas-choice > :is(button, a) { grid-template-columns: minmax(0, 1fr) 70px; gap: 10px; padding-left: 13px; min-height: 88px; }
   .atlas-choice-art, .atlas-choice-art > img, .atlas-choice-art .experience-art { width: 70px; height: 70px; }
-  .activity-atlas .map-place-facts { padding: 20px 12px 22px; min-height: 258px; }
-  .activity-atlas .map-place-fact h2 { font-size: 1.6rem; }
-  .activity-atlas .map-place-facts[data-place-count="2"] { grid-template-columns: minmax(0, 1fr); }
+  .activity-atlas .map-place-facts[data-place-count="1"] { padding: 20px 12px 22px; min-height: 258px; }
+  .activity-atlas [data-place-count="1"] .map-place-fact h2 { font-size: 1.6rem; }
   .activity-atlas .map-hotspot .map-label { font-size: .625rem; }
 }
 @media (max-width: 1000px) and (min-width: 761px) {
@@ -135,13 +119,13 @@
   }
   .atlas-choice-title { font-size: 1.1rem; line-height: 1.23; }
   .atlas-choice-art, .atlas-choice-art > img, .atlas-choice-art .experience-art { width: 48px; height: 48px; }
-  .activity-atlas .map-guide-layout { padding: 7px 7px 0; }
+  .activity-atlas :is(.map-guide-layout, .hotel-map-stage) { padding: 7px 7px 0; }
   .map-season-notice > a { align-items: center; padding: 8px 12px; font-size: .75rem; gap: 12px; }
   .map-season-notice .season-banner-link { max-width: 112px; white-space: normal; }
-  .activity-atlas .map-place-facts { min-height: 196px; padding: 20px 12px 23px; }
-  .activity-atlas .map-place-facts[data-place-count="2"] { grid-template-columns: minmax(0, 1fr); }
-  .activity-atlas .map-place-fact h2 { font-size: 1.5rem; margin-bottom: 11px; gap: 9px; }
-  .activity-atlas .map-place-fact p { font-size: .9375rem; margin-bottom: 14px; }
+  .activity-atlas .map-place-facts { gap: 3px; padding-block: 8px; }
+  .activity-atlas .map-place-facts[data-place-count="1"] { min-height: 196px; padding: 20px 12px 23px; }
+  .activity-atlas [data-place-count="1"] .map-place-fact h2 { font-size: 1.5rem; margin-bottom: 11px; gap: 9px; }
+  .activity-atlas [data-place-count="1"] .map-place-fact p { font-size: .9375rem; margin-bottom: 14px; }
   .illustrated-home > .guide-reading-list { margin-top: 25px; padding-top: 0; gap: 10px; }
   .illustrated-home > .guide-reading-list a { font-size: 1.15rem; min-height: 72px; padding: 16px 18px; }
 }
@@ -153,6 +137,5 @@
 @media print {
   .activity-atlas { display: block; }
   .atlas-choices { display: none; }
-  .activity-atlas .map-guide-layout { border: 0; padding: 0; box-shadow: none; }
-  .activity-atlas .map-place-fact { display: block; }
+  .activity-atlas :is(.map-guide-layout, .hotel-map-stage) { border: 0; padding: 0; box-shadow: none; }
 }

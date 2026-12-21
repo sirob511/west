@@ -8,13 +8,20 @@ const browser = await ({ chromium, firefox }[engine]).launch();
 const routes = [["/", 1], ["/neighborhood", 5], ["/watch-practice", 3], ["/autographs", 2]];
 const activities = [
   { id: "game", title: "Sloan Park", count: 1, first: "Sloan Park", guide: "/sloan-park" },
-  { id: "practice", title: "Watch practice", count: 2, first: "Fields 3–6", guide: "/watch-practice" },
-  { id: "autographs", title: "Autographs", count: 2, first: "Field 1 · Red Lot", guide: "/autographs" },
-  { id: "stay", title: "Hotels", count: 1, first: "Wrigleyville West hotels", guide: "/where-to-stay" },
+  { id: "practice", title: "Watch practice", count: 3, first: "Fields 3–6", guide: "/watch-practice", full: true },
+  { id: "autographs", title: "Autographs", count: 2, first: "Field 1 · Red Lot", guide: "/autographs", full: true },
+  { id: "stay", title: "Hotels", count: 7, guide: "/where-to-stay", full: true },
   { id: "food", title: "Eat & drink", count: 1, first: "Hotel restaurants", guide: "/food-and-drink" },
 ];
 async function settle(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+async function guideDetails(root) {
+  return root.locator(".map-place-facts, figcaption, .map-guide-support, .guide-sources, .hotel-walk-comparison, .hotel-map-cards, .hotel-map-guide + .fine-print, .answer-details")
+    .evaluateAll(sections => sections.map(section => ({
+      text: section.innerText.replace(/\s+/g, " ").trim(),
+      links: [...section.querySelectorAll("a")].map(link => link.getAttribute("href")),
+    })));
 }
 async function assertReadableFacts(map, count, context) {
   const facts = map.locator(".map-place-fact");
@@ -54,6 +61,9 @@ try {
       return rect.top >= 0 && rect.bottom <= innerHeight;
     })), `All five activity choices visible on the first screen at ${width}px`);
     const homeURL = page.url();
+    const artwork = atlas.locator(".orientation-picture");
+    const mapBox = await artwork.boundingBox();
+    const guide = await browser.newPage({ viewport: page.viewportSize() });
     for (const activity of activities) {
       const button = choices.getByRole("button", { name: activity.title, exact: true });
       const beforeScroll = await page.evaluate(() => scrollY);
@@ -64,20 +74,44 @@ try {
       assert.equal(await choices.locator('[aria-pressed="true"]').count(), 1, "One selected activity");
       assert.equal(await button.getAttribute("aria-controls"), await atlas.getAttribute("id"));
       assert(await button.evaluate(el => document.activeElement === el), "Activity selection retains focus");
-      assert.equal(await atlas.locator(".map-hotspot").count(), activity.count, `${activity.id}: matching locations`);
-      await assertReadableFacts(atlas, activity.count, `${activity.id} at ${width}px`);
-      assert(await atlas.getByRole("heading", { name: activity.first, exact: true }).isVisible());
-      assert.equal(await atlas.locator(".map-place-fact :is(h2,h3) a").first().getAttribute("href"), activity.guide);
-      assert.equal(await atlas.locator(".map-place-fact > .text-link").first().getAttribute("href"), activity.guide);
+      assert.deepEqual(await artwork.boundingBox(), mapBox, `${activity.id}: same map position and size`);
+      if (activity.id === "stay") {
+        assert.equal(await atlas.locator(".hotel-map-card:visible").count(), activity.count);
+        const pins = atlas.locator(".hotel-map-control:visible, .hotel-map-mobile-pin:visible, .hotel-map-mobile-direction:visible");
+        assert.equal(await pins.count(), activity.count);
+        for (const [index, pin] of (await pins.all()).entries()) {
+          await pin.click();
+          const strip = atlas.locator('.hotel-map-note-panel:visible, .hotel-map-mobile-note:visible');
+          const box = await strip.boundingBox();
+          assert(box.y >= mapBox.y + mapBox.height && box.width >= mapBox.width, "Selected hotel spans the space below the map");
+          const card = atlas.locator(".hotel-map-card").nth(index);
+          assert.equal(await strip.locator(".hotel-note-links .booking-link a").getAttribute("href"), await card.locator("h2 a").getAttribute("href"));
+          assert.equal(await strip.locator(".hotel-note-links > a").getAttribute("href"), await card.locator(".hotel-links > a").getAttribute("href"));
+          assert.deepEqual(await artwork.boundingBox(), mapBox, "Selection must not move or resize the map");
+        }
+      } else {
+        assert.equal(await atlas.locator(".map-hotspot").count(), activity.count, `${activity.id}: matching locations`);
+        await assertReadableFacts(atlas, activity.count, `${activity.id} at ${width}px`);
+        assert(await atlas.getByRole("heading", { name: activity.first, exact: true }).isVisible());
+      }
+      if (activity.full) {
+        assert.equal(await atlas.locator(`a[href="${activity.guide}"]`).count(), 0, "No detour for more details");
+        await guide.goto(base + activity.guide, { waitUntil: "networkidle" });
+        assert.deepEqual(await guideDetails(atlas), await guideDetails(guide.locator("main")), `${activity.id}: home matches the guide's copy and links`);
+      } else {
+        assert.equal(await atlas.locator(".map-place-fact :is(h2,h3) a").first().getAttribute("href"), activity.guide);
+        assert.equal(await atlas.locator(".map-place-fact > .text-link").first().getAttribute("href"), activity.guide);
+      }
       assert.equal(page.url(), homeURL, `${activity.id}: selecting an activity must not navigate`);
       assert(Math.abs(await page.evaluate(() => scrollY) - beforeScroll) < 1, `${activity.id}: selecting an activity must not scroll at ${width}px`);
     }
-    // A shorter next activity must not retain the previous map's second location.
+    await guide.close();
+    // A shorter next activity must not retain the previous map's third location.
     await choices.getByRole("button", { name: "Watch practice", exact: true }).click();
     await atlas.locator(".map-hotspot").last().click();
     await choices.getByRole("button", { name: "Hotels", exact: true }).click();
-    await assertReadableFacts(atlas, 1, `hotels after practice at ${width}px`);
-    assert(await atlas.getByRole("heading", { name: "Wrigleyville West hotels", exact: true }).isVisible());
+    assert.equal(await atlas.locator(".hotel-map-card:visible").count(), 7);
+    assert.equal(await atlas.locator('.hotel-map-figure [aria-pressed="true"]').count(), 0);
     for (const [title, key, id] of [["Watch practice", "Space", "practice"], ["Autographs", "Enter", "autographs"]]) {
       const button = choices.getByRole("button", { name: title, exact: true });
       await button.focus();
@@ -89,9 +123,8 @@ try {
       assert(Math.abs(await page.evaluate(() => scrollY) - beforeScroll) < 1, `${key}: activity selection must not scroll`);
       assert(await button.evaluate(el => document.activeElement === el));
     }
-    await atlas.locator('.map-place-fact[data-active="true"]').getByRole("link", { name: "Autograph guide", exact: true }).click();
-    await page.waitForURL(base + "/autographs");
-    console.log(`✓ Six activities update one shared map, preserve focus/position, and link explicitly to guides at ${width}px`);
+    assert(await atlas.getByRole("heading", { name: "When to go", exact: true }).isVisible());
+    console.log(`✓ Five activities share one map, including full hotel, practice and autograph guides at ${width}px`);
     for (const [route, count] of routes) {
       await page.goto(base + route, { waitUntil: "networkidle" });
       const map = page.locator(".orientation-map");

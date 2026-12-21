@@ -50,7 +50,7 @@ export function OrientationMap({
       <MapHotspots landmarks={visibleLandmarks} headingLevel={headingLevel}>
         <MapArtwork compact={compact} />
       </MapHotspots>
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

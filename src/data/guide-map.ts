@@ -32,7 +32,7 @@ const positions = {
   rightFieldArea: { x: 53, y: 65 },
 } as const;
 
-const gameLandmarks: readonly OrientationLandmark[] = [
+export const gameLandmarks: readonly OrientationLandmark[] = [
   {
     number: 1,
     label: "Sloan Park",
@@ -48,16 +48,12 @@ export const practiceLandmarks: readonly OrientationLandmark[] = [
     number: 1,
     label: "Fields 3–6",
     description: "Watch Cubs workouts on the public fields at the west end of the complex. Use the marked viewing areas and follow staff directions.",
-    href: "/watch-practice",
-    linkLabel: "Practice times & access",
     ...positions.westFields,
   },
   {
     number: 2,
     label: "Main practice fields",
     description: "Across Clark Street from Sloan Park: Fields 1 and 2. Watch from the public viewing areas when open. The performance center is staff only.",
-    href: "/watch-practice",
-    linkLabel: "Practice guide",
     ...positions.mainFields,
   },
   {
@@ -77,16 +73,12 @@ export const autographLandmarks: readonly OrientationLandmark[] = [
     number: 1,
     label: "Field 1 · Red Lot",
     description: "Children 12 and under: ask staff for the autograph area beside Field 1 and the Red Lot before a home game. Bring an item and a pen.",
-    href: "/autographs",
-    linkLabel: "Autograph guide",
     ...positions.fieldOne,
   },
   {
     number: 2,
     label: "Home Plate Gate",
     description: "Wait in the public area by the player walkway outside the stadium’s southwest side. Players sometimes stop on their way from practice before home games, usually for children. Keep the walkway clear.",
-    href: "/autographs",
-    linkLabel: "Autograph timing & access",
     ...positions.homePlateGate,
   },
 ];
@@ -103,7 +95,7 @@ const stayLandmarks: readonly OrientationLandmark[] = [
   },
 ];
 
-const foodLandmarks: readonly OrientationLandmark[] = [
+export const foodLandmarks: readonly OrientationLandmark[] = [
   {
     number: 1,
     label: "Hotel restaurants",
@@ -114,14 +106,6 @@ const foodLandmarks: readonly OrientationLandmark[] = [
   },
 ];
 
-export const activityLandmarks: Record<GuideActivityId, readonly OrientationLandmark[]> = {
-  game: gameLandmarks,
-  practice: practiceLandmarks.slice(0, 2),
-  autographs: autographLandmarks,
-  stay: stayLandmarks,
-  food: foodLandmarks,
-};
-
 // Mesa Riverview projects to x=115.887%, outside the watercolor crop. Keep its
 // useful dining information in text rather than inventing a location on the map.
 export const activityMapNotes: Partial<Record<GuideActivityId, string>> = {
@@ -130,7 +114,7 @@ export const activityMapNotes: Partial<Record<GuideActivityId, string>> = {
 };
 
 export const defaultLandmarks: readonly OrientationLandmark[] = [
-  practiceLandmarks[0],
+  { ...practiceLandmarks[0], href: "/watch-practice", linkLabel: "Practice times & access" },
   { ...practiceLandmarks[1], href: "/autographs", linkLabel: "Autograph locations" },
   { ...gameLandmarks[0], number: 3 },
   { ...stayLandmarks[0], number: 4 },

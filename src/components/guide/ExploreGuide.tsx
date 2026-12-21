@@ -6,19 +6,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { experiences } from "@/data/experiences";
-import { activityLandmarks, activityMapNotes, type GuideActivityId } from "@/data/guide-map";
+import type { GuideActivityId } from "@/data/guide-map";
 import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
 import { SeasonNotice } from "@/components/layout/SeasonNotice";
-import { MapHotspots } from "./MapHotspots";
 
 const activities = experiences.slice(0, 5);
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
-/** The same place, explored through five experiences. Ordinary guide links are
- * the server-rendered fallback; hydration adds only local map selection. */
-export function ExploreGuide({ mapArtwork }: { mapArtwork: ReactNode }) {
+/** Show one guide in place. Without JavaScript the choices link to their pages. */
+export function ExploreGuide({ guides }: { guides: Record<GuideActivityId, ReactNode> }) {
   const [selected, setSelected] = useState<GuideActivityId>("game");
   const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const panelId = useId();
@@ -50,14 +48,9 @@ export function ExploreGuide({ mapArtwork }: { mapArtwork: ReactNode }) {
           );
         })}
       </div>
-      <div id={panelId} className="atlas-place" data-activity={selected}>
-        <figure className="orientation-map">
-          <SeasonNotice atMap />
-          <MapHotspots key={selected} landmarks={activityLandmarks[selected]}>
-            {mapArtwork}
-          </MapHotspots>
-          {activityMapNotes[selected] && <p className="atlas-map-note">{activityMapNotes[selected]}</p>}
-        </figure>
+      <div key={selected} id={panelId} className="atlas-place" data-activity={selected}>
+        <SeasonNotice atMap />
+        {guides[selected]}
       </div>
     </section>
   );

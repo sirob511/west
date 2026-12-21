@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const base = process.argv[2] || "http://localhost:3000";
 const engineName = process.env.QA_BROWSER || "chromium";
 const browser = await ({ chromium, firefox, webkit }[engineName]).launch();
-const routes = ["/", "/watch-practice", "/neighborhood", "/sloan-park", "/autographs", "/where-to-stay", "/food-and-drink", "/beyond-baseball", "/experiences", "/plan-your-visit", "/spring-training", "/spring-training/2027", "/spring-training/2027/updates", "/do-you-need-a-car", "/spring-training-with-a-dog", "/history", "/about", "/sources", "/legal"];
+const routes = ["/", "/watch-practice", "/neighborhood", "/sloan-park", "/autographs", "/where-to-stay", "/food-and-drink", "/beyond-baseball", "/experiences", "/plan-your-visit", "/spring-training", "/spring-training/spring-breakout", "/spring-training/2027", "/spring-training/2027/updates", "/do-you-need-a-car", "/spring-training-with-a-dog", "/history", "/about", "/sources", "/legal"];
 async function assertExternalWarnings(page, context) {
   const badLinks = await page.locator("main a[href]").evaluateAll(anchors => anchors.filter(a => {
     if (!/^https?:/.test(a.href) || new URL(a.href).origin === location.origin) return false;
@@ -30,7 +30,7 @@ async function assertSeasonNotice(page) {
   const notice = page.getByRole("complementary", { name: "Spring training status", exact: true });
   assert.equal(await notice.count(), 1, "Exactly one spring-training notice on each route");
   assert(await notice.isVisible());
-  assert.equal(await page.locator(home ? ".atlas-place .orientation-map > .season-banner" : "body > .season-banner").count(), 1, home ? "Home notice belongs above the map" : "Guide notice belongs above the header");
+  assert.equal(await page.locator(home ? ".atlas-place > .season-banner:first-child" : "body > .season-banner").count(), 1, home ? "Home notice belongs above the map" : "Guide notice belongs above the header");
   assert.equal(await notice.locator("time, .season-banner-date").count(), 0, "No date clutter in the notice");
   assert.doesNotMatch(await notice.locator(".season-banner-link").innerText(), /\d/, "Update link does not repeat a date");
   assert.equal(await notice.getByRole("link").getAttribute("href"), "/spring-training/2027/updates");
@@ -79,8 +79,10 @@ try {
   await page.getByRole("group", { name: "Choose an activity", exact: true }).getByRole("button", { name: "Watch practice", exact: true }).click();
   assert.equal(new URL(page.url()).pathname, "/", "Choosing an activity stays in the illustrated explorer");
   assert.equal(await page.locator(".atlas-place").getAttribute("data-activity"), "practice");
-  assert.equal(await page.locator(".atlas-place .map-place-fact:visible").count(), 2, "Both practice locations are readable without selecting a pin");
-  await page.locator('.atlas-place .map-place-fact[data-active="true"]').getByRole("link", { name: "Practice times & access", exact: true }).click();
+  assert.equal(await page.locator(".atlas-place .map-place-fact:visible").count(), 3, "All three practice locations are readable without selecting a pin");
+  await assertPracticeAnswers(page);
+  await page.locator(".site-menu summary").click();
+  await page.locator(".site-menu-panel").getByRole("link", { name: "Watch practice", exact: true }).click();
   await page.waitForURL(base + "/watch-practice");
   await assertSeasonNotice(page);
   assert.match(await page.locator("h1:visible").innerText(), /watch Cubs practice/i);

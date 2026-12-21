@@ -20,7 +20,7 @@ export const guidePages: GuidePage[] = [
     path: "/",
     title: "Cubs Spring Training in Mesa: Plan Your Trip",
     description: "Watch the Cubs, explore the practice fields, try for an autograph and stay near Sloan Park. An independent illustrated guide to spring training in Mesa, Arizona.",
-    lastModified: "2026-12-03",
+    lastModified: "2026-12-21",
     changeFrequency: "weekly",
     priority: 1,
   },

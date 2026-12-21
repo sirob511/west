@@ -324,7 +324,9 @@ try {
   for (const entry of collection.mainEntity.itemListElement) {
     const id = new URL(entry.url).hash;
     assert.equal(await page.locator(`${id} h2 a`).getAttribute("href"), entry.item.url);
-    assert((await page.locator(id).innerText()).includes(entry.item.name));
+    // Phones show the short brand name. The full name still matches the schema.
+    assert.equal(await page.locator(`${id} .hotel-name-full`).textContent(), entry.item.name);
+    assert(await page.locator(`${id} .hotel-name-short`).isVisible());
   }
   const factSheet = await (await fetch(`${base}/llms-full.txt`)).text();
   assert(collection.mainEntity.itemListElement.every((entry) => factSheet.includes(entry.item.name)));
@@ -380,7 +382,7 @@ try {
     assert.equal(await staticPage.locator('main section[id^="hotel-"]:visible').count(), 7);
     assert.equal(await staticPage.locator('.hotel-map-card[data-active="true"]').count(), 0, "Server-rendered cards do not preselect a hotel");
     assert.equal(await staticPage.locator(".hotel-map-control:visible, .hotel-card-select:visible, .hotel-map-note:visible").count(), 0);
-    assert.equal(await staticPage.locator('figure a[href^="#hotel-"]:visible').count(), width > 1100 ? 6 : 0);
+    assert.equal(await staticPage.locator('figure a[href^="#hotel-"]:visible').count(), width > 1100 ? locations.length : 0);
     if (width > 1100) {
       await staticPage.locator('figure a[href="#hotel-hyatt-place"]').click();
       assert(staticPage.url().endsWith("#hotel-hyatt-place"));

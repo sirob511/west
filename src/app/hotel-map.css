@@ -118,6 +118,7 @@
 .hotel-map-card .hotel-walk { color: #284a3b; font-size: 1rem; }
 .hotel-map-card .hotel-address { font-size: .8125rem; }
 .hotel-map-card .hotel-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; }
+.hotel-map-card .hotel-links .text-link { min-height: 24px; }
 .hotel-map-cardSelect { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; border-radius: 3px; }
 /* The full facts remain in the hotel cards; short screens keep the map note
    to the selected name, walk and direct actions so it cannot obscure a pin. */
@@ -251,4 +252,55 @@
   .hotel-map-card h2 { margin-bottom: 6px; }
   .hotel-map-card p { margin-bottom: 5px; }
   .hotel-map-card .hotel-links { margin-top: 8px; gap: 4px 16px; }
+}
+
+/* Home keeps the full map width and places the selected hotel below it. */
+.atlas-place .hotel-map-figure { margin-bottom: 16px; }
+.atlas-place .hotel-summary { margin-bottom: 12px; font-weight: 600; }
+.atlas-place .hotel-map-ballpark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: #284a3b;
+  border: 2px solid #fffdf4;
+}
+.atlas-place .hotel-map-ballpark::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: #fffdf4;
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+.atlas-place .hotel-map-edges { flex-wrap: wrap; }
+.atlas-place :is(.hotel-map-west, .hotel-map-east) { display: flex; flex-wrap: wrap; }
+.atlas-place .hotel-map-east { margin-left: auto; }
+.atlas-place .hotel-map-spillover { padding-inline: 2px; }
+.atlas-place .hotel-map-note { margin-block: 4px 12px; }
+.atlas-place .hotel-map-note-empty { align-self: center; padding-inline: 14px; }
+.atlas-place .hotel-map-note-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 7px 14px;
+}
+.atlas-place .hotel-note-heading { flex: 1 1 13rem; gap: 2px; }
+.atlas-place .hotel-note-heading h2 { font-size: 1.2rem; }
+.atlas-place .hotel-note-heading p { font-size: .875rem; }
+.atlas-place .hotel-note-fact { display: block; flex: 1.3 1 14rem; margin: 0; font-size: .875rem; }
+.atlas-place .hotel-map-note-panel .hotel-note-links { flex-direction: column; align-items: center; gap: 4px; margin: 0; }
+.atlas-place .hotel-note-links .text-link { display: inline-flex; align-items: center; }
+.atlas-place .hotel-walk-number { flex-shrink: 0; }
+@media (max-width: 1100px) {
+  .atlas-place .hotel-map-mobile-note:not(:empty) { margin: 0; padding: 9px 10px 3px; }
+  .atlas-place .hotel-map-mobile-note .hotel-note-fact { display: none; }
+}
+@media (min-width: 651px) and (max-width: 1100px) {
+  .atlas-place .hotel-map-mobile-note:not(:empty) { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 14px; }
+}
+@media (max-width: 360px) {
+  .atlas-place .hotel-map-direction-group, .atlas-place .hotel-map-edge-arrow { padding-inline: 0; }
+  .atlas-place .hotel-note-links .text-link { font-size: .8125rem; }
+  .atlas-place .hotel-summary { font-size: .875rem; }
 }
