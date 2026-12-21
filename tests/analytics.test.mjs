@@ -61,13 +61,14 @@ for (const mode of ['working', 'missing', 'throwing', 'rejecting']) {
    'next/image': 'Image',
    'next/link': 'Link',
    '@/data/experiences': {experiences: [
-    {id: 'game', title: 'Sloan Park'}, {id: 'practice', title: 'Practice'},
+    {id: 'game', title: 'Sloan Park'}, {id: 'practice', title: 'Practice'}, {id: 'food', title: 'Eat & drink'},
    ]},
    '@/components/illustrations/ExperienceArt': {ExperienceArt: 'ExperienceArt'},
    '@/components/layout/SeasonNotice': {SeasonNotice: 'SeasonNotice'},
   }, {window: {AudioContext: class {constructor() {throw new Error('audio unavailable');}}}});
-  const tree = ExploreGuide({guides: {game: null}});
+  const tree = ExploreGuide({guides: {game: null, practice: null}});
   const choices = tree.props.children[0].props.children;
+  assert.equal(choices.length, 2, 'Only activities with homepage panels get buttons');
   findButton(choices[0]).props.onClick(); // Already-active topic must not register again.
   findButton(choices[1]).props.onClick();
   assert.deepEqual(updates, ['game', 'practice']);

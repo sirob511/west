@@ -10,13 +10,13 @@ import type { GuideActivityId } from "@/data/guide-map";
 import { ExperienceArt } from "@/components/illustrations/ExperienceArt";
 import { SeasonNotice } from "@/components/layout/SeasonNotice";
 
-const activities = experiences.slice(0, 5);
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
 /** Show one guide in place. Without JavaScript the choices link to their pages. */
 export function ExploreGuide({ guides }: { guides: Record<GuideActivityId, ReactNode> }) {
+  const activities = experiences.filter(({ id }) => id in guides);
   const [selected, setSelected] = useState<GuideActivityId>("game");
   const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const panelId = useId();

@@ -42,8 +42,8 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     }
     if (path === "/") {
       const activityButtons = page.getByRole("group", { name: "Choose an activity", exact: true }).getByRole("button");
-      if (await activityButtons.count() !== 5 || await page.locator("main .orientation-map").count() !== 1 || await page.locator("main .home-area").count() !== 0) {
-        console.log("✗ home must offer five activity choices beside one shared map"); failures++;
+      if (await activityButtons.count() !== 4 || await page.locator("main .orientation-map").count() !== 1 || await page.locator("main .home-area").count() !== 0) {
+        console.log("✗ home must offer four activity choices beside one shared map"); failures++;
       }
     }
     const label = `${path} @${w}px`;

@@ -11,7 +11,6 @@ const activities = [
   { id: "practice", title: "Watch practice", count: 3, first: "Fields 3–6", guide: "/watch-practice", full: true },
   { id: "autographs", title: "Autographs", count: 2, first: "Field 1 · Red Lot", guide: "/autographs", full: true },
   { id: "stay", title: "Hotels", count: 7, guide: "/where-to-stay", full: true },
-  { id: "food", title: "Eat & drink", count: 1, first: "Hotel restaurants", guide: "/food-and-drink" },
 ];
 async function settle(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -53,13 +52,13 @@ try {
     const choices = page.getByRole("group", { name: "Choose an activity", exact: true });
     const atlas = page.locator(".atlas-place");
     await choices.getByRole("button").first().waitFor();
-    assert.equal(await choices.getByRole("button").count(), 5);
+    assert.equal(await choices.getByRole("button").count(), activities.length);
     assert.equal(await page.locator("main .orientation-map").count(), 1, "The home explorer shares one map");
     assert.equal(await page.locator(".home-area").count(), 0, "No separate home map section");
     assert(await choices.getByRole("button").evaluateAll(buttons => buttons.every(button => {
       const rect = button.getBoundingClientRect();
       return rect.top >= 0 && rect.bottom <= innerHeight;
-    })), `All five activity choices visible on the first screen at ${width}px`);
+    })), `All activity choices visible on the first screen at ${width}px`);
     const homeURL = page.url();
     const artwork = atlas.locator(".orientation-picture");
     const mapBox = await artwork.boundingBox();
@@ -124,7 +123,7 @@ try {
       assert(await button.evaluate(el => document.activeElement === el));
     }
     assert(await atlas.getByRole("heading", { name: "When to go", exact: true }).isVisible());
-    console.log(`✓ Five activities share one map, including full hotel, practice and autograph guides at ${width}px`);
+    console.log(`✓ ${activities.length} activities share one map, including full hotel, practice and autograph guides at ${width}px`);
     for (const [route, count] of routes) {
       await page.goto(base + route, { waitUntil: "networkidle" });
       const map = page.locator(".orientation-map");
@@ -196,7 +195,7 @@ try {
     if (route === "/") {
       const choices = plain.getByRole("group", { name: "Choose an activity", exact: true });
       assert.equal(await choices.getByRole("button").count(), 0, "No nonworking activity controls without JavaScript");
-      assert.equal(await choices.getByRole("link").count(), 5, "All five guide links available without JavaScript");
+      assert.equal(await choices.getByRole("link").count(), activities.length, "All guide links available without JavaScript");
       for (const activity of activities) {
         const link = choices.getByRole("link", { name: activity.title, exact: true });
         assert(await link.isVisible());

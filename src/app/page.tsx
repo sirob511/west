@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/meta";
-import { activityMapNotes, foodLandmarks, gameLandmarks } from "@/data/guide-map";
+import { gameLandmarks } from "@/data/guide-map";
 import { AutographsGuide } from "@/components/guide/AutographsGuide";
 import { ExploreGuide } from "@/components/guide/ExploreGuide";
 import { HomeOpener } from "@/components/guide/HomeOpener";
@@ -19,7 +19,6 @@ export default function Home() {
         practice: <div className="practice-guide"><PracticeGuide /></div>,
         autographs: <div className="autograph-guide"><AutographsGuide /></div>,
         stay: <HotelGuide home />,
-        food: <OrientationMap landmarks={foodLandmarks} caption={activityMapNotes.food} />,
       }} />
       <nav className="guide-reading-list" aria-label="More useful guides">
         <Link href="/do-you-need-a-car"><span className="reading-title">Do I need a rental car?</span><span className="reading-arrow" aria-hidden="true">→</span></Link>

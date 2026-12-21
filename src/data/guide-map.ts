@@ -10,7 +10,7 @@ export type OrientationLandmark = {
   y: number;
 };
 
-export type GuideActivityId = "game" | "practice" | "autographs" | "stay" | "food";
+export type GuideActivityId = "game" | "practice" | "autographs" | "stay";
 
 // Coordinates are percentages of sloan-neighborhood-watercolor.webp.
 // The source is map-frame.json (1600×871), cropped to (180,310,840,310).
@@ -95,22 +95,8 @@ const stayLandmarks: readonly OrientationLandmark[] = [
   },
 ];
 
-export const foodLandmarks: readonly OrientationLandmark[] = [
-  {
-    number: 1,
-    label: "Hotel restaurants",
-    description: "Breakfast and coffee at the Courtyard Bistro; dinner from 5 p.m. at the Sheraton’s Stats Sports Grill. Both are just east of Sloan Park.",
-    href: "/food-and-drink",
-    linkLabel: "Menus, hours & nearby food",
-    ...positions.nearbyHotels,
-  },
-];
-
-// Mesa Riverview projects to x=115.887%, outside the watercolor crop. Keep its
-// useful dining information in text rather than inventing a location on the map.
 export const activityMapNotes: Partial<Record<GuideActivityId, string>> = {
   practice: "2027 workout times aren’t posted yet. The lockout may affect public access.",
-  food: "More restaurants: Mesa Riverview, east of Dobson Road beyond this map. About a 20-minute walk from Sloan Park, depending on the restaurant. Confirm restaurant hours for your visit.",
 };
 
 export const defaultLandmarks: readonly OrientationLandmark[] = [
