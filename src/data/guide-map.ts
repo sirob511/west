@@ -90,7 +90,7 @@ const stayLandmarks: readonly OrientationLandmark[] = [
     highlights: ["Courtyard Mesa", "Sheraton Mesa"],
     description: "Both are just east of Sloan Park, about a 5-minute walk from the ballpark’s south side.",
     href: "/where-to-stay",
-    linkLabel: "Compare the nearby hotels",
+    linkLabel: "Compare 7 walkable hotels near Sloan Park",
     ...positions.nearbyHotels,
   },
 ];
