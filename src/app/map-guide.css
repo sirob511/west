@@ -11,29 +11,29 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #faf8f0;
-  color: #284a3b;
+  background: #faf8f3;
+  color: #2d4359;
   font: 700 .75rem/1 var(--font-sans);
   text-decoration: none;
 }
 .map-hotspot { appearance: none; display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; border: 0; background: none; padding: 0; color: inherit; cursor: pointer; font: inherit; }
 .map-hotspot .map-marker { flex-shrink: 0; }
 .map-static-marker { display: grid; place-items: center; width: 44px; height: 44px; pointer-events: none; }
-.map-hotspot[aria-pressed="true"] .map-marker { background: #a34f34; box-shadow: 0 0 0 2px #faf8f0, 0 0 0 4px #a34f34; }
+.map-hotspot[aria-pressed="true"] .map-marker { background: #a34f34; box-shadow: 0 0 0 2px #faf8f3, 0 0 0 4px #a34f34; }
 .map-hotspot:focus-visible { outline: 2px solid #a34f34; outline-offset: 3px; border-radius: 3px; }
 .map-place-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; min-width: 0; border-top: 1px solid var(--guide-line); padding-top: 20px; }
 .map-place-facts[data-place-count="1"] { grid-template-columns: minmax(0, 1fr); }
 .map-place-facts[data-place-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* Selection adds emphasis without moving, hiding or disabling any answer. */
 .map-place-fact { position: relative; min-width: 0; align-self: start; border: 1px solid transparent; border-left: 4px solid transparent; border-radius: 3px; padding: 14px; }
-.map-place-fact[data-active="true"] { border-color: #bdc9b5; border-left-color: #a34f34; background: #e8edde; }
+.map-place-fact[data-active="true"] { border-color: #c7c1b8; border-left-color: #a34f34; background: #ece7df; }
 .map-fact-select { position: absolute; inset: 0; width: 100%; height: 100%; appearance: none; border: 0; border-radius: 3px; background: transparent; cursor: pointer; }
 .map-fact-select:focus-visible { outline: 2px solid #a34f34; outline-offset: 3px; }
 .map-place-fact a { position: relative; z-index: 1; min-height: 24px; }
 .map-place-fact :is(h2,h3) { display: flex; align-items: baseline; gap: 9px; font: 450 1.5rem/1.25 var(--font-display); margin: 0 0 12px; }
-.map-place-fact :is(h2,h3) a { text-decoration: underline; text-decoration-color: #b5bcae; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.map-place-fact :is(h2,h3) a { text-decoration: underline; text-decoration-color: #b9b2a9; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .map-place-fact :is(h2,h3) a:hover { color: #87442e; text-decoration-color: currentColor; }
-.map-fact-number { display: inline-grid; place-items: center; flex-shrink: 0; width: 25px; height: 25px; border: 1px solid #284a3b; border-radius: 50%; background: #284a3b; color: #fffdf4; font: 700 .75rem/1 var(--font-sans); }
+.map-fact-number { display: inline-grid; place-items: center; flex-shrink: 0; width: 25px; height: 25px; border: 1px solid #2d4359; border-radius: 50%; background: #2d4359; color: #fffdf4; font: 700 .75rem/1 var(--font-sans); }
 .map-place-fact[data-active="true"] .map-fact-number { background: #a34f34; border-color: #a34f34; }
 .map-place-highlights { list-style: none; padding: 0; margin: 0 0 12px; color: var(--color-ink); font-size: .9375rem; line-height: 1.5; font-weight: 600; }
 .map-place-highlights li + li { margin-top: 3px; }
@@ -71,7 +71,7 @@
 }
 
 /* Field and lot names from the club's complex plan, aligned to the OSM map. */
-.map-field-name,.map-site-note { position: absolute; transform: translate(-50%,-50%); padding: 2px 4px; background: #faf8f0e6; color: #394d37; font-size: .6875rem; line-height: 1.25; white-space: nowrap; pointer-events: none; }
+.map-field-name,.map-site-note { position: absolute; transform: translate(-50%,-50%); padding: 2px 4px; background: #faf8f3e6; color: #4d555b; font-size: .6875rem; line-height: 1.25; white-space: nowrap; pointer-events: none; }
 .map-field-one { left: 36%; top: 60%; }
 .map-field-two { left: 34.4%; top: 26%; }
 .map-field-three { left: 21%; top: 68%; }
