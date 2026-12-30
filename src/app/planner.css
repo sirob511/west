@@ -51,7 +51,7 @@
 .vacation-hero-photo {
   position: relative;
   padding: 13px;
-  background: #f0ebdf;
+  background: #eee5da;
   transform: rotate(1.2deg);
 }
 .vacation-hero-photo img {
@@ -74,7 +74,7 @@
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-style: italic;
-  box-shadow: 0 2px 8px #253f3510;
+  box-shadow: 0 2px 8px #293e5310;
 }
 .quick-answers {
   display: grid;
@@ -119,8 +119,8 @@
   margin-bottom: 32px;
 }
 .experience-card {
-  border: 1px solid #d8d8c9;
-  background: #f7f4e9;
+  border: 1px solid #d8d2c8;
+  background: #f3efe8;
   display: flex;
   flex-direction: column;
 }
@@ -128,7 +128,7 @@
   position: relative;
   aspect-ratio: 1.85;
   overflow: hidden;
-  background: #f3efe3;
+  background: #eee5da;
 }
 .experience-card-visual .experience-art {
   width: 64%;
@@ -180,7 +180,7 @@
 }
 .save-experience {
   font-family: var(--font-sans);
-  border: 1px solid #acb6a3;
+  border: 1px solid #b9b2a9;
   border-radius: 3px;
   display: inline-flex;
   gap: 8px;
@@ -195,12 +195,12 @@
   min-height: 36px;
 }
 .save-experience:hover {
-  background: #e7ebdf;
-  border-color: #365e46;
+  background: #ece7df;
+  border-color: #3d5267;
 }
 .save-experience.is-saved {
-  background: #e4eadc;
-  color: #294b3e;
+  background: #ece7df;
+  color: #2d4359;
 }
 .save-experience span {
   font-size: 1.05rem;
@@ -210,8 +210,8 @@
   margin-top: auto;
 }
 .planner-feature {
-  background: #294b3e;
-  color: #faf8f0;
+  background: #2d4359;
+  color: #faf8f3;
   padding: 48px 0;
 }
 .planner-feature-inner {
@@ -221,7 +221,7 @@
   align-items: center;
 }
 .planner-feature .experience-art {
-  background: #faf8f0;
+  background: #faf8f3;
   border-radius: 50%;
   mix-blend-mode: normal;
   transform: rotate(-7deg);
@@ -241,20 +241,20 @@
 }
 .planner-feature p {
   max-width: 510px;
-  color: #e4e7d9;
+  color: #ece7df;
 }
 .planner-feature .btn-primary {
   background: #f0d6ab;
-  color: #253f35;
+  color: #293e53;
   margin-block: 20px 0;
 }
 .planner-feature .fine-print {
   font-size: 0.74rem;
   margin-top: 12px;
-  color: #d4dfd0;
+  color: #d8dfe5;
 }
 .planner-mini {
-  border: 1px solid #688071;
+  border: 1px solid #5e646c;
   padding: 25px 25px 10px;
   background: #ffffff05;
   transform: rotate(2deg);
@@ -269,9 +269,9 @@
 .planner-mini > span:not(.eyebrow) {
   display: block;
   font-size: 0.76rem;
-  color: #d4dfd0;
+  color: #d8dfe5;
   padding-bottom: 16px;
-  border-bottom: 1px solid #688071;
+  border-bottom: 1px solid #5e646c;
 }
 .planner-mini > span:last-child {
   border-bottom: 0;
@@ -289,7 +289,7 @@
   padding: 22px 0;
 }
 .home-game-row > a:hover {
-  background: #f0eee3;
+  background: #f1eee8;
 }
 .home-game-row > a > span:last-child {
   display: flex;
@@ -312,9 +312,9 @@
   gap: 24px;
 }
 .hotel-choice {
-  border: 1px solid #d4d6c8;
+  border: 1px solid #d8d2c8;
   padding: 28px 30px;
-  background: #faf8f0;
+  background: #faf8f3;
 }
 .hotel-choice-top {
   display: flex;
@@ -334,7 +334,7 @@
 .hotel-choice h3 em {
   font-size: 1.05rem;
   font-weight: 400;
-  color: #69705d;
+  color: #555b61;
 }
 .hotel-choice p {
   font-size: 0.92rem;
@@ -424,7 +424,7 @@
   margin-block: 16px;
 }
 .car-answer h1 > span {
-  color: #294b3e;
+  color: #2d4359;
 }
 .car-answer {
   padding-bottom: 34px;
@@ -442,8 +442,8 @@
   font-size: 2rem;
 }
 .airport-band {
-  background: #294b3e;
-  color: #faf8f0;
+  background: #2d4359;
+  color: #faf8f3;
   padding: 38px 0;
 }
 .airport-inner {
@@ -458,7 +458,7 @@
   letter-spacing: -0.04em;
   line-height: 1;
   text-align: center;
-  border-right: 1px solid #6d8173;
+  border-right: 1px solid #5e646c;
   padding-right: 35px;
 }
 .airport-number span {
@@ -483,7 +483,7 @@
   font-size: 0.95rem;
 }
 .airport-band .text-link {
-  color: #faf8f0;
+  color: #faf8f3;
   margin-top: 18px;
 }
 .answer-details {
@@ -508,7 +508,7 @@
   margin-bottom: 18px;
 }
 .decision-note {
-  background: #efefe3;
+  background: #ece7df;
   padding: 28px 32px;
   align-self: start;
 }
@@ -578,7 +578,7 @@
   margin-bottom: 24px;
 }
 .planner-prompt {
-  background: #ececde;
+  background: #ece7df;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -677,7 +677,7 @@
 .answer-callout {
   border-left: 3px solid #9b7040;
   padding: 12px 18px;
-  background: #eeebdd;
+  background: #ece7df;
   font-size: 0.94rem !important;
 }
 .answer-callout a {
@@ -745,7 +745,7 @@
   align-items: start;
 }
 .planner-controls {
-  background: #efefe3;
+  background: #ece7df;
   padding: 26px;
   position: sticky;
   top: 100px;
@@ -766,8 +766,8 @@
 .planner-controls > input {
   display: block;
   width: 100%;
-  background: #faf8f0;
-  border: 1px solid #aebaa5;
+  background: #faf8f3;
+  border: 1px solid #b9b2a9;
   border-radius: 2px;
   padding: 10px 9px;
   color: var(--color-ink);
@@ -790,7 +790,7 @@
   margin-block: 10px;
 }
 .planner-controls input[type="radio"] {
-  accent-color: #294b3e;
+  accent-color: #2d4359;
   min-width: 17px;
   min-height: 17px;
 }
@@ -817,7 +817,7 @@
 }
 .saved-grid > div {
   padding: 13px;
-  border: 1px solid #d4d6c8;
+  border: 1px solid #d8d2c8;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -838,7 +838,7 @@
 .planner-note {
   margin-top: 20px;
   padding: 18px;
-  background: #eeebdd;
+  background: #ece7df;
   font-size: 0.9rem;
 }
 .itinerary {
@@ -861,7 +861,7 @@
   margin: 12px 0 25px;
 }
 .itinerary-day {
-  border: 1px solid #cdd3c2;
+  border: 1px solid #c7c1b8;
   margin-block: 20px;
   background: #fdfbf5;
 }
@@ -870,7 +870,7 @@
   align-items: center;
   gap: 18px;
   padding: 17px 22px;
-  background: #e9eddf;
+  background: #ece7df;
   flex-wrap: wrap;
 }
 .itinerary-day header > span {
@@ -932,7 +932,7 @@
   color: var(--color-ink-soft);
 }
 .day-extra {
-  border-top: 1px solid #d9dece;
+  border-top: 1px solid #d8dfe5;
   padding: 15px 24px;
   font-size: 0.76rem;
   color: var(--color-ink-soft);
@@ -942,7 +942,7 @@
 }
 .planner-booking {
   padding: 25px;
-  background: #e9eddf;
+  background: #ece7df;
   margin-top: 25px;
 }
 .planner-booking p {
@@ -973,7 +973,7 @@
   width: 100%;
   padding: 12px;
   background: #fff;
-  border: 1px solid #aebaa5;
+  border: 1px solid #b9b2a9;
   margin-top: 7px;
 }
 .ballpark-opening > .place-photo {
@@ -1415,7 +1415,7 @@
   .experience-card-visual {
     height: 155px;
     aspect-ratio: auto;
-    background: #f1eddf;
+    background: #ece7df;
   }
   .experience-card-visual .experience-art {
     width: 100%;
@@ -1596,7 +1596,7 @@
     break-inside: avoid;
   }
   .itinerary-day header {
-    background: #eceee6 !important;
+    background: #f3efe8 !important;
     print-color-adjust: exact;
   }
   .itinerary-day header > small {
@@ -1632,7 +1632,7 @@
   overflow: auto;
 }
 .map-sheet {
-  background: #faf8f0;
+  background: #faf8f3;
   padding: 34px;
   min-width: 1000px;
   margin-bottom: 30px;
@@ -1660,15 +1660,15 @@
 .destination-map-svg {
   display: block;
   width: 100%;
-  border: 1px solid #a1aa93;
+  border: 1px solid #90a0af;
 }
 .pdf-area-label {
   font-family: var(--font-display);
   font-size: 25px;
   font-style: italic;
-  fill: #345747;
+  fill: #2d4359;
   paint-order: stroke;
-  stroke: #faf8f0;
+  stroke: #faf8f3;
   stroke-width: 3px;
   stroke-opacity: 0.7;
 }
@@ -1698,7 +1698,7 @@
   display: flex;
   align-items: flex-start;
   gap: 18px;
-  border-top: 1px solid #cdd3bf;
+  border-top: 1px solid #c7c1b8;
   padding-top: 16px;
 }
 .pdf-place-key article > span {
@@ -1724,7 +1724,7 @@
 }
 .pdf-place-key .pdf-address {
   font-size: 0.7rem;
-  color: #59645a;
+  color: #555b61;
 }
 .pdf-place-key strong {
   font-size: 0.72rem;
@@ -1735,7 +1735,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 45px;
-  background: #eeeedf;
+  background: #ece7df;
   padding: 22px;
   margin-top: 28px;
 }
@@ -1753,7 +1753,7 @@
   justify-content: space-between;
   gap: 25px;
   align-items: center;
-  background: #eeeedf;
+  background: #ece7df;
   padding: 22px 28px;
   margin-bottom: 28px;
 }
@@ -1783,7 +1783,7 @@
 }
 @media print {
   body:has(.destination-print) {
-    background: #faf8f0;
+    background: #faf8f3;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }

@@ -42,12 +42,12 @@
 /* The ballpark is a scene, not an isolated object: bring its field into view. */
 .atlas-choice-art > img { transform: scale(1.3); transform-origin: 58% 65%; }
 .atlas-choice[data-active="true"] > :is(button, a) {
-  background: #eeedde;
-  border-color: #dcdcca;
+  background: #ece7df;
+  border-color: #d8d2c8;
   border-left-color: #a34f34;
 }
 .atlas-choice[data-active="true"] .atlas-choice-title { color: #87442e; }
-.atlas-choice > :is(button, a):hover { background: #f1efe3; }
+.atlas-choice > :is(button, a):hover { background: #f3efe8; }
 .atlas-choice > :is(button, a):hover .atlas-choice-title { text-decoration: underline; text-underline-offset: 4px; }
 .atlas-choice > :is(button, a):focus-visible { outline: 2px solid #a34f34; outline-offset: 2px; }
 .atlas-place { min-width: 0; }
@@ -55,12 +55,12 @@
 .activity-atlas :is(.map-guide-layout, .hotel-map-stage) {
   display: block;
   padding: 12px 12px 0;
-  background: #f4f0e3;
-  border: 1px solid #ddd7c6;
+  background: #eadfd0;
+  border: 1px solid #d2c8b9;
   border-top: 0;
-  box-shadow: 0 5px 14px -12px #39462b66;
+  box-shadow: 0 5px 14px -12px #3d4b5766;
 }
-.activity-atlas .orientation-picture { outline: 1px solid #c9c6af80; }
+.activity-atlas .orientation-picture { outline: 1px solid #bbb4a780; }
 .atlas-place[data-activity="game"] .map-hotspot .map-label { top: auto; bottom: 100%; }
 .activity-atlas .map-place-facts { border: 0; padding-block: 12px; gap: 10px; }
 .activity-atlas .map-place-facts[data-place-count="1"] { padding: 24px 16px 25px; min-height: 190px; }
@@ -84,13 +84,13 @@
   gap: 20px;
   min-height: 92px;
   padding: 20px 22px;
-  border: 1px solid #cfcebc;
-  background: #f1efe3;
+  border: 1px solid #c7c1b8;
+  background: #f3efe8;
   font-size: 1.2rem;
 }
-.illustrated-home > .guide-reading-list .reading-title { text-decoration: underline; text-decoration-color: #aeb49e; text-underline-offset: 5px; }
-.reading-arrow { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #aeb49e; border-radius: 50%; font: 400 1rem var(--font-sans); }
-.illustrated-home > .guide-reading-list a:hover { border-color: #8c6444; background: #eae8d9; text-decoration: none; }
+.illustrated-home > .guide-reading-list .reading-title { text-decoration: underline; text-decoration-color: #b9b2a9; text-underline-offset: 5px; }
+.reading-arrow { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #b9b2a9; border-radius: 50%; font: 400 1rem var(--font-sans); }
+.illustrated-home > .guide-reading-list a:hover { border-color: #8c6444; background: #ece7df; text-decoration: none; }
 @media (max-width: 1100px) and (min-width: 1001px) {
   .activity-atlas { grid-template-columns: 240px minmax(0, 1fr); gap: 22px; }
   .atlas-choice-title { font-size: 1.25rem; }
